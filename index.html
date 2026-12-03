@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduBrisk CRM</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, rounded, calm: EduBrisk's own product voice applied to an ops tool.
+   IDEA: the EduBrisk platform chrome (navy bar, orange call-to-action) wrapped around a report canvas.
+   PICTURE: the record table and report dashboards; the logo sits on a white badge in the navy bar.
+   COLOUR and TYPE: navy #2F516C leads, sky blue for links/selection, orange for primary actions; deep-navy dark mode. Nunito throughout.
+   LAYOUT: sticky navy top bar with logo, tabs and theme toggle; cards on a soft canvas. */
+:root{color-scheme:light dark;
+--navy:#2F516C;
+--bg:light-dark(#f3f6f9,#0e1a26);--canvas:light-dark(#f3f6f9,#0e1a26);--card:light-dark(#ffffff,#152536);--soft:light-dark(#f1f5f9,#1a2d40);
+--ink:light-dark(#1e2433,#e7eef5);--mut:light-dark(#5b6472,#9fb1c3);--rule:light-dark(#e1e7ee,#25394e);
+--teal:light-dark(#2F516C,#8db8dc);--tealbg:light-dark(#e6eff7,#1d3550);--blue:light-dark(#2c78b4,#7cb8e8);
+--accent:light-dark(#d9620f,#f7904b);--accentink:light-dark(#ffffff,#1b1206);
+--band:light-dark(#2F516C,#0a1520);--bandink:#ffffff;
+--red:light-dark(#b3261e,#ff8077);--redbg:light-dark(#fbeceb,#3a1715);--amber:light-dark(#9a6700,#f0b84a);--amberbg:light-dark(#fff6e3,#352812);
+--ontrack:light-dark(#257de0,#338ced);--atrisk:light-dark(#f2a600,#f2b21b);--slipped:light-dark(#ec4647,#eb6263);
+--ontime:light-dark(#008a17,#0aac23);--late:light-dark(#f47230,#e76624);--deliv:light-dark(#6a4ce2,#9887ef);--untr:light-dark(#b4b9be,#4a5a6a);
+--track:light-dark(#e6ebf0,#22364a);--shadow:light-dark(0 1px 2px rgba(30,36,51,.06),0 1px 2px rgba(0,0,0,.4));--hh:64px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:root[data-eb=light]{color-scheme:light}:root:root[data-eb=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;margin:0;text-wrap:balance;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(24px,3vw,32px)}h2{font-size:21px}h3{font-size:16px;font-weight:800}
+.top{background:var(--band);color:var(--bandink);position:sticky;top:0;z-index:25;box-shadow:0 2px 10px rgba(10,25,40,.18)}
+.tb{display:flex;align-items:center;gap:14px;padding:10px max(3vw,16px);max-width:1480px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;background:#fff;border-radius:12px;padding:5px 10px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2)}.logo img{height:30px;width:auto;display:block}
+.appn{display:flex;flex-direction:column;line-height:1.1;flex:none}.appn b{font-size:17px;font-weight:800;letter-spacing:.01em}.appn small{font-size:12px;opacity:.75;font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1 1 auto;scrollbar-width:none;padding:2px}nav::-webkit-scrollbar{display:none}
+nav a{color:#fff;opacity:.85;text-decoration:none;padding:8px 14px;font-weight:700;font-size:14.5px;border-radius:999px;white-space:nowrap;flex:none;transition:background .15s}
+nav a:hover{background:rgba(255,255,255,.12);opacity:1}nav a.on{opacity:1;background:#fff;color:#2F516C}
+:root[data-eb=dark] nav a.on{background:#24425a;color:#fff}
+.tr{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.icon{width:40px;height:40px;min-height:0;padding:0;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}.icon:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}.icon svg{width:20px;height:20px}
+.me{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:5px 14px 5px 5px;font:700 14px Nunito,system-ui,sans-serif;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px}.me:hover{border-color:rgba(255,255,255,.4)}
+.me .av{width:30px;height:30px;border-radius:50%;background:#F7904B;color:#1b1206;display:grid;place-items:center;font-size:12px;font-weight:800}
+@media(max-width:900px){nav{order:3;flex-basis:100%}.appn small{display:none}}
+@media(max-width:520px){.appn{display:none}#meTx{display:none}.me{padding:5px}}
+main{padding:24px max(3vw,16px) 60px;max-width:1480px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.grow{flex:1 1 220px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:10px;padding:8px 12px;min-height:42px;width:100%;transition:border-color .15s}input:hover,select:hover,textarea:hover{border-color:light-dark(#c5d1dd,#36506a)}
+.bar select,.bar input{width:auto}.bar .grow{width:auto}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid light-dark(#9cc6ea,#3f7fb5);outline-offset:1px}
+button{font:700 14px Nunito,sans-serif;border-radius:10px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:9px 16px;min-height:42px;cursor:pointer;transition:background .15s,border-color .15s}button:hover{border-color:light-dark(#b9c8d6,#3a5671)}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accentink);box-shadow:0 2px 6px light-dark(rgba(217,98,15,.25),rgba(0,0,0,.3))}button.pri:hover{filter:brightness(1.06);border-color:var(--accent)}
+button.dan{color:var(--red);border-color:var(--red)}button.sm{min-height:34px;padding:5px 10px;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.note{background:var(--tealbg);border-left:4px solid var(--blue);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.note.warn{border-color:var(--amber);background:var(--amberbg)}.note.err{border-color:var(--red);background:var(--redbg)}
+.mut{color:var(--mut)}.sm{font-size:13px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap;position:sticky;top:0;background:var(--card);z-index:1}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--soft)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow:auto;max-height:70vh;border:1px solid var(--rule);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+.scroll{overflow-x:auto;max-width:100%}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin-top:8px}
+.hb{display:grid;grid-template-columns:minmax(80px,150px) 1fr 44px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.hb .t{height:18px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex}.hb .t i{display:block;height:100%}
+.hb .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .v{text-align:right;font-variant-numeric:tabular-nums}
+.ov{position:fixed;inset:0;background:rgba(10,20,30,.5);display:none;z-index:40;backdrop-filter:blur(2px);overflow:auto;padding:4vh 12px}
+.ov.on{display:block}
+.dlg{background:var(--card);max-width:900px;margin:0 auto;border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}.dlg.wide{max-width:1240px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 16px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut)}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+fieldset{border:1px solid var(--rule);border-radius:14px;padding:16px;margin:14px 0;background:light-dark(#fbfcfe,#13212f)}legend{font-weight:800;padding:0 8px;color:light-dark(#2F516C,#a9cbe8)}
+.help{display:block;font-weight:400;font-size:12px;color:var(--mut);margin-top:3px}
+.laytag{display:inline-block;padding:5px 12px;border-radius:999px;font-weight:800;font-size:13px;color:#fff;background:var(--teal)}.laytag.p{background:var(--accent);color:var(--accentink)}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px}.seg button.on{background:var(--teal);color:light-dark(#fff,#0e1a26)}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);font-weight:500;min-height:42px}
+.chk input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--tealbg);border-radius:14px;padding:12px 14px;font-size:14px}
+.comp b{display:block;font-size:12px;color:var(--mut);font-weight:800}
+.errs{color:var(--red);font-weight:500}
+.foot{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:light-dark(#1e2433,#e7eef5);color:light-dark(#fff,#0e1a26);padding:12px 18px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none;z-index:60;gap:12px;align-items:center;max-width:92vw}
+.toast.on{display:flex}.toast button{min-height:32px;padding:4px 10px;background:transparent;color:inherit;border-color:currentColor}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button{border-radius:999px}.tabs button.on{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0e1a26)}
+.empty{padding:40px 16px;text-align:center;color:var(--mut)}
+#view h1::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:var(--accent);margin-top:8px}
+.foot{border-top:1px solid var(--rule);padding-top:14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;max-height:55vh;overflow:auto;margin-top:12px}
+.pick button{text-align:left}.pick button small{display:block;color:var(--mut);font-weight:400}
+.pg{display:inline-block;width:64px;height:8px;background:var(--track);border-radius:99px;overflow:hidden;vertical-align:middle}.pg i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.parts{display:flex;flex-wrap:wrap;gap:4px 18px}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.phase{border:1px solid var(--rule);border-radius:12px;padding:8px 12px;background:var(--card)}.phase .chk{min-height:34px;font-size:14px}.phh{display:flex;align-items:center;gap:8px;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:4px}.phh b{font-size:12.5px;letter-spacing:.02em}.phh button{min-height:28px;padding:2px 8px;font-size:12px}
+/* multi-select */
+.filters{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:end;margin:12px 0}
+.ms{position:relative}.msl{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:3px}
+.msb{min-width:150px;max-width:230px;text-align:left;display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.msb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms.act .msb{border-color:var(--blue);background:var(--tealbg)}
+.msp{position:absolute;top:100%;left:0;margin-top:6px;z-index:30;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);width:min(300px,86vw);padding:8px}
+.msp input[type=search]{min-height:36px;font-size:14px;margin-bottom:6px}
+.msi{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:400;color:var(--ink);padding:5px 4px;border-radius:6px;cursor:pointer;min-height:32px}
+.msi:hover{background:var(--soft)}.msi input{width:17px;height:17px;min-height:0;margin:0;flex:none}
+.mslist{max-height:240px;overflow:auto;border-top:1px solid var(--rule);margin-top:4px;padding-top:4px}
+.msf{display:flex;justify-content:space-between;gap:8px;margin-top:6px;border-top:1px solid var(--rule);padding-top:8px}
+/* report */
+.slc{position:sticky;top:var(--hh);z-index:15;background:var(--canvas);padding:6px 0 10px;border-bottom:1px solid var(--rule)}
+.sw{background:var(--card);border:1.5px solid var(--rule);border-radius:999px;padding:4px 16px;font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(min-width:1180px){.kp{grid-template-columns:repeat(8,minmax(0,1fr))}.kp.k6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.kc{display:flex;flex-direction:column;gap:2px;background:var(--card);border:0;border-radius:14px;box-shadow:0 0 0 1px var(--rule),var(--shadow);border-top:5px solid var(--c);padding:14px 16px;text-align:left;font:inherit;color:var(--ink);min-height:0}
+button.kc{cursor:pointer}button.kc:hover{box-shadow:0 0 0 1px var(--c)}
+.kc .lab{font-size:13px;font-weight:800;color:var(--mut)}.kc b{font:800 clamp(26px,3vw,34px)/1.15 Nunito,sans-serif;font-variant-numeric:tabular-nums}.kc>span:last-child{font-size:12.5px}
+.pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:14px}
+.pc{background:var(--card);border-radius:16px;box-shadow:0 0 0 1px var(--rule),var(--shadow);padding:18px 20px}.pc h3{margin-bottom:6px}
+.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:980px){.s4,.s6,.s8{grid-column:span 12}}
+.dim{opacity:.32}
+.donut{display:grid;grid-template-columns:minmax(120px,180px) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.donut svg{width:100%;height:auto}.donut path,.donut circle{cursor:pointer}.donut path:hover{opacity:.8}
+.dn{font:800 26px Nunito,sans-serif;fill:var(--ink)}.ds{font:600 12px Nunito,sans-serif;fill:var(--mut)}
+.lg{display:grid;gap:1px}.lg button{display:grid;grid-template-columns:auto minmax(0,1fr) auto 38px;gap:6px;align-items:center;border:0;background:none;padding:4px 6px;min-height:32px;text-align:left;font-size:13.5px;border-radius:6px}
+.lg button:hover{background:var(--soft)}.lg .mut{text-align:right}
+.cols{display:flex;gap:8px;align-items:flex-end;height:230px;border-bottom:1px solid var(--rule);margin-top:10px;background:repeating-linear-gradient(to top,var(--rule) 0 1px,transparent 1px 25%)}
+.col{flex:1 1 0;max-width:76px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+.col .tv{font-size:12px;text-align:center;color:var(--mut);font-variant-numeric:tabular-nums;padding-bottom:3px}
+.stk{display:flex;flex-direction:column;gap:2px;border-radius:4px 4px 0 0;overflow:hidden}.stk i{display:block;min-height:2px;cursor:pointer}.stk i:hover{filter:brightness(1.12)}
+.xl{display:flex;gap:8px;margin:5px 0 10px}.xl span{flex:1 1 0;max-width:76px;text-align:center;font-size:12px;color:var(--mut);white-space:nowrap}
+.hr{display:grid;grid-template-columns:minmax(80px,150px) minmax(0,1fr) 36px;gap:10px;align-items:center;width:100%;padding:3px 6px;min-height:32px;border-radius:6px;font-size:13.5px;cursor:pointer}
+.hr.own{grid-template-columns:minmax(80px,140px) minmax(0,1fr) 30px 92px}.pgw{font-size:12px;color:var(--mut);white-space:nowrap}.pgw .pg{width:44px}
+.hr:hover{background:var(--soft)}.hr .l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hr .v{text-align:right;font-variant-numeric:tabular-nums}
+.hr .t{display:flex;gap:2px;height:20px}.hr .t i{display:block;height:100%}.hr .t i:hover{filter:brightness(1.12)}.hr .t i:last-child{border-radius:0 4px 4px 0}
+.heat{border-collapse:separate;border-spacing:3px;width:auto;min-width:100%}.heat th{position:static;border:0;font-size:12px;text-align:center;padding:4px;background:none}.heat tbody th{text-align:right;white-space:nowrap}
+.heat td{padding:0;border:0}.heat button{width:100%;min-width:46px;min-height:38px;border:1px solid var(--rule);border-radius:8px;font:800 13px Nunito,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:0}
+.gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:8px}.gg{display:flex;flex-direction:column;align-items:center;text-align:center}.gg svg{width:100%;max-width:150px}.gg b{font-size:13.5px}
+.gv{font:800 19px Nunito,sans-serif;fill:var(--ink)}
+#tip{position:fixed;pointer-events:none;background:light-dark(#1e2433,#e7eef5);color:light-dark(#fff,#0e1a26);padding:7px 11px;border-radius:10px;font-weight:600;font-size:13px;white-space:pre-line;z-index:50;display:none;max-width:260px;line-height:1.35}
+#tip::first-line{font-weight:700}
+#pop{position:fixed;z-index:55;background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.22);padding:12px;width:250px;display:none}
+#pop b{display:block;font-size:14px}#pop .mut{font-size:13px;margin:2px 0 10px}#pop button{width:100%;margin-top:6px;text-align:left}
+.schoolbox{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:10px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:var(--tealbg);border:1px solid var(--blue);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500;color:var(--ink)}
+.gchip{border-radius:999px;min-height:32px;padding:3px 12px;font-size:13px}.gchip.on{background:var(--tealbg);border-color:var(--blue)}
+.slist{max-height:200px;overflow:auto;columns:2 260px;margin-top:6px}.slist .msi{break-inside:avoid}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px;align-items:center;margin:5px 0}
+.lrow input[type=text]{min-height:38px}.lrow.ph{grid-template-columns:minmax(0,1fr) 130px auto auto auto auto}.lrow select{min-height:38px;width:auto}.badge{font-size:11.5px;font-weight:800;color:var(--mut);border:1px solid var(--rule);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.side{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:18px}.side nav2{display:flex;flex-direction:column;gap:4px}
+.side .lb{text-align:left}.side .lb.on{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0e1a26)}
+@media(max-width:700px){.side{grid-template-columns:1fr}}
+
+/* ---------- sign-in ---------- */
+body.out .top,body.out main{display:none}
+#login{display:none;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);background:var(--canvas)}
+body.out #login{display:grid}
+.art{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 10%,rgba(247,144,75,.35),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(95,155,195,.35),transparent 60%),linear-gradient(160deg,#1b3550 0%,#2F516C 55%,#24425a 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,4vw,56px)}
+.art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
+.art>*{position:relative}
+.art .kick{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#ffd2b0}
+.art h2{font-size:clamp(30px,3.6vw,50px);font-weight:800;line-height:1.05;max-width:13ch;margin-top:10px;color:#fff}
+.art .sub{font-size:17px;opacity:.85;max-width:44ch;margin-top:14px}
+.stage{position:relative;flex:1;min-height:340px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,40px);margin:20px 0}
+.stage svg.ring{width:min(380px,52%);flex:none;height:auto;overflow:visible;filter:drop-shadow(0 18px 40px rgba(0,0,0,.25))}
+.ring .arc{fill:none;stroke-width:22;stroke-linecap:round}
+.ring text{font:800 13px Nunito,system-ui,sans-serif;fill:#fff;letter-spacing:.06em}
+.ring .c1{font:800 44px Nunito,system-ui,sans-serif}.ring .c2{font:700 14px Nunito,system-ui,sans-serif;fill:#cfe0ee;letter-spacing:0}
+.cards{display:flex;flex-direction:column;gap:16px}.fc{position:relative;background:rgba(255,255,255,.96);color:#1e2433;border-radius:16px;padding:12px 14px;box-shadow:0 18px 40px rgba(8,20,35,.35);width:230px;font-size:13px}
+.fc b{display:block;font-size:14.5px}.fc .m{color:#5b6472;font-weight:600}.fc .bar2{height:7px;border-radius:9px;background:#e6ebf0;margin-top:8px;overflow:hidden}.fc .bar2 i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2c78b4,#5F9BC3)}
+.fc .ph{display:flex;gap:4px;margin-top:8px}.fc .ph span{flex:1;height:6px;border-radius:9px;background:#e6ebf0}.fc .ph span.on{background:#2F516C}
+.fc .tag{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:99px;font-weight:800;font-size:12px;color:#fff}
+.fc.b{margin-left:34px}.fc.c{margin-left:12px}
+@media(prefers-reduced-motion:no-preference){.fc{animation:float 7s ease-in-out infinite}.fc.b{animation-delay:-2.3s}.fc.c{animation-delay:-4.6s}.ring .spin{transform-origin:200px 200px;animation:spin 60s linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}}
+.art .foot2{font-size:13px;opacity:.7;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel{display:flex;flex-direction:column;padding:clamp(20px,3vw,40px);position:relative}
+.panel .tb2{display:flex;justify-content:flex-end}
+.panel .icon{background:var(--card);border:1.5px solid var(--rule);color:var(--ink)}.panel .icon:hover{background:var(--soft)}
+.lcard{margin:auto;width:min(420px,100%);padding:clamp(8px,2vw,20px) 0}
+.lcard .logo2{display:inline-flex;background:#fff;border-radius:16px;padding:10px 16px;box-shadow:0 4px 18px rgba(30,36,51,.12);border:1px solid #e6ebf0}.lcard .logo2 img{height:44px;display:block}
+.lcard h1{font-size:clamp(28px,3vw,36px);margin-top:26px}.lcard h1::after{display:none}
+.lcard p.lead{color:var(--mut);font-size:16.5px;margin:10px 0 26px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:54px;font-size:16px;font-weight:800;border-radius:14px;background:var(--card);border:1.5px solid light-dark(#d5dde6,#36506a);box-shadow:0 2px 10px light-dark(rgba(30,36,51,.07),rgba(0,0,0,.3))}
+.gbtn:hover{border-color:var(--blue);box-shadow:0 6px 20px light-dark(rgba(44,120,180,.18),rgba(0,0,0,.4))}.gbtn svg{width:22px;height:22px}
+.gbtn:disabled{opacity:.7}
+.lnote{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:var(--mut);background:var(--tealbg);border-radius:12px;padding:10px 12px}
+.lnote svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--blue)}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.feats span{font-size:12.5px;font-weight:700;color:var(--mut);border:1.5px solid var(--rule);border-radius:999px;padding:4px 11px;background:var(--card)}
+.lerr{margin-top:14px;color:var(--red);font-weight:700}
+.lfoot{font-size:12.5px;color:var(--mut);text-align:center;margin-top:24px}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid light-dark(#d5dde6,#36506a);border-top-color:var(--accent);animation:spin2 .8s linear infinite}@keyframes spin2{to{transform:rotate(360deg)}}
+@media(max-width:1180px){.cards{display:none}.stage svg.ring{width:min(380px,70%)}}
+@media(max-width:900px){#login{grid-template-columns:1fr}.art{min-height:auto;padding-bottom:22px}.stage{min-height:250px;margin:6px 0}.stage svg.ring{width:min(260px,62%)}.art h2{max-width:none}}
+@media(max-width:520px){.art .sub{font-size:15px}}
+.prof{display:flex;gap:14px;align-items:center;margin:8px 0 4px}.prof img,.prof .av.big{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#F7904B;color:#1b1206;font-weight:800;font-size:18px;object-fit:cover}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}th{position:static}
+.donut{grid-template-columns:1fr}.donut svg{max-width:180px;margin:auto}.hr.own{grid-template-columns:80px minmax(0,1fr) 28px}.pgw{display:none}.slc{position:static}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.msb{min-width:130px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="out">
+<section id="login" aria-label="Sign in">
+ <div class="art">
+  <div><div class="kick">EduBrisk · Content Customizations</div><h2>Every chapter. Every school. On time.</h2><p class="sub">Plan, track and deliver chapter customisations from Prepare to Celebrate, with live dashboards for every department.</p></div>
+  <div class="stage" aria-hidden="true"><svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+<circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="22"/>
+<g class="spin"><circle cx="200" cy="200" r="182" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="2 10"/></g>
+<path class="arc" stroke="#5F9BC3" d="M200 50 A150 150 0 0 1 343 156"/>
+<path class="arc" stroke="#7fd39a" d="M350 200 A150 150 0 0 1 244 343"/>
+<path class="arc" stroke="#F7904B" d="M200 350 A150 150 0 0 1 57 244"/>
+<path class="arc" stroke="#b6a5f5" d="M50 200 A150 150 0 0 1 156 57"/>
+<text x="300" y="70" text-anchor="middle">PREPARE</text><text x="345" y="330" text-anchor="middle">LEARN</text><text x="100" y="345" text-anchor="middle">TEST</text><text x="55" y="70" text-anchor="middle">CELEBRATE</text>
+<circle cx="200" cy="200" r="98" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.18)"/>
+<text class="c1" x="200" y="200" text-anchor="middle">PLTC</text><text class="c2" x="200" y="226" text-anchor="middle">every chapter, every phase</text>
+</svg>
+   <div class="cards"><div class="fc a"><b>Linear Equations</b><span class="m">Grade 8 · Mathematics</span><div class="ph"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div><span class="tag" style="background:#257de0">On Track</span></div>
+   <div class="fc b"><b>Plants Around Us</b><span class="m">Grade 3 · EVS · 6 schools</span><div class="bar2"><i style="width:100%"></i></div><span class="tag" style="background:#008a17">Delivered On Time</span></div>
+   <div class="fc c"><b>Self review</b><span class="m">DT · RQ · LCQ · QB</span><div class="bar2"><i style="width:72%"></i></div><span class="tag" style="background:#6a4ce2">Passed</span></div></div>
+  </div>
+  <div class="foot2"><span>EduBrisk Knowledge Solutions</span><span>Celebrating Knowledge</span></div>
+ </div>
+ <div class="panel">
+  <div class="tb2"><button class="icon" id="themeBtn2" type="button" aria-label="Switch theme"></button></div>
+  <div class="lcard" id="lcard"></div>
+  <div class="lfoot">Illustrations show example chapters, not your data.</div>
+ </div>
+</section>
+<header class="top" id="top"><div class="tb">
+  <a class="logo" href="#chapters" aria-label="EduBrisk CRM home"><img src="data:image/png;base64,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" alt="EduBrisk"></a>
+  <div class="appn"><b>EduBrisk CRM</b><small>Content Customizations</small></div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="tr"><button class="icon" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme"></button><button class="me" id="meBtn" type="button"><span class="av" id="meAv">?</span><span id="meTx">Connecting…</span></button></div>
+</div></header>
+<main id="view"><p class="empty">Loading the CRM…</p></main>
+<div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="tip" role="tooltip"></div>
+<div id="pop" role="dialog"></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button type="button" id="toastBtn">Undo</button></div>
+<script>
+{
+/* ================= constants ================= */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const BUCKETS=[['Slipped','--slipped'],['At Risk','--atrisk'],['On Track','--ontrack'],['Delivered On Time','--ontime'],['Delivered','--deliv'],['Delivered Late','--late'],['Untracked','--untr']];
+const BCOL=Object.fromEntries(BUCKETS.map(([k,v])=>[k,'var('+v+')']));
+const LISTDEF=[
+  {k:'statuses',label:'Statuses',def:['Not Started','In Progress','On Hold','Completed'],lock:['Completed'],field:'status'},
+  {k:'outcomes',label:'Review outcomes',def:['Passed - no issues','Passed - minor fixes made','Needs rework','Sent for peer review'],field:'reviewOutcome'},
+  {k:'parts',label:'Progress checklist (PLTC sections)',def:[['Teachers Note','Prepare'],['Diagnostic Test (DT)','Prepare'],['Step Down Support','Prepare'],['Structured View','Prepare'],['Key Words','Prepare'],['Content','Learn'],['Summary','Learn'],['Templates','Learn'],['Videos','Learn'],['Do and Discover','Learn'],['LCQ','Learn'],['Question Bank (QB)','Test'],['Reinforcement Quiz (RQ)','Test'],['Competency Based Questions','Test'],['Cross Curricular Links','Celebrate'],['Real Life','Celebrate'],['Know More','Celebrate']].map(([v,ph])=>({v,ph})),field:'progress'},
+  {k:'gradesP',label:'Grades: Primary layout',def:['KG1','KG2','1','2','3','4','5'],field:'gradePrimary'},
+  {k:'gradesS',label:'Grades: Secondary layout',def:['6','7','8','9','10','11','12'],field:'grade'},
+  {k:'subjectsP',label:'Subjects: Primary layout',def:['EVS','Science','Mathematics','English','Hindi','Social Studies','Computer Science','General Knowledge'],lock:['EVS','Science'],field:'subject'},
+  {k:'subjectsS',label:'Subjects: Secondary layout',def:['Mathematics','Mathematics - Advanced','Physics','Chemistry','Biology','Science','Social Science','English','Hindi','Computer Science','Artificial Intelligence'],lock:['Science'],field:'subjectsSecondary'},
+  {k:'depts',label:'Departments',def:['Mathematics','Physics','Chemistry','Biology','Hindi','English','Computer Science','Social Science','Primary','Customer Engagement','Media','Finance','Leadership'],lock:['Primary'],field:'dept'}];
+const LD=Object.fromEntries(LISTDEF.map(l=>[l.k,l]));
+const PHASES=['Prepare','Learn','Test','Celebrate'];
+const CORE=[
+  {id:'chapter',label:'Chapter name',sec:'chapter',lockReq:1,req:1},
+  {id:'schools',label:'Schools',sec:'chapter'},
+  {id:'grade',label:'Grade',sec:'chapter',lockReq:1,req:1},
+  {id:'subject',label:'Subject',sec:'chapter',lockReq:1,req:1},
+  {id:'ebDeadline',label:'EB Deadline Date',sec:'deadline'},
+  {id:'deadlineMonth',label:'Deadline month',sec:'deadline',hide:1},
+  {id:'progress',label:'Chapter progress',sec:'deadline',hide:1,noReq:1},
+  {id:'owner',label:'Owner',sec:'own',lockReq:1,req:1},
+  {id:'status',label:'Status',sec:'own',lockReq:1,req:1},
+  {id:'startDate',label:'Start date',sec:'own',hide:1},
+  {id:'endDate',label:'End date',sec:'own'},
+  {id:'selfReview',label:'Self Review MCQ (DT+RQ+LCQ+QB) done',sec:'review',noReq:1},
+  {id:'reviewOutcome',label:'Review outcome',sec:'review',noReq:1},
+  {id:'notes',label:'Notes',sec:'notes',hide:1}];
+const FTYPES=[['text','Single-line text'],['long','Long answer'],['number','Number'],['date','Date'],['dropdown','Dropdown (single select)'],['multi','Multi-select'],['checkbox','Checkbox']];
+const ROLES=[['member','Member'],['ebhead','EB Head'],['admin','Admin']];
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dnum=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const fromNum=n=>{const d=new Date(n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())};
+const fmtD=s=>{if(!s)return '—';const[y,m,d]=s.split('-');return (+d)+' '+MON[+m-1]+' '+y};
+const fmtM=m=>m&&/^\d{4}-\d{2}$/.test(m)?MON[+m.slice(5)-1]+' '+m.slice(0,4):'(no month)';
+const shiftM=(m,k)=>{let[y,mo]=m.split('-').map(Number);mo+=k;while(mo<1){mo+=12;y--}while(mo>12){mo-=12;y++}return y+'-'+pad(mo)};
+const opt=(v,label,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(label??v)}</option>`;
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+const uniq=a=>[...new Set(a)];
+const rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'x';
+function countBy(arr,fn){const m={};for(const x of arr){const k=fn(x);m[k]=(m[k]||0)+1}return m}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= state ================= */
+const S={db:null,user:null,uid:null,editor:false,canWrite:true,team:[],tById:{},ch:[],linkId:null,me:null,
+  schools:[],sById:{},groups:[],gById:{},lists:{},fc:{core:{},custom:[]},
+  loaded:{team:false,ch:false},err:'',slow:false,route:'chapters',sel:new Set(),
+  f:{q:''},d:{},p:{},r:{},openMs:null,msq:'',setup:'fields',le:null,dd:null,bulk:null};
+try{const st=JSON.parse(localStorage.getItem('crmF2')||'{}');for(const g of ['f','d','p','r'])if(st[g])Object.assign(S[g],st[g])}catch(e){}
+const saveF=()=>{try{localStorage.setItem('crmF2',JSON.stringify({f:S.f,d:S.d,p:S.p,r:S.r}))}catch(e){}};
+
+/* ================= lists, fields, schools ================= */
+const LA=k=>(S.lists[k]||LD[k].def.map(v=>typeof v==='string'?{v}:{...v}));          // all, incl. retired
+const L=k=>LA(k).filter(x=>!x.off).map(x=>x.v);              // active values
+const layoutForOwner=id=>{const m=S.tById[id];if(!m)return null;return m.dept==='Primary'?'Primary':'Secondary'};
+const gradesFor=lay=>L(lay==='Primary'?'gradesP':'gradesS');
+const subjectsFor=lay=>L(lay==='Primary'?'subjectsP':'subjectsS');
+const parts=()=>L('parts');
+const partPhase=v=>LA('parts').find(x=>x.v===v)?.ph||'Other';
+const phaseGroups=()=>{const out=[];for(const ph of [...PHASES,'Other']){const ps=parts().filter(p=>partPhase(p)===ph);if(ps.length)out.push([ph,ps])}return out};
+const phaseProg=(r,ps)=>ps.filter(k=>r.progress&&r.progress[k]).length;
+const doneStatus='Completed';
+function cfg(id){const c=CORE.find(x=>x.id===id),o=S.fc.core?.[id]||{};return{...c,label:o.label||c.label,help:o.help||'',required:c.lockReq?!!c.req:(c.noReq?false:!!o.required),hidden:c.hide?!!o.hidden:false}}
+const customs=()=>(S.fc.custom||[]);
+const activeCustoms=lay=>customs().filter(f=>!f.off&&(!lay||!f.layouts?.length||f.layouts.includes(lay)));
+const cfById=id=>customs().find(f=>f.id===id);
+const optLabel=(f,id)=>f?.options?.find(o=>o.id===id)?.label??'';
+function cfText(f,v){if(v==null||v==='')return '';if(f.type==='checkbox')return v?'Yes':'No';if(f.type==='dropdown')return optLabel(f,v);if(f.type==='multi')return (Array.isArray(v)?v:[]).map(x=>optLabel(f,x)).filter(Boolean).join('; ');if(f.type==='date')return fmtD(v);return String(v)}
+const schoolName=id=>S.sById[id]?.name||'(removed school)';
+const groupName=id=>S.gById[id]?.name||'(no group)';
+const schoolsOf=r=>Array.isArray(r.schools)?r.schools:[];
+const schoolsText=r=>{const s=schoolsOf(r).map(schoolName);return s.length?s.join('; '):(r.school||'')};
+
+/* ================= computed fields ================= */
+const gradeKey=r=>r.gradePrimary||r.grade||'No Grade';
+function norm(s){if(s==null)return '';s=String(s).normalize('NFKC').toLowerCase().replace(/[–—]/g,'-').replace(/[‘’`]/g,"'");
+  s=s.replace(/^\s*(ch|chapter|lesson)\s*[-\s]*\d+\s*[:.\-]\s*/,' ').replace(/[^a-z0-9ऀ-ॿ ]+/g,' ');return s.replace(/\s+/g,' ').trim()}
+const cgKey=r=>gradeKey(r)+' | '+norm(r.chapter);
+const ownerName=id=>S.tById[id]?.name||(id?'Unknown Owner':'No owner');
+const ownerDept=r=>S.tById[r.ownerId]?.dept||'Unknown Owner';
+function foldSubj(s,r){if(['Mathematics','Mathematics - Advanced','Maths'].includes(s))return 'Mathematics';if(['Social Studies','Social Science'].includes(s))return 'Social Science';if(s==='Artificial Intelligence')return 'Computer Science';if(s==='Science')return ownerDept(r);return s}
+function dept(r){if(r.gradePrimary)return 'Primary';if(['1','2','3','4','5','KG1','KG2','KG 1','KG 2'].includes(r.grade))return 'Primary';
+  if(r.subjectsSecondary)return foldSubj(r.subjectsSecondary,r);if(!r.subject)return ownerDept(r);if(r.subject==='EVS')return 'Primary';return foldSubj(r.subject,r)}
+const subjOf=r=>r.subjectsSecondary||r.subject||'No subject';
+const daysTo=r=>{const d=dnum(r.ebDeadline);return d==null?null:d-dnum(todayStr())};
+function delivery(r){const dl=dnum(r.ebDeadline);if(dl==null)return 'Untracked';
+  if(r.status===doneStatus){const e=dnum(r.endDate);if(e==null)return 'Delivered';return e>dl?'Delivered Late':'Delivered On Time'}
+  const t=daysTo(r);if(t<0)return 'Slipped';if(t<=7)return 'At Risk';return 'On Track'}
+function dBucket(r){const t=daysTo(r);if(t==null)return 'No deadline';if(t<0)return 'Overdue';if(t<=7)return 'Due within 7d';if(t<=14)return 'Due 8-14d';if(t<=30)return 'Due 15-30d';return 'Beyond 30d'}
+const recMonth=r=>{if(r.deadlineMonth)return r.deadlineMonth;const d=r.endDate||r.ebDeadline||r.startDate||(r.createdAt||'').slice(0,10);return d?d.slice(0,7):''};
+const progOf=r=>{const p=parts(),d=p.filter(k=>r.progress&&r.progress[k]).length;return{d,t:p.length,pc:p.length?Math.round(d*100/p.length):0}};
+const progCell=r=>{const g=progOf(r);const t=phaseGroups().map(([ph,ps])=>ph+' '+phaseProg(r,ps)+'/'+ps.length).join(' · ');return `<span style="white-space:nowrap" title="${esc(t)}"><span class="pg"><i style="width:${g.pc}%"></i></span> <span class="sm">${g.d}/${g.t}</span></span>`};
+const outcomeOf=r=>r.selfReview?(r.reviewOutcome||'Done, no outcome'):'Not reviewed';
+const OUTPAL=['var(--ontime)','var(--ontrack)','var(--slipped)','var(--atrisk)','var(--late)','var(--deliv)'];
+const ocol=k=>k==='Not reviewed'?'var(--untr)':k==='Done, no outcome'?'var(--deliv)':OUTPAL[Math.max(0,LA('outcomes').findIndex(x=>x.v===k))%OUTPAL.length];
+
+/* ================= roles & access ================= */
+function role(){const r=S.me?.role;return r==='admin'||r==='ebhead'?r:'member'}
+const isAdmin=()=>role()==='admin',isEB=()=>role()==='ebhead',seesAll=()=>isAdmin()||isEB(),canExport=()=>seesAll();
+const roleLabel=r=>(ROLES.find(x=>x[0]===r)||ROLES[0])[1];
+const myDepts=()=>S.me?uniq([S.me.dept,...String(S.me.also||'').split(/[,;]/).map(x=>x.trim())].filter(Boolean)):[];
+const visible=()=>seesAll()?S.ch:S.ch.filter(r=>S.me&&(myDepts().includes(dept(r))||r.ownerId===S.me.id||r.createdByM===S.me.id));
+const canAdd=()=>S.canWrite&&(isAdmin()||(role()==='member'&&!!S.me));
+const canEditRec=r=>!r?canAdd():S.canWrite&&(isAdmin()||(role()==='member'&&S.me&&(r.ownerId===S.me.id||r.createdByM===S.me.id)));
+const activeTeam=()=>S.team.filter(m=>m.active!==false);
+
+/* ================= filters ================= */
+const FK={f:['month','dept','status','deliv','owner','group','school','subject','grade'],d:['month','dept','owner','group','school','subject','grade','deliv'],p:['month','grade','subject','owner','group','school','deliv'],r:['month','dept','grade','owner','group','school','outcome']};
+const FL={month:'Deadline month',dept:'Department',status:'Status',deliv:'Delivery status',owner:'Owner',group:'School group',school:'School',subject:'Subject',grade:'Grade',outcome:'Review outcome'};
+const cfFilterKeys=()=>customs().filter(f=>!f.off&&f.filter&&['dropdown','multi','checkbox'].includes(f.type)).map(f=>'cf:'+f.id);
+const fkeys=g=>g==='f'||g==='d'?[...FK[g],...cfFilterKeys()]:FK[g];
+function valOf(r,k){switch(k){case 'month':return recMonth(r);case 'dept':return dept(r);case 'owner':return r.ownerId||'';case 'subject':return subjOf(r);case 'deliv':return delivery(r);case 'grade':return gradeKey(r);case 'status':return r.status||'';
+  case 'outcome':return outcomeOf(r);case 'school':return schoolsOf(r);case 'group':return uniq(schoolsOf(r).map(id=>S.sById[id]?.groupId).filter(Boolean));case 'open':return r.status===doneStatus?'Completed':'Open';case 'reviewed':return r.selfReview?'Reviewed':'Not reviewed';case 'rmonth':return (r.selfReviewDate||'').slice(0,7)}
+  if(k.startsWith('cf:')){const f=cfById(k.slice(3));const v=(r.custom||{})[k.slice(3)];if(f?.type==='checkbox')return v?'Yes':'No';if(Array.isArray(v))return v;return v==null?'':String(v)}return ''}
+function labelOf(k,v){if(k==='month'||k==='rmonth')return fmtM(v);if(k==='owner')return ownerName(v);if(k==='school')return schoolName(v);if(k==='group')return groupName(v);if(k.startsWith('cf:')){const f=cfById(k.slice(3));return f&&f.type!=='checkbox'?optLabel(f,v)||v:v}return v||'(blank)'}
+function hit(val,arr){if(!arr||!arr.length)return true;if(arr.includes('__none__'))return false;return Array.isArray(val)?val.some(x=>arr.includes(x)):arr.includes(val)}
+const matchF=(r,g,skip)=>fkeys(g).every(k=>k===skip||hit(valOf(r,k),S[g][k]));
+function optsFor(g,k,data){let vals=uniq(data.flatMap(r=>{const v=valOf(r,k);return Array.isArray(v)?v:[v]}).filter(v=>v!==''));
+  for(const s of S[g][k]||[])if(s!=='__none__'&&!vals.includes(s))vals.push(s);
+  if(k==='month')vals.sort().reverse();else if(k==='grade'){const o=[...L('gradesP'),...L('gradesS')];vals.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else if(k==='deliv')vals.sort((a,b)=>BUCKETS.findIndex(x=>x[0]===a)-BUCKETS.findIndex(x=>x[0]===b));
+  else if(k==='status'){const o=L('statuses');vals.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else vals.sort((a,b)=>labelOf(k,a).localeCompare(labelOf(k,b)));
+  return vals.map(v=>[v,labelOf(k,v)])}
+function ms(g,k,label,opts){const sel=S[g][k]||[],id=g+'.'+k,open=S.openMs===id;
+  const txt=!sel.length?'All':sel.includes('__none__')?'None':sel.length===1?(opts.find(o=>o[0]===sel[0])?.[1]||'1 selected'):sel.length+' selected';
+  const q=S.msq.toLowerCase(),shown=open?opts.filter(o=>!q||o[1].toLowerCase().includes(q)):[];
+  return `<div class="ms${sel.length?' act':''}" data-ms="${esc(id)}"><span class="msl">${esc(label)}</span><button type="button" class="msb" data-msopen="${esc(id)}" aria-expanded="${open}"><span>${esc(txt)}</span><span aria-hidden="true">▾</span></button>
+  ${open?`<div class="msp"><input type="search" id="msq" placeholder="Search ${esc(label.toLowerCase())}" value="${esc(S.msq)}" aria-label="Search options">
+  <label class="msi"><input type="checkbox" data-msall="${esc(id)}" ${!sel.length?'checked':''}> <b>Select all</b></label>
+  <div class="mslist">${shown.map(o=>`<label class="msi"><input type="checkbox" data-msv="${esc(id)}" value="${esc(o[0])}" ${!sel.length||sel.includes(o[0])?'checked':''}> ${esc(o[1])}</label>`).join('')||'<p class="mut sm">No options.</p>'}</div>
+  <div class="msf"><button type="button" class="sm" data-msclear="${esc(id)}">Clear</button><button type="button" class="pri sm" data-msdone="1">Done</button></div></div>`:''}</div>`}
+function filterBar(g,data,keys){return keys.map(k=>{const lab=k.startsWith('cf:')?(cfById(k.slice(3))?.label||'Field'):FL[k];return ms(g,k,lab,optsFor(g,k,data))}).join('')}
+const anyF=g=>fkeys(g).some(k=>(S[g][k]||[]).length);
+function msToggle(id,v,on){const[g,k]=id.split('.');const all=S._msAll[id]||[];let sel=[...(S[g][k]||[])];
+  if(!sel.length)sel=[...all];sel=sel.filter(x=>x!=='__none__');if(on){if(!sel.includes(v))sel.push(v)}else sel=sel.filter(x=>x!==v);
+  if(!sel.length)sel=['__none__'];else if(all.length&&all.every(x=>sel.includes(x)))sel=[];S[g][k]=sel;saveF()}
+
+/* ================= toast ================= */
+let toastT=null,toastUndo=null;
+function toast(msg,undo){$('#toastMsg').textContent=msg;toastUndo=undo||null;$('#toastBtn').style.display=undo?'':'none';$('#toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('on'),undo?9000:4000)}
+$('#toastBtn').addEventListener('click',async()=>{const u=toastUndo;toastUndo=null;$('#toast').classList.remove('on');if(u)await u()});
+
+/* ================= small renderers ================= */
+const pill=b=>`<span class="pill" style="background:${BCOL[b]};${['Untracked','At Risk'].includes(b)?'color:#14161a':''}">${esc(b)}</span>`;
+const legend=(keys,colf)=>`<div class="legend">${keys.map(k=>`<span><span class="dot" style="background:${colf(k)}"></span>${esc(k)}</span>`).join('')}</div>`;
+const tipA=s=>`data-tip="${esc(s)}"`;
+const ddA=(g,skip,preds,label)=>`data-dd="${esc(g+'~'+skip+'~'+preds.map(([k,v])=>k+'='+encodeURIComponent(v)).join('~'))}" data-ddt="${esc(label)}"`;
+function hbars(rows,max,g,skip,key){max=max||Math.max(1,...rows.map(r=>r.v));if(!rows.length)return '<p class="mut sm">Nothing in this view.</p>';
+  return rows.map(r=>`<div class="hb"><span class="l" title="${esc(r.k)}">${esc(r.k)}</span><span class="t"><i style="width:${r.v*100/max}%;background:var(--teal)" ${tipA(r.tip||r.k+': '+r.v+(r.suf||''))}></i></span><span class="v">${r.v}${r.suf||''}</span></div>`).join('')}
+
+/* ================= routing / render ================= */
+function navItems(){const it=[['chapters','Chapters'],['dashboard',seesAll()?'Dashboard':'My department']];
+  if(seesAll()||myDepts().includes('Primary'))it.push(['primary','Primary']);it.push(['review','Self review'],['team','Team']);if(isAdmin())it.push(['setup','Setup']);return it}
+function route(){const ok=navItems().map(x=>x[0]);const h=location.hash.slice(1);S.route=ok.includes(h)?h:'chapters';S.openMs=null;render()}
+window.addEventListener('hashchange',route);
+function render(){
+  const ae=document.activeElement,aid=ae&&ae.id,ss=ae&&ae.selectionStart;
+  $('#nav').innerHTML=navItems().map(([r,l])=>`<a href="#${r}" class="${S.route===r?'on':''}">${esc(l)}</a>`).join('');
+  $('#meTx').textContent=S.me?S.me.name+' · '+roleLabel(role()):(S.user?S.user.email:'Signing in…');$('#meAv').textContent=S.me?S.me.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'?';setHH();
+  const v=$('#view');
+  if(!S.loaded.team||!S.loaded.ch){v.innerHTML=`<p class="empty">${S.err?esc(S.err):S.slow?'Still connecting to the record store… the data can’t be reached yet.':'Loading records…'}</p>`;return}
+  let h=S.err?`<div class="note err">${esc(S.err)}</div>`:'';
+  if(isEB())h+='<div class="note sm">EB Head view: you can see every chapter and dashboard and export data. Nothing can be edited from this account.</div>';
+  h+=({chapters:vChapters,dashboard:()=>vDash('d'),primary:()=>vDash('p'),review:vReview,team:vTeam,setup:vSetup})[S.route]();
+  v.innerHTML=h;
+  if(aid){const el=document.getElementById(aid);if(el){el.focus();try{if(ss!=null)el.setSelectionRange(ss,ss)}catch(e){}}}
+}
+
+/* ================= Chapters view ================= */
+function chFiltered(){const q=(S.f.q||'').trim().toLowerCase();
+  return visible().filter(r=>matchF(r,'f')&&(!q||[r.chapter,schoolsText(r),subjOf(r),ownerName(r.ownerId),gradeKey(r),r.notes,...activeCustoms().map(f=>cfText(f,(r.custom||{})[f.id]))].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(a.ebDeadline||'9999').localeCompare(b.ebDeadline||'9999')||String(a.chapter).localeCompare(String(b.chapter)))}
+const tableCustoms=()=>activeCustoms().filter(f=>f.inTable);
+function schoolCell(r){const s=schoolsOf(r);if(!s.length)return esc(r.school||'');const first=schoolName(s[0]);return `${esc(first)}${s.length>1?` <span class="badge" title="${esc(s.map(schoolName).join('\n'))}">+${s.length-1}</span>`:''}`}
+function rowsHTML(list){const adm=isAdmin(),tc=tableCustoms();
+  if(!list.length)return `<tr><td colspan="${14+tc.length}" class="empty">${visible().length?'No chapters match these filters.':(canAdd()?'No chapters yet. Add the first one with “New chapter” or use Bulk upload.':'No chapters to show yet.')}</td></tr>`;
+  return list.map(r=>`<tr class="click" data-open="${esc(r.id)}">${adm?`<td><input type="checkbox" data-sel="${esc(r.id)}" ${S.sel.has(r.id)?'checked':''} aria-label="Select"></td>`:''}
+  <td><b>${esc(r.chapter)}</b>${canEditRec(r)?'':' <span class="badge">view</span>'}</td><td>${esc(gradeKey(r))}</td><td>${esc(subjOf(r))}</td><td>${schoolCell(r)}</td><td>${esc(ownerName(r.ownerId))}</td><td>${esc(dept(r))}</td><td>${esc(r.status||'')}</td><td>${progCell(r)}</td>
+  <td style="white-space:nowrap">${r.deadlineMonth?fmtM(r.deadlineMonth):'<span class="mut">—</span>'}</td><td style="white-space:nowrap">${fmtD(r.ebDeadline)}</td><td>${pill(delivery(r))}</td><td>${r.selfReview?'✓ '+esc(r.reviewOutcome||''):'<span class="mut">—</span>'}</td>
+  ${tc.map(f=>`<td>${esc(cfText(f,(r.custom||{})[f.id]))}</td>`).join('')}</tr>`).join('')}
+const countText=l=>`${l.length} of ${visible().length} chapters${seesAll()?'':' · your department'+(myDepts().length>1?'s':'')+' ('+myDepts().join(', ')+')'}`;
+function vChapters(){const adm=isAdmin(),list=chFiltered(),tc=tableCustoms();const keys=fkeys('f').filter(k=>seesAll()||!['dept'].includes(k)||myDepts().length>1);
+  S._msAll={};for(const k of keys)S._msAll['f.'+k]=optsFor('f',k,visible()).map(o=>o[0]);
+  return `<div class="bar" style="justify-content:space-between"><h1>Chapters</h1><div class="bar" style="margin:0">
+   ${canExport()?`<button type="button" data-act="exportList">Export ${anyF('f')||S.f.q?'shown ('+list.length+')':'all'} to Excel</button>`:''}
+   ${adm?'<button type="button" data-act="bulk">Bulk upload</button>':''}${canAdd()?'<button class="pri" type="button" data-act="new">New chapter</button>':''}</div></div>
+  <div class="filters"><label style="flex:1 1 240px">Search<input type="search" id="q" value="${esc(S.f.q)}" placeholder="Chapter, school, owner, subject…"></label>${filterBar('f',visible(),keys)}${anyF('f')||S.f.q?'<button type="button" data-act="clearF">Clear filters</button>':''}</div>
+  ${adm&&S.sel.size?`<div class="note bar" style="margin:8px 0"><b>${S.sel.size} selected</b> <select id="bulkOwner" aria-label="Transfer to">${opt('','Transfer ownership to…','')}${activeTeam().map(m=>opt(m.id,m.name+(m.dept?' ('+m.dept+')':''),'')).join('')}</select><button type="button" data-act="bulkOwner">Transfer</button><button type="button" class="dan" data-act="bulkDel">Delete</button><button type="button" data-act="selNone">Clear selection</button></div>`:''}
+  <p class="mut sm" id="count">${esc(countText(list))}</p>
+  <div class="tw"><table class="stack"><thead><tr>${adm?`<th><input type="checkbox" data-act="selAll" aria-label="Select all shown"></th>`:''}<th>Chapter</th><th>Grade</th><th>Subject</th><th>Schools</th><th>Owner</th><th>Department</th><th>Status</th><th>Progress</th><th>Deadline month</th><th>EB deadline</th><th>Delivery</th><th>Self review</th>${tc.map(f=>`<th>${esc(f.label)}</th>`).join('')}</tr></thead><tbody id="rows">${rowsHTML(list)}</tbody></table></div>`}
+
+/* ================= Dashboards ================= */
+function dashBase(g){let A=visible();if(!seesAll())A=A.filter(r=>myDepts().includes(dept(r)));if(g==='p')A=A.filter(r=>dept(r)==='Primary');return A}
+const dset=(g,skip)=>dashBase(g).filter(r=>matchF(r,g,skip));
+function ring(items,total,center,sub,g,skip,key){const C=80,R=70,r=46;let a=-Math.PI/2,paths='';const gap=items.length>1?0.025:0,sel=S[g][key]||[];
+  const pt=(rad,ang)=>[(C+rad*Math.cos(ang)).toFixed(2),(C+rad*Math.sin(ang)).toFixed(2)];const dimK=k=>sel.length&&!hit(k,sel)?' class="dim"':'';
+  for(const it of items){const sweep=it.v/total*2*Math.PI;const a0=a+gap,a1=a+sweep-gap;a+=sweep;if(it.v<=0)continue;
+    const at=`${dimK(it.k)} ${ddA(g,skip,[[key,it.k]],it.k)} ${tipA(`${it.v} chapters · ${pct(it.v,total)}%\n${it.k}\nClick for options`)}`;
+    if(items.length===1){paths+=`<circle${at} cx="${C}" cy="${C}" r="${(R+r)/2}" fill="none" stroke="${it.c}" stroke-width="${R-r}"/>`;continue}
+    const Lg=a1-a0>Math.PI?1:0,[x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r,a1),[x3,y3]=pt(r,a0);
+    paths+=`<path${at} fill="${it.c}" d="M${x0} ${y0}A${R} ${R} 0 ${Lg} 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 ${Lg} 0 ${x3} ${y3}Z"/>`}
+  const lg=items.map(it=>`<button type="button" class="${sel.length&&!hit(it.k,sel)?'dim':''}" ${ddA(g,skip,[[key,it.k]],it.k)}><span class="dot" style="background:${it.c}"></span><span>${esc(it.k)}</span><b>${it.v}</b><span class="mut">${pct(it.v,total)}%</span></button>`).join('');
+  return `<div class="donut"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(sub)}">${paths}<text x="80" y="80" text-anchor="middle" class="dn">${esc(center)}</text><text x="80" y="100" text-anchor="middle" class="ds">${esc(sub)}</text></svg><div class="lg">${lg}</div></div>`}
+function gauge(v,label,sub){const col=v>=80?'var(--ontime)':v>=60?'var(--atrisk)':'var(--slipped)',word=v>=80?'Good':v>=60?'Watch':'Low';
+  return `<div class="gg" ${tipA(label+': '+v+'%\n'+sub)}><svg viewBox="0 0 120 70" role="img" aria-label="${esc(label)} ${v}%"><path d="M12 62A48 48 0 0 1 108 62" pathLength="100" fill="none" stroke="var(--track)" stroke-width="12" stroke-linecap="round"/>${v>0?`<path d="M12 62A48 48 0 0 1 108 62" pathLength="100" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${v} 100"/>`:''}<text x="60" y="58" text-anchor="middle" class="gv">${v}%</text></svg><b>${esc(label)}</b><span class="mut sm">${word} · ${esc(sub)}</span></div>`}
+// stacked rows: groups [{k, x, v, segs:[{k,v,c,sk}]}], rowKey filters, segKey optional
+function stackRows(groups,g,skip,rowKey,segKey,max,extra){max=max||Math.max(1,...groups.map(x=>x.v));const sel=S[g][rowKey]||[];if(!groups.length)return '<p class="mut sm">Nothing in this view.</p>';
+  return groups.map(x=>`<div class="hr ${extra||''} ${sel.length&&!hit(x.x??x.k,sel)?'dim':''}" ${ddA(g,skip,[[rowKey,x.x??x.k]],x.k)}><span class="l" title="${esc(x.k)}">${esc(x.k)}</span><span class="t">${x.segs.filter(s=>s.v).map(s=>`<i style="width:${s.v*100/max}%;background:${s.c}" ${segKey?ddA(g,skip,[[rowKey,x.x??x.k],[segKey,s.sk??s.k]],x.k+' · '+s.k):''} ${tipA(`${s.v} · ${x.k}\n${s.k}\nClick for options`)}></i>`).join('')}</span><span class="v">${x.v}</span>${x.after||''}</div>`).join('')}
+function trendCols(data,g,skip,mkey,segFn,segKeys,segCol,segKey){const by={};data.forEach(r=>{const m=valOf(r,mkey);if(m)(by[m]=by[m]||[]).push(r)});
+  const ms_=Object.keys(by).sort().slice(-12),mx=Math.max(1,...ms_.map(m=>by[m].length)),sel=S[g][mkey]||[];if(!ms_.length)return '<p class="mut">No months yet.</p>';
+  return `<div class="cols">${ms_.map(m=>{const c=countBy(by[m],segFn);return `<div class="col ${sel.length&&!hit(m,sel)?'dim':''}"><span class="tv">${by[m].length}</span><span class="stk" style="height:${by[m].length*100/mx}%">${segKeys.filter(k=>c[k]).map(k=>`<i style="flex:${c[k]};background:${segCol(k)}" ${ddA(g,skip,[[mkey,m],[segKey,k]],fmtM(m)+' · '+k)} ${tipA(`${c[k]} · ${fmtM(m)}\n${k}\nClick for options`)}></i>`).join('')}</span></div>`}).join('')}</div><div class="xl">${ms_.map(m=>`<span>${MON[+m.slice(5)-1]} ${m.slice(2,4)}</span>`).join('')}</div>${legend(segKeys,segCol)}`}
+function heatmap(data,g,skip,rk,ck,rows,cols,rlab,clab){const cell={};data.forEach(r=>{const rv=valOf(r,rk),cv=valOf(r,ck);for(const a of [].concat(rv))for(const b of [].concat(cv)){const k=a+'|'+b;cell[k]=(cell[k]||0)+1}});const hmax=Math.max(1,...Object.values(cell));
+  if(!rows.length||!cols.length)return '<p class="mut">Not enough data yet.</p>';
+  return `<div class="scroll"><table class="heat"><thead><tr><th></th>${cols.map(c=>`<th>${esc(clab(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(rv=>`<tr><th>${esc(rlab(rv))}</th>${cols.map(cv=>{const v=cell[rv+'|'+cv]||0,p=v?Math.round(12+88*v/hmax):0;
+    return `<td><button type="button" ${v?ddA(g,skip,[[rk,rv],[ck,cv]],rlab(rv)+' · '+clab(cv)):''} style="background:${v?`color-mix(in oklab,var(--ontrack) ${p}%,var(--card))`:'transparent'};color:${p>55?'#fff':'var(--ink)'}" ${tipA(`${v} chapters\n${rlab(rv)} · ${clab(cv)}${v?'\nClick for options':''}`)}>${v||''}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="mut sm">Darker = more chapters.</p>`}
+const kc=(g,lab,v,sub,c,key,val)=>`<${key?'button type="button" '+ddA(g,'',[[key,val]],lab):'div'} class="kc" style="--c:${c}"><span class="lab">${lab}</span><b>${v}</b><span class="mut sm">${sub}</span></${key?'button':'div'}>`;
+function dashHead(g,title,keys){const base=dashBase(g);S._msAll=S._msAll||{};for(const k of keys)S._msAll[g+'.'+k]=optsFor(g,k,base).map(o=>o[0]);const n=dset(g,'').length;
+  const act=keys.filter(k=>(S[g][k]||[]).length);
+  let h=`<div class="bar" style="justify-content:space-between;margin-top:0"><div><h1>${esc(title)}</h1><p class="mut sm" style="margin:4px 0 0">${n} chapters in view${act.length?' · filtered by '+esc(act.map(k=>k.startsWith('cf:')?cfById(k.slice(3))?.label:FL[k]).join(', ')):' · no filters'}</p></div>
+</div>`;
+  if(!base.length)h+='<div class="note sm">No chapters here yet. The charts fill in as soon as chapters are added.</div>';
+  h+=`<div class="slc"><div class="filters" style="margin:0">${filterBar(g,base,keys)}${act.length?`<button type="button" data-act="resetDash" data-g="${g}">Clear all filters</button>`:''}</div>
+  <p class="mut sm" style="margin:6px 0 0">Hover any chart for numbers. Click a bar, slice, cell or card to see its chapters or filter the page.</p></div>`;return h}
+function vDash(g){const P=g==='p';const keys=fkeys(g).filter(k=>seesAll()||k!=='dept');
+  const title=P?'Primary department dashboard':seesAll()?'Content operations dashboard':(myDepts().join(' & ')||'Department')+' dashboard';
+  let h=dashHead(g,title,keys);const L0=dset(g,''),n=L0.length;if(!n)return h+'<p class="empty">No chapters match these filters.</p>';
+  const bc=countBy(L0,delivery),done=L0.filter(r=>r.status===doneStatus).length,judged=(bc['Delivered On Time']||0)+(bc['Delivered Late']||0);
+  const onTime=pct(bc['Delivered On Time']||0,judged),wd=L0.filter(r=>r.ebDeadline).length,comp=pct(wd,n),avgP=Math.round(L0.reduce((s,r)=>s+progOf(r).pc,0)/n),rv=L0.filter(r=>r.selfReview).length,rev=pct(rv,n);
+  h+=`<div class="kp">${kc(g,'Total chapters',n,'in this view','var(--teal)')}${kc(g,'Completed',done,pct(done,n)+'% of chapters','var(--ontime)','status',doneStatus)}${kc(g,'Slipped',bc['Slipped']||0,'past deadline, not done','var(--slipped)','deliv','Slipped')}${kc(g,'At risk',bc['At Risk']||0,'due within 7 days','var(--atrisk)','deliv','At Risk')}
+  ${kc(g,'On-time delivery',onTime+'%',judged+' judged deliveries','var(--ontrack)')}${kc(g,'Deadline compliance',comp+'%','have an EB deadline','var(--deliv)')}${kc(g,'Average progress',avgP+'%','checklist ticked','var(--teal)')}${kc(g,'Self-reviewed',rev+'%','MCQ self review done','var(--late)')}</div>`;
+  const Dd=dset(g,'deliv'),dbc=countBy(Dd,delivery);
+  const donut=ring(BUCKETS.map(([b])=>({k:b,v:dbc[b]||0,c:BCOL[b]})).filter(x=>x.v),Dd.length,String(Dd.length),'chapters',g,'deliv','deliv');
+  const trend=trendCols(dset(g,'month'),g,'month','month',delivery,BUCKETS.map(b=>b[0]),k=>BCOL[k],'deliv');
+  const distinct=a=>new Set(a.map(cgKey)).size;const segD=a=>{const c=countBy(a,delivery);return BUCKETS.filter(([b])=>c[b]).map(([b])=>({k:b,v:c[b],c:BCOL[b]}))};
+  // second card: dept (main) or grade (primary)
+  let wcard;
+  if(P){const Dg=dset(g,'grade'),byG={};Dg.forEach(r=>{(byG[gradeKey(r)]=byG[gradeKey(r)]||[]).push(r)});const order=gradesFor('Primary');
+    const gg=Object.keys(byG).sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(k=>({k:'Grade '+k,x:k,v:distinct(byG[k]),segs:segD(byG[k])}));
+    wcard=`<div class="pc s6"><h3>Workload by grade</h3><p class="mut sm">Distinct chapters: the same chapter name in two grades counts twice</p>${stackRows(gg,g,'grade','grade','deliv')}${legend(BUCKETS.map(b=>b[0]),k=>BCOL[k])}</div>`}
+  else{const Dp=dset(g,'dept'),byD={};Dp.forEach(r=>{(byD[dept(r)]=byD[dept(r)]||[]).push(r)});
+    const dg=Object.entries(byD).map(([k,a])=>({k,v:a.length,segs:segD(a)})).sort((a,b)=>b.v-a.v);
+    wcard=`<div class="pc s6"><h3>Department workload and status</h3>${stackRows(dg,g,'dept','dept','deliv')}${legend(BUCKETS.map(b=>b[0]),k=>BCOL[k])}</div>`}
+  const Do=dset(g,'owner'),byO={};Do.forEach(r=>{(byO[r.ownerId]=byO[r.ownerId]||[]).push(r)});
+  const og=Object.entries(byO).map(([id,a])=>{const c=countBy(a,r=>valOf(r,'open'));const ap=Math.round(a.reduce((s,r)=>s+progOf(r).pc,0)/a.length);
+    return{k:ownerName(id),x:id,v:a.length,segs:[{k:'Completed',v:c.Completed||0,c:'var(--ontime)'},{k:'Open',v:c.Open||0,c:'var(--ontrack)'}],after:`<span class="pgw"><span class="pg"><i style="width:${ap}%"></i></span> ${ap}%</span>`}}).sort((a,b)=>b.v-a.v).slice(0,14);
+  const Ds=dset(g,'school'),scc={};Ds.forEach(r=>schoolsOf(r).forEach(s=>{scc[s]=(scc[s]||0)+1}));
+  const sg=Object.entries(scc).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([id,v])=>({k:schoolName(id),x:id,v,segs:[{k:'Chapters',v,c:'var(--teal)'}]}));
+  let heat;
+  if(P){const Dh=dashBase(g).filter(r=>matchF(r,g,'grade')&&matchF(r,g,'subject'));const order=gradesFor('Primary');
+    heat=`<div class="pc s8"><h3>Grade × subject</h3>${heatmap(Dh,g,'',  'grade','subject',uniq(Dh.map(gradeKey)).sort((a,b)=>order.indexOf(a)-order.indexOf(b)),uniq(Dh.map(subjOf)).sort(),x=>'Grade '+x,x=>x)}</div>`}
+  else{const Dh=dashBase(g).filter(r=>matchF(r,g,'month')&&matchF(r,g,'dept'));
+    heat=`<div class="pc s8"><h3>Department × deadline month</h3>${heatmap(Dh,g,'','dept','month',uniq(Dh.map(dept)).sort(),uniq(Dh.map(recMonth).filter(Boolean)).sort().slice(-8),x=>x,x=>MON[+x.slice(5)-1]+' '+x.slice(2,4))}</div>`}
+  const open=L0.filter(r=>r.status!==doneStatus);
+  const partRows=phaseGroups().map(([ph,ps])=>{const v=open.length?Math.round(open.reduce((s,r)=>s+phaseProg(r,ps)/ps.length,0)*100/open.length):0;return{k:ph,v,suf:'%',tip:`${ph}: on average ${v}% of its ${ps.length} sections ticked`}});
+  const partDetail=phaseGroups().map(([ph,ps])=>`<details><summary class="sm" style="cursor:pointer;margin-top:6px">${esc(ph)} sections</summary>${hbars(ps.map(k=>{const v=pct(open.filter(r=>r.progress&&r.progress[k]).length,open.length);return{k,v,suf:'%',tip:`${v}% of open chapters have ${k} ticked`}}),100)}</details>`).join('');
+  const att=L0.filter(r=>['Slipped','At Risk'].includes(delivery(r))).sort((a,b)=>a.ebDeadline.localeCompare(b.ebDeadline));
+  h+=`<div class="pgrid">
+  <div class="pc s4"><h3>Delivery status</h3>${donut}</div>
+  <div class="pc s8"><h3>Chapters by deadline month</h3><p class="mut sm">Stacked by delivery status</p>${trend}</div>
+  ${wcard}
+  <div class="pc s6"><h3>${P?'Primary team workload':'Owner workload'}</h3><p class="mut sm">Completed vs open chapters · average checklist progress on the right</p>${stackRows(og,g,'owner','owner','open',0,'own')}${legend(['Completed','Open'],k=>k==='Completed'?'var(--ontime)':'var(--ontrack)')}</div>
+  ${heat}
+  <div class="pc s4"><h3>Health scores</h3><div class="gauges">${gauge(onTime,'On-time delivery',judged+' judged')}${gauge(comp,'Deadline compliance',wd+' of '+n)}${gauge(rev,'Self-reviewed',rv+' of '+n)}</div></div>
+  <div class="pc s6"><h3>Chapters by school</h3><p class="mut sm">A chapter for several schools counts once for each${sg.length===12?' · top 12':''}</p>${stackRows(sg,g,'school','school','')}</div>
+  <div class="pc s6"><h3>PLTC progress, open chapters</h3><p class="mut sm">Average share of each phase’s sections ticked across the ${open.length} open chapters. Open a phase for its sections.</p>${open.length?hbars(partRows,100)+partDetail:'<p class="mut">No open chapters.</p>'}</div>
+  <div class="pc s12"><h3>Needs attention: slipped and at risk (${att.length})</h3>${att.length?attTable(att):'<p class="mut">Nothing slipped or at risk in this view.</p>'}</div></div>`;
+  return h}
+function attTable(att){return `<div class="tw" style="max-height:420px"><table class="stack"><thead><tr><th>Chapter</th><th>Grade</th><th>Owner</th><th>Department</th><th>Schools</th><th>EB deadline</th><th class="n">Days</th><th>Progress</th><th>Status</th></tr></thead><tbody>${att.slice(0,80).map(r=>{const t=daysTo(r);return `<tr ${r._sample?'':`class="click" data-open="${esc(r.id)}"`}><td><b>${esc(r.chapter)}</b></td><td>${esc(gradeKey(r))}</td><td>${esc(ownerName(r.ownerId))}</td><td>${esc(dept(r))}</td><td>${schoolCell(r)}</td><td style="white-space:nowrap">${fmtD(r.ebDeadline)}</td><td class="n">${t<0?(-t)+' late':t+' left'}</td><td>${progCell(r)}</td><td>${pill(delivery(r))}</td></tr>`}).join('')}</tbody></table></div>`}
+
+/* ================= Self-review dashboard ================= */
+function vReview(){const g='r',keys=fkeys(g).filter(k=>seesAll()||k!=='dept');
+  let h=dashHead(g,'Self-review dashboard',keys);const L0=dset(g,''),n=L0.length;if(!n)return h+'<p class="empty">No chapters match these filters.</p>';
+  const rv=L0.filter(r=>r.selfReview),oc=countBy(L0,outcomeOf),firstOk=L('outcomes')[0];
+  const doneNo=L0.filter(r=>r.status===doneStatus&&!r.selfReview);
+  const okeys=[...LA('outcomes').map(x=>x.v).filter(k=>oc[k]),'Done, no outcome','Not reviewed'].filter(k=>oc[k]);
+  h+=`<div class="kp k6">${kc(g,'Chapters',n,'in this view','var(--teal)')}${kc(g,'Self-reviewed',rv.length,pct(rv.length,n)+'% of chapters','var(--ontime)','outcome','__reviewed')}${kc(g,'Not reviewed',n-rv.length,pct(n-rv.length,n)+'% of chapters','var(--untr)','outcome','Not reviewed')}
+  ${kc(g,firstOk||'Passed',oc[firstOk]||0,'review outcome','var(--ontrack)','outcome',firstOk)}${kc(g,'Needs rework',oc['Needs rework']||0,'review outcome','var(--slipped)','outcome','Needs rework')}${kc(g,'Completed, not reviewed',doneNo.length,'delivered without self review','var(--late)')}</div>`;
+  const Do=dset(g,'outcome'),doc=countBy(Do,outcomeOf);
+  const donut=ring(okeys.map(k=>({k,v:doc[k]||0,c:ocol(k)})).filter(x=>x.v),Do.length,pct(Do.filter(r=>r.selfReview).length,Do.length)+'%','self-reviewed',g,'outcome','outcome');
+  const segO=a=>{const c=countBy(a,outcomeOf);return okeys.filter(k=>c[k]).map(k=>({k,v:c[k],c:ocol(k)}))};
+  const Dp=dset(g,'dept'),byD={};Dp.forEach(r=>{(byD[dept(r)]=byD[dept(r)]||[]).push(r)});
+  const dg=Object.entries(byD).map(([k,a])=>({k,v:a.length,segs:segO(a)})).sort((a,b)=>b.v-a.v);
+  const Dw=dset(g,'owner'),byO={};Dw.forEach(r=>{(byO[r.ownerId]=byO[r.ownerId]||[]).push(r)});
+  const og=Object.entries(byO).map(([id,a])=>{const c=countBy(a,r=>valOf(r,'reviewed'));return{k:ownerName(id),x:id,v:a.length,segs:[{k:'Reviewed',v:c.Reviewed||0,c:'var(--ontime)'},{k:'Not reviewed',v:c['Not reviewed']||0,c:'var(--untr)'}],after:`<span class="pgw">${pct(c.Reviewed||0,a.length)}% done</span>`}}).sort((a,b)=>b.v-a.v).slice(0,14);
+  const Dg=dset(g,'grade'),byG={};Dg.forEach(r=>{(byG[gradeKey(r)]=byG[gradeKey(r)]||[]).push(r)});const gorder=[...L('gradesP'),...L('gradesS')];
+  const gg=Object.keys(byG).sort((a,b)=>gorder.indexOf(a)-gorder.indexOf(b)).map(k=>({k:'Grade '+k,x:k,v:byG[k].length,segs:segO(byG[k])}));
+  const trend=trendCols(L0.filter(r=>r.selfReviewDate),g,'','rmonth',outcomeOf,okeys.filter(k=>k!=='Not reviewed'),ocol,'outcome');
+  const list=[...L0].sort((a,b)=>(b.selfReviewDate||'').localeCompare(a.selfReviewDate||''));
+  h+=`<div class="pgrid"><div class="pc s4"><h3>Review outcomes</h3>${donut}</div>
+  <div class="pc s8"><h3>Self reviews done per month</h3><p class="mut sm">By self review date, stacked by outcome</p>${trend}</div>
+  <div class="pc s6"><h3>Review outcome by department</h3>${stackRows(dg,g,'dept','dept','outcome')}${legend(okeys,ocol)}</div>
+  <div class="pc s6"><h3>Reviewed vs not, by owner</h3>${stackRows(og,g,'owner','owner','reviewed',0,'own')}${legend(['Reviewed','Not reviewed'],k=>k==='Reviewed'?'var(--ontime)':'var(--untr)')}</div>
+  <div class="pc s6"><h3>Review outcome by grade</h3>${stackRows(gg,g,'grade','grade','outcome')}</div>
+  <div class="pc s6"><h3>Completed but not self-reviewed (${doneNo.length})</h3>${doneNo.length?`<div class="tw" style="max-height:340px"><table class="stack"><thead><tr><th>Chapter</th><th>Grade</th><th>Owner</th><th>End date</th></tr></thead><tbody>${doneNo.slice(0,80).map(r=>`<tr ${r._sample?'':`class="click" data-open="${esc(r.id)}"`}><td>${esc(r.chapter)}</td><td>${esc(gradeKey(r))}</td><td>${esc(ownerName(r.ownerId))}</td><td>${fmtD(r.endDate)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Every completed chapter in this view has been self-reviewed.</p>'}</div>
+  <div class="pc s12"><h3>Self review details</h3><div class="tw" style="max-height:440px"><table class="stack"><thead><tr><th>Chapter</th><th>Grade</th><th>Owner</th><th>Department</th><th>Status</th><th>Self review</th><th>Outcome</th><th>Review date</th></tr></thead><tbody>${list.slice(0,300).map(r=>`<tr ${r._sample?'':`class="click" data-open="${esc(r.id)}"`}><td>${esc(r.chapter)}</td><td>${esc(gradeKey(r))}</td><td>${esc(ownerName(r.ownerId))}</td><td>${esc(dept(r))}</td><td>${esc(r.status)}</td><td>${r.selfReview?'Yes':'No'}</td><td>${esc(r.selfReview?r.reviewOutcome||'—':'')}</td><td style="white-space:nowrap">${r.selfReviewDate?fmtD(r.selfReviewDate):''}</td></tr>`).join('')}</tbody></table></div>${list.length>300?`<p class="mut sm">Showing 300 of ${list.length}. Click a chart to see a narrower set, or export it.</p>`:''}</div></div>`;
+  return h}
+
+/* ================= drill-through popover & data dialog ================= */
+function parseDD(s){const[g,skip,...pr]=s.split('~');return{g,skip,preds:pr.filter(Boolean).map(p=>{const i=p.indexOf('=');return[p.slice(0,i),decodeURIComponent(p.slice(i+1))]})}}
+function ddRows(spec){const{g,skip,preds}=parseDD(spec);let base=g==='f'?chFiltered():dset(g,skip);
+  return base.filter(r=>preds.every(([k,v])=>v==='__reviewed'?r.selfReview:hit(valOf(r,k),[v])))}
+const pop=$('#pop');
+function openPop(el,x,y){const spec=el.dataset.dd,{g,preds}=parseDD(spec),rows=ddRows(spec);const fk=fkeys(g);
+  const filt=preds.filter(([k,v])=>fk.includes(k)&&v!=='__reviewed');const same=filt.length&&filt.every(([k,v])=>(S[g][k]||[]).length===1&&S[g][k][0]===v);
+  pop.innerHTML=`<b>${esc(el.dataset.ddt||'')}</b><div class="mut">${rows.length} chapter${rows.length===1?'':'s'}</div><button type="button" class="pri" data-popview="1">View the underlying data</button>${filt.length?`<button type="button" data-popfilter="1">${same?'Remove this filter':'Filter the page by this'}</button>`:''}`;
+  pop._spec=spec;pop.style.display='block';const w=pop.offsetWidth,hh=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(x+8,innerWidth-w-8))+'px';pop.style.top=Math.max(8,Math.min(y+8,innerHeight-hh-8))+'px';tip.style.display='none'}
+const closePop=()=>{pop.style.display='none'};
+pop.addEventListener('click',e=>{const spec=pop._spec;if(!spec)return;const{g,preds}=parseDD(spec);
+  if(e.target.closest('[data-popview]')){closePop();openData(pop.querySelector('b').textContent,ddRows(spec))}
+  else if(e.target.closest('[data-popfilter]')){closePop();const fk=fkeys(g),filt=preds.filter(([k,v])=>fk.includes(k)&&v!=='__reviewed');const same=filt.every(([k,v])=>(S[g][k]||[]).length===1&&S[g][k][0]===v);
+    for(const[k,v]of filt)S[g][k]=same?[]:[v];saveF();render()}});
+function dataCols(){const P=parts(),cf=customs().filter(f=>!f.off);
+  return [['Record ID',r=>r._sample?'':r.id],['Chapter',r=>r.chapter],['Layout',r=>r.layout||(r.gradePrimary?'Primary':'Secondary')],['Grade',gradeKey],['Subject',subjOf],['Schools',schoolsText],['School groups',r=>valOf(r,'group').map(groupName).join('; ')],['Owner',r=>ownerName(r.ownerId)],['Department',dept],['Status',r=>r.status||''],
+    ['Start date',r=>r.startDate||''],['EB Deadline Date',r=>r.ebDeadline||''],['Deadline month',r=>r.deadlineMonth?fmtM(r.deadlineMonth):''],['End date',r=>r.endDate||''],['Delivery status',delivery],['Progress',r=>{const p=progOf(r);return p.d+'/'+p.t}],
+    ...P.map(k=>[k,r=>r.progress&&r.progress[k]?'Yes':'']),['Self review done',r=>r.selfReview?'Yes':'No'],['Review outcome',r=>r.reviewOutcome||''],['Self review date',r=>r.selfReviewDate||''],['Notes',r=>r.notes||''],
+    ...cf.map(f=>[f.label,r=>cfText(f,(r.custom||{})[f.id])])]}
+function openData(title,rows){S.dd={title,rows};closePopAll();renderData();$('#ov').classList.add('on')}
+function renderData(){const{title,rows}=S.dd;const show=[['Chapter',r=>`<b>${esc(r.chapter)}</b>`],['Grade',r=>esc(gradeKey(r))],['Subject',r=>esc(subjOf(r))],['Schools',schoolCell],['Owner',r=>esc(ownerName(r.ownerId))],['Department',r=>esc(dept(r))],['Status',r=>esc(r.status||'')],['Progress',progCell],['Deadline month',r=>r.deadlineMonth?fmtM(r.deadlineMonth):'—'],['EB deadline',r=>fmtD(r.ebDeadline)],['Delivery',r=>pill(delivery(r))],['Self review',r=>r.selfReview?'✓ '+esc(r.reviewOutcome||''):'—'],...tableCustoms().map(f=>[f.label,r=>esc(cfText(f,(r.custom||{})[f.id]))])];
+  $('#dlg').className='dlg wide';$('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><div><h2>${esc(title)}</h2><p class="mut sm" style="margin:4px 0 0">${rows.length} chapter${rows.length===1?'':'s'} behind this number</p></div><div class="bar" style="margin:0">${canExport()&&rows.length?'<button type="button" class="pri" data-fact="exportDD">Export to Excel</button>':''}<button type="button" data-fact="close">Close</button></div></div>
+  ${rows.length?`<div class="tw" style="max-height:66vh"><table class="stack"><thead><tr>${show.map(c=>`<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(r=>`<tr ${r._sample?'':`class="click" data-open="${esc(r.id)}"`}>${show.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${rows.length>500?`<p class="mut sm">Showing 500 of ${rows.length}. The export has all of them.</p>`:''}`:'<p class="empty">No chapters.</p>'}
+  ${!canExport()?'<p class="mut sm">Export is available to admins and EB Heads.</p>':''}`}
+let xlsxP=null;
+function loadXLSX(){if(window.XLSX)return Promise.resolve();if(!xlsxP)xlsxP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=res;s.onerror=()=>{xlsxP=null;rej(new Error('Could not load the spreadsheet tool. Check your connection and try again.'))};document.head.appendChild(s)});return xlsxP}
+async function saveXlsx(filename,sheets){try{await loadXLSX();const wb=XLSX.utils.book_new();for(const[name,aoa,widths]of sheets){const ws=XLSX.utils.aoa_to_sheet(aoa);if(widths)ws['!cols']=widths.map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31))}
+  XLSX.writeFile(wb,filename);toast('Downloaded '+filename)}catch(e){toast(e?.message||'Couldn’t create the file.')}}
+function exportRows(rows,name){if(!canExport()){toast('Export is for admins and EB Heads.');return}const cols=dataCols();const real=rows.filter(r=>!r._sample);
+  const aoa=[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>c[1](r)))];saveXlsx(`EduBrisk_CRM_${name}_${todayStr()}.xlsx`,[['Chapters',aoa,cols.map(c=>Math.min(40,Math.max(10,c[0].length+2)))]])}
+
+/* ================= chapter form ================= */
+let F=null;
+function blankRec(){const own=isAdmin()?'':(S.me?.id||'');return{layout:layoutForOwner(own)||'Secondary',g:'',s:'',chapter:'',schools:[],ownerId:own,status:L('statuses')[0]||'Not Started',startDate:todayStr(),ebDeadline:'',deadlineMonth:'',progress:{},endDate:'',selfReview:false,reviewOutcome:'',selfReviewDate:'',notes:'',custom:{}}}
+function openForm(id,clone){const r=id?S.ch.find(c=>c.id===id):null;if(id&&!r)return;closePopAll();
+  if(r){const layout=r.layout||(r.gradePrimary?'Primary':'Secondary');
+    F={...r,layout,g:r.gradePrimary||r.grade||'',s:r.subject||r.subjectsSecondary||'',schools:[...schoolsOf(r)],progress:{...(r.progress||{})},custom:JSON.parse(JSON.stringify(r.custom||{})),deadlineMonth:r.deadlineMonth||'',_prev:r}}
+  else F=blankRec();
+  if(clone&&r){F._prev=null;F._cloneOf=r.chapter;F.status=L('statuses')[0]||'Not Started';F.progress={};F.selfReview=false;F.reviewOutcome='';F.selfReviewDate='';F.endDate='';F.startDate=todayStr();if(!isAdmin())F.ownerId=S.me?.id||F.ownerId;delete F.id;delete F.createdAt;delete F.createdBy;delete F.createdByM}
+  F._errs=[];F._del=false;F._sq='';$('#dlg').className='dlg';renderForm();$('#ov').classList.add('on');setTimeout(()=>$('#dlg [name=chapter]')?.focus(),30)}
+function toRecord(){const P=F.layout==='Primary';const cf={};for(const f of activeCustoms(F.layout)){const v=F.custom[f.id];if(v!==undefined&&v!==''&&!(Array.isArray(v)&&!v.length))cf[f.id]=v}
+  for(const[k,v]of Object.entries(F.custom||{}))if(!(k in cf)&&!activeCustoms(F.layout).some(f=>f.id===k)&&v!==undefined)cf[k]=v;
+  return{layout:F.layout,chapter:String(F.chapter||'').trim(),schools:[...F.schools],gradePrimary:P?F.g:'',grade:P?'':F.g,subject:P?F.s:'',subjectsSecondary:P?'':F.s,ownerId:F.ownerId,status:F.status,startDate:F.startDate||'',ebDeadline:F.ebDeadline||'',deadlineMonth:F.deadlineMonth||'',
+    progress:Object.fromEntries(Object.entries(F.progress||{}).filter(([,v])=>v)),endDate:F.endDate||'',selfReview:!!F.selfReview,reviewOutcome:F.selfReview?F.reviewOutcome||'':'',selfReviewDate:F.selfReviewDate||'',notes:String(F.notes||'').trim(),custom:cf}}
+function formPreview(){const rec=toRecord();return `<div><b>Department</b>${esc(dept(rec))}</div><div><b>Delivery status</b>${pill(delivery(rec))}</div><div><b>Chapter grade key</b>${esc(cgKey(rec))}</div><div><b>Deadline window</b>${esc(dBucket(rec))}</div><div><b>Progress</b>${progCell(rec)}</div><div style="grid-column:1/-1"><b>By phase</b>${phaseGroups().map(([ph,ps])=>esc(ph)+' '+phaseProg(rec,ps)+'/'+ps.length).join(' · ')}</div>${rec.deadlineMonth&&rec.ebDeadline&&rec.ebDeadline.slice(0,7)!==rec.deadlineMonth?`<div style="grid-column:1/-1;color:var(--amber)"><b>Check</b>Deadline month (${fmtM(rec.deadlineMonth)}) differs from the EB Deadline Date’s month (${fmtM(rec.ebDeadline.slice(0,7))}).</div>`:''}`}
+const lab=(id,extra)=>{const c=cfg(id);return `${esc(c.label)}${c.required?' *':''}${extra||''}`};
+const hlp=id=>{const c=cfg(id);return c.help?`<span class="help">${esc(c.help)}</span>`:''};
+function optsWithCurrent(list,cur){return cur&&!list.includes(cur)?[...list,cur]:list}
+function schoolBox(dis){const q=F._sq.toLowerCase(),sel=new Set(F.schools);const act=S.schools.filter(s=>s.active!==false||sel.has(s.id));
+  const groups=S.groups.map(gr=>{const m=act.filter(s=>s.groupId===gr.id);return{gr,m,all:m.length&&m.every(s=>sel.has(s.id))}}).filter(x=>x.m.length);
+  const list=act.filter(s=>!q||s.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  return `<div class="schoolbox"><div class="chips">${F.schools.length?F.schools.map(id=>`<span class="chip">${esc(schoolName(id))}</span>`).join(''):'<span class="mut sm">No schools selected</span>'}</div>
+  ${dis?'':`${groups.length?`<div class="sm mut" style="font-weight:600;margin-top:6px">Select a whole group</div><div class="chips">${groups.map(x=>`<button type="button" class="gchip ${x.all?'on':''}" data-sgroup="${esc(x.gr.id)}">${x.all?'✓ ':''}${esc(x.gr.name)} (${x.m.length})</button>`).join('')}</div>`:''}
+  <input type="search" id="sq" placeholder="Search schools" value="${esc(F._sq)}" aria-label="Search schools" style="min-height:38px;margin-top:6px">
+  <div class="slist">${list.map(s=>`<label class="msi"><input type="checkbox" data-school="${esc(s.id)}" ${sel.has(s.id)?'checked':''}> ${esc(s.name)}</label>`).join('')||'<p class="mut sm">No schools match. Admins add schools under Setup.</p>'}</div>
+  ${F.schools.length?'<button type="button" class="sm" data-act2="clearSchools">Clear schools</button>':''}`}</div>`}
+function cfInput(f,dis){const v=F.custom[f.id],nm=`cf:${f.id}`,req=f.required?' *':'',help=f.help?`<span class="help">${esc(f.help)}</span>`:'';const opts=(f.options||[]).filter(o=>!o.off||o.id===v||(Array.isArray(v)&&v.includes(o.id)));
+  switch(f.type){case 'long':return `<label style="grid-column:1/-1">${esc(f.label)}${req}<textarea name="${nm}" rows="3" ${dis}>${esc(v||'')}</textarea>${help}</label>`;
+    case 'number':return `<label>${esc(f.label)}${req}<input type="number" name="${nm}" value="${esc(v??'')}" ${dis}>${help}</label>`;
+    case 'date':return `<label>${esc(f.label)}${req}<input type="date" name="${nm}" value="${esc(v||'')}" ${dis}>${help}</label>`;
+    case 'dropdown':return `<label>${esc(f.label)}${req}<select name="${nm}" ${dis}>${opt('','Choose…',v||'')}${opts.map(o=>opt(o.id,o.label,v||'')).join('')}</select>${help}</label>`;
+    case 'multi':return `<div style="grid-column:1/-1"><span class="msl" style="font-size:13px">${esc(f.label)}${req}</span><div class="parts">${opts.map(o=>`<label class="chk"><input type="checkbox" name="${nm}" value="${esc(o.id)}" ${Array.isArray(v)&&v.includes(o.id)?'checked':''} ${dis}> ${esc(o.label)}</label>`).join('')}</div>${help}</div>`;
+    case 'checkbox':return `<label class="chk"><input type="checkbox" name="${nm}" ${v?'checked':''} ${dis}> ${esc(f.label)}${req}</label>`;
+    default:return `<label>${esc(f.label)}${req}<input name="${nm}" value="${esc(v||'')}" ${dis}>${help}</label>`}}
+function renderForm(){const P=F.layout==='Primary',ed=canEditRec(F._prev),adm=isAdmin(),dis=ed?'':'disabled';
+  const grades=optsWithCurrent(gradesFor(F.layout),F.g),subs=optsWithCurrent(subjectsFor(F.layout),F.s),statuses=optsWithCurrent(L('statuses'),F.status),outs=optsWithCurrent(L('outcomes'),F.reviewOutcome);
+  const owners=S.team.filter(m=>m.active!==false||m.id===F.ownerId);const ac=activeCustoms(F.layout);const months=uniq([...Array.from({length:19},(_,i)=>shiftM(todayStr().slice(0,7),i-6)),...(F.deadlineMonth?[F.deadlineMonth]:[])]).sort();
+  const show=id=>!cfg(id).hidden;
+  $('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>${F._prev?esc(F._prev.chapter):F._cloneOf?'Copy of '+esc(F._cloneOf):'New chapter'}</h2><button type="button" data-fact="close" aria-label="Close">Close</button></div>
+  ${F._layNote?'<div class="note warn sm">The new owner is in a different department, so the layout changed. Pick the grade and subject again.</div>':''}${F._cloneOf?'<div class="note sm">This is a copy. Progress, self review and end date have been cleared. Change the grade, schools or deadline, then save it as a new chapter.</div>':''}
+  <form id="frm" novalidate>
+  <div class="bar"><span class="laytag ${P?'p':'s'}">${P?'Primary layout · KG–5':'Secondary layout · 6–12'}</span><span class="mut sm">${F.ownerId?'Set automatically from the owner’s department ('+esc(S.tById[F.ownerId]?.dept||'unknown')+').':'Pick the owner first: the layout follows their department.'}</span></div>
+  <fieldset><legend>Chapter</legend><div class="fg">
+   <label style="grid-column:1/-1">${lab('chapter')}<input name="chapter" value="${esc(F.chapter)}" ${dis}>${hlp('chapter')}</label>
+   <label>${lab('owner')}<select name="ownerId" ${ed?'':'disabled'}>${opt('','Choose…',F.ownerId)}${owners.map(m=>opt(m.id,m.name+(m.dept?' · '+m.dept:''),F.ownerId)).join('')}</select><span class="help">${ed&&F._prev?'Change this to transfer the chapter to another teacher.':''}${esc(cfg('owner').help)}</span></label>
+   <label>${lab('grade')}<select name="g" ${dis}>${opt('','Choose…',F.g)}${grades.map(x=>opt(x,x,F.g)).join('')}</select>${hlp('grade')}</label>
+   <label>${lab('subject')}<select name="s" ${dis}>${opt('','Choose…',F.s)}${subs.map(x=>opt(x,x,F.s)).join('')}</select>${hlp('subject')}</label>
+   <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">${lab('schools')} <span class="mut" style="font-weight:400">· ${F.schools.length} selected</span></span>${hlp('schools')}${schoolBox(!ed)}</div>
+  </div></fieldset>
+  <fieldset><legend>Deadline and progress</legend><div class="fg">
+   <label>${lab('ebDeadline')}<input type="date" name="ebDeadline" value="${esc(F.ebDeadline)}" ${dis}>${hlp('ebDeadline')}</label>
+   ${show('deadlineMonth')?`<label>${lab('deadlineMonth')}<select name="deadlineMonth" ${dis}>${opt('','Choose…',F.deadlineMonth)}${months.map(m=>opt(m,fmtM(m),F.deadlineMonth)).join('')}</select>${hlp('deadlineMonth')}</label>`:''}
+  </div>${show('progress')?`<p style="margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mut)">${esc(cfg('progress').label)}: tick each part that’s done</p>${hlp('progress')}
+  <div class="phases">${phaseGroups().map(([ph,ps])=>{const n=phaseProg(F,ps);return `<div class="phase"><div class="phh"><b>${esc(ph.toUpperCase())}</b><span class="mut sm">${n}/${ps.length}</span>${ed?`<button type="button" class="sm" data-phase="${esc(ph)}">${n===ps.length?'Untick all':'Tick all'}</button>`:''}</div>${ps.map(k=>`<label class="chk"><input type="checkbox" name="p:${esc(k)}" ${F.progress?.[k]?'checked':''} ${dis}> ${esc(k)}</label>`).join('')}</div>`}).join('')}</div>`:''}</fieldset>
+  <fieldset><legend>Status and timing</legend><div class="fg">
+   <label>${lab('status')}<select name="status" ${dis}>${statuses.map(x=>opt(x,x,F.status)).join('')}</select>${hlp('status')}</label>
+   ${show('startDate')?`<label>${lab('startDate')}<input type="date" name="startDate" value="${esc(F.startDate)}" ${dis}>${hlp('startDate')}</label>`:''}
+   <label>${lab('endDate',F.status===doneStatus?' <span class="mut" style="font-weight:400">(needed to judge on time or late)</span>':'')}<input type="date" name="endDate" value="${esc(F.endDate)}" ${dis}>${hlp('endDate')}</label>
+  </div></fieldset>
+  <fieldset><legend>Self review</legend><div class="fg">
+   <label class="chk"><input type="checkbox" name="selfReview" ${F.selfReview?'checked':''} ${dis}> ${esc(cfg('selfReview').label)}</label>
+   <label>${esc(cfg('reviewOutcome').label)}${F.selfReview?' *':''}<select name="reviewOutcome" ${dis||(F.selfReview?'':'disabled')}>${opt('','Choose…',F.reviewOutcome)}${outs.map(o=>opt(o,o,F.reviewOutcome)).join('')}</select>${hlp('reviewOutcome')}</label>
+   <label>Self review date<input value="${F.selfReviewDate?fmtD(F.selfReviewDate):(F.selfReview?'Stamped with today’s date on save':'')}" disabled></label>
+  </div></fieldset>
+  ${ac.length?`<fieldset><legend>Additional details</legend><div class="fg">${ac.map(f=>cfInput(f,dis)).join('')}</div></fieldset>`:''}
+  ${show('notes')?`<label>${lab('notes')}<textarea name="notes" rows="2" ${dis}>${esc(F.notes)}</textarea>${hlp('notes')}</label>`:''}
+  <h3 style="margin:16px 0 8px">Calculated for you</h3><div class="comp" id="prev">${formPreview()}</div>
+  ${F._errs.length?`<div class="errs" style="margin-top:12px">${F._errs.map(esc).join('<br>')}</div>`:''}
+  <div class="foot">${F._prev&&adm&&S.canWrite?(F._del?'<button type="button" class="dan" data-fact="delYes">Confirm delete</button><button type="button" data-fact="delNo">Keep it</button>':'<button type="button" class="dan" data-fact="del">Delete</button>'):''}
+   ${F._prev&&canAdd()&&(adm||ed)?'<button type="button" data-fact="clone">Clone chapter</button>':''}<span class="grow"></span>
+   <button type="button" data-fact="close">${ed?'Cancel':'Close'}</button>${ed?'<button class="pri" type="submit">Save chapter</button>':''}</div>
+  ${!ed?`<p class="mut sm">${isEB()?'EB Heads can view but not edit chapters.':'Only the chapter’s owner, the person who added it, or an admin can edit it.'}</p>`:''}</form>`}
+function validate(rec){const e=[];const req=(id,ok,msg)=>{if(cfg(id).required&&!cfg(id).hidden&&!ok)e.push(msg||cfg(id).label+' is required.')};
+  req('chapter',rec.chapter);req('grade',rec.gradePrimary||rec.grade,'Pick a grade.');req('subject',rec.subject||rec.subjectsSecondary,'Pick a subject.');req('owner',rec.ownerId,'Pick an owner.');
+  req('schools',rec.schools.length,'Pick at least one school.');req('ebDeadline',rec.ebDeadline);req('deadlineMonth',rec.deadlineMonth);req('startDate',rec.startDate);req('endDate',rec.endDate);req('notes',rec.notes);
+  if(rec.selfReview&&!rec.reviewOutcome)e.push('Review outcome is required when Self Review is ticked.');
+  if(rec.startDate&&rec.endDate&&rec.endDate<rec.startDate)e.push('End date is before the start date.');
+  for(const f of activeCustoms(rec.layout))if(f.required){const v=rec.custom[f.id];if(v===undefined||v===''||(Array.isArray(v)&&!v.length)||(f.type==='checkbox'&&!v))e.push(f.label+' is required.')}
+  return e}
+async function saveForm(){const rec=toRecord();F._errs=validate(rec);if(F._errs.length){renderForm();return}
+  const prev=F._prev,now=new Date().toISOString();
+  if(rec.selfReview&&!(prev&&prev.selfReview))rec.selfReviewDate=todayStr();if(!rec.selfReview)rec.selfReviewDate='';
+  Object.assign(rec,{dept:dept(rec),updatedAt:now,updatedBy:S.uid||'',createdAt:prev?.createdAt||now,createdBy:prev?.createdBy||S.uid||'',createdByM:prev?prev.createdByM||'':(S.me?.id||'')});
+  const btn=$('#frm button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Saving…'}
+  try{if(prev)await S.db.doc('chapters/'+prev.id).set(rec);else await S.db.collection('chapters').add(rec);closeOv();toast(prev?(prev.ownerId!==rec.ownerId?'Saved and transferred to '+ownerName(rec.ownerId):'Chapter saved'):'Chapter added')}
+  catch(e){F._errs=[errMsg(e)];renderForm()}}
+function errMsg(e){return e?.code==='permission-denied'?'You don’t have permission to do that.':e?.code==='quota_exceeded'?'The record store is full. Delete old records before adding more.':e?.code==='invalid_argument'?'You don’t have permission to change this. Admin setup needs you to be an Editor on this page.':'Couldn’t save just now. Try again in a moment.'}
+function closeOv(){$('#ov').classList.remove('on');$('#dlg').style.maxWidth='';F=null;M=null;FE=null;S.dd=null;if(S.bulk&&!S.bulk.busy)S.bulk=null;$('#dlg').className='dlg'}
+const closePopAll=()=>{closePop();S.openMs=null};
+
+/* ================= Team ================= */
+let M=null;
+function vTeam(){const adm=isAdmin(),owned=countBy(S.ch,r=>r.ownerId||'');const unknown=S.ch.filter(r=>r.ownerId&&!S.tById[r.ownerId]).length;
+  const groups={};S.team.forEach(m=>{(groups[m.dept||'No department']=groups[m.dept||'No department']||[]).push(m)});
+  return `<div class="bar" style="justify-content:space-between"><h1>Team</h1>${adm?'<button class="pri" type="button" data-act="newMember">Add member</button>':''}</div>
+  <div class="note sm"><b>Roles.</b> <b>Admin</b>: sees and edits everything, deletes, bulk uploads, manages setup. <b>EB Head</b>: sees every chapter and dashboard and exports, never edits. <b>Member</b>: sees their department’s chapters and dashboard, edits only chapters they own or added.<br>
+  Everyone signs in with their EduBrisk Google account; only people on this list get in. Every rule here is enforced by the database itself.</div>
+  ${unknown?`<div class="note warn">${unknown} chapter${unknown>1?'s are':' is'} owned by someone no longer on this list.</div>`:''}
+  ${!S.team.length?'<p class="empty">The team list is empty.</p>':`<div class="tw"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Job title</th><th>Also covers</th><th class="n">Chapters</th><th>Note</th></tr></thead><tbody>
+  ${Object.keys(groups).sort().map(g=>groups[g].map(m=>`<tr class="${adm?'click':''}" ${adm?`data-member="${esc(m.id)}"`:''}><td><b>${esc(m.name)}</b>${m.active===false?' <span class="badge">inactive</span>':''}</td><td class="sm">${esc(m.id)}</td><td>${esc(m.dept||'')}</td><td>${esc(roleLabel(m.role||'member'))}</td><td>${esc(m.title||'')}</td><td>${esc(m.also||'')}</td><td class="n">${owned[m.id]||0}</td><td class="mut sm">${esc(m.note||'')}</td></tr>`).join('')).join('')}</tbody></table></div>`}
+`}
+function openMember(id){const m=id?S.tById[id]:null;M=m?{...m,email:m.id}:{email:'',name:'',dept:'',role:'member',title:'',also:'',active:true,note:''};M._new=!m;M._errs=[];$('#dlg').className='dlg';renderMember();$('#ov').classList.add('on')}
+function renderMember(){$('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>${M._new?'Add team member':esc(M.name)}</h2><button type="button" data-fact="close">Close</button></div>
+  <form id="mfrm" novalidate><div class="fg"><label>EduBrisk email *<input name="email" type="email" value="${esc(M.email||'')}" ${M._new?'':'disabled'} placeholder="name@edubrisk.com"><span class="help">${M._new?'They sign in with this Google account.':'The email can’t be changed. Add a new member instead.'}</span></label><label>Full name *<input name="name" value="${esc(M.name)}"></label>
+  <label>Department *<select name="dept">${opt('','Choose…',M.dept)}${optsWithCurrent(L('depts'),M.dept).map(d=>opt(d,d,M.dept)).join('')}</select></label>
+  <label>Role *<select name="role">${ROLES.map(([v,l])=>opt(v,l,M.role||'member')).join('')}</select></label>
+  <label>Job title<input name="title" value="${esc(M.title||'')}"></label><label>Also covers (departments, comma separated)<input name="also" value="${esc(M.also||'')}"></label>
+  <label class="chk"><input type="checkbox" name="active" ${M.active!==false?'checked':''}> Active</label></div>
+  <label style="margin-top:12px">Note<input name="note" value="${esc(M.note||'')}"></label>
+  ${M._errs.length?`<p class="errs">${M._errs.map(esc).join('<br>')}</p>`:''}<div class="foot"><button type="button" data-fact="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>`}
+async function saveMember(){const f=new FormData($('#mfrm'));const em=M._new?String(f.get('email')||'').trim().toLowerCase():M.id;const body={email:em,name:String(f.get('name')).trim(),dept:f.get('dept'),role:f.get('role')||'member',title:String(f.get('title')).trim(),also:String(f.get('also')).trim(),active:!!f.get('active'),note:String(f.get('note')).trim()};
+  body.depts=uniq([body.dept,...body.also.split(/[,;&]/).map(x=>x.trim())].filter(Boolean));
+  M._errs=[];if(!/^[^@\s]+@edubrisk\.com$/.test(em))M._errs.push('Enter an @edubrisk.com email address.');else if(M._new&&S.tById[em])M._errs.push('That email is already on the team list.');if(!body.name)M._errs.push('Name is required.');if(!body.dept)M._errs.push('Pick a department.');
+  if(S.team.some(t=>t.id!==M.id&&t.name.toLowerCase()===body.name.toLowerCase()))M._errs.push('Someone with this name is already on the list.');
+  if(M._errs.length){Object.assign(M,body);renderMember();return}
+  const id=em;const oldDept=M._new?null:S.tById[id]?.dept;
+  try{await S.db.doc('team/'+id).set(body);closeOv();toast('Team list saved');if(oldDept&&oldDept!==body.dept){S.tById[id]={...S.tById[id],...body};let n=0;for(const r of S.ch.filter(r=>r.ownerId===id)){const nd=dept(r);if(nd!==r.dept){try{await S.db.doc('chapters/'+r.id).update({dept:nd});n++}catch(e){}}}if(n)toast(n+' chapter departments updated')}}catch(e){M._errs=[errMsg(e)];Object.assign(M,body);renderMember()}}
+function openProfile(){M=null;F=null;$('#dlg').className='dlg';$('#dlg').style.maxWidth='440px';$('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>Your account</h2><button type="button" data-fact="close">Close</button></div>
+  <div class="prof">${S.user.photo?`<img src="${esc(S.user.photo.startsWith('https://')?S.user.photo:'')}" alt="" referrerpolicy="no-referrer">`:`<span class="av big">${esc($('#meAv').textContent)}</span>`}<div><b>${esc(S.me?.name||S.user.name||'')}</b><div class="mut sm">${esc(S.user.email)}</div><div class="sm">${esc(roleLabel(role()))}${S.me?.dept?' · '+esc(S.me.dept):''}</div></div></div>
+  <div class="foot"><button type="button" class="dan" data-act2="signOut">Sign out</button></div>`;$('#ov').classList.add('on')}
+/* ================= Setup (admin) ================= */
+let FE=null;
+function vSetup(){if(!isAdmin())return '<p class="empty">Setup is for admins.</p>';
+  const T=[['fields','Fields'],['lists','Dropdown lists'],['schools','Schools and groups'],['backups','Weekly backups']];
+  let h=`<h1>Setup</h1><p class="mut">Change the chapter form, its dropdown options and the school list. Changes apply to everyone straight away.</p>
+  <div class="tabs">${T.map(([k,l])=>`<button type="button" class="${S.setup===k?'on':''}" data-setup="${k}">${l}</button>`).join('')}</div>`;
+  if(S.setup==='fields')h+=setupFields();else if(S.setup==='lists')h+=setupLists();else if(S.setup==='backups')h+=setupBackups();else h+=setupSchools();return h}
+function setupFields(){const cf=customs();
+  return `<div class="card pc"><h3>Built-in fields</h3><p class="mut sm">Rename them, add help text, and choose which are required or hidden. Fields used in calculations can’t be removed or made optional.</p>
+  <div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Field</th><th>Label on the form</th><th>Help text</th><th>Required</th><th>Hidden</th></tr></thead><tbody>${CORE.map(c=>{const k=cfg(c.id);return `<tr><td class="mut sm">${esc(c.label)}${c.lockReq?' <span class="badge">calculation</span>':''}</td>
+   <td><input type="text" data-core="${c.id}.label" value="${esc(S.fc.core?.[c.id]?.label||'')}" placeholder="${esc(c.label)}" aria-label="Label"></td><td><input type="text" data-core="${c.id}.help" value="${esc(S.fc.core?.[c.id]?.help||'')}" placeholder="Optional" aria-label="Help text"></td>
+   <td><input type="checkbox" data-core="${c.id}.required" ${k.required?'checked':''} ${c.lockReq||c.noReq?'disabled':''} aria-label="Required"></td><td><input type="checkbox" data-core="${c.id}.hidden" ${k.hidden?'checked':''} ${c.hide?'':'disabled'} aria-label="Hidden"></td></tr>`}).join('')}</tbody></table></div>
+  <div class="foot"><button type="button" class="pri" data-act="saveCore">Save built-in fields</button></div></div>
+  <div class="card pc" style="margin-top:16px"><div class="bar" style="justify-content:space-between;margin-top:0"><h3>Your own fields</h3><button type="button" class="pri" data-act="newField">Add field</button></div>
+  <p class="mut sm">They appear on the chapter form under “Additional details”, in the order shown, and in exports and bulk upload.</p>
+  ${cf.length?`<div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Order</th><th>Field</th><th>Type</th><th>Layouts</th><th>Options</th><th>Settings</th><th></th></tr></thead><tbody>${cf.map((f,i)=>`<tr><td style="white-space:nowrap"><button type="button" class="sm" data-fmove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button> <button type="button" class="sm" data-fmove="${i}.1" ${i<cf.length-1?'':'disabled'} aria-label="Move down">↓</button></td>
+   <td><b>${esc(f.label)}</b>${f.off?' <span class="badge">retired</span>':''}${f.required?' <span class="badge">required</span>':''}</td><td>${esc((FTYPES.find(t=>t[0]===f.type)||[])[1]||f.type)}</td><td>${esc(f.layouts?.length?f.layouts.join(', '):'Both')}</td>
+   <td class="sm">${['dropdown','multi'].includes(f.type)?esc((f.options||[]).filter(o=>!o.off).map(o=>o.label).join(', ')):''}</td><td class="sm mut">${[f.inTable&&'table column',f.filter&&'filter'].filter(Boolean).join(', ')}</td><td><button type="button" class="sm" data-fedit="${esc(f.id)}">Edit</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No extra fields yet.</p>'}</div>`}
+function openField(id){const f=id?cfById(id):null;FE=f?JSON.parse(JSON.stringify(f)):{id:rid('cf_'),label:'',type:'text',layouts:[],required:false,help:'',options:[],inTable:false,filter:false,off:false};FE._new=!f;FE._errs=[];FE._used=!!f&&S.ch.some(r=>r.custom&&r.custom[f.id]!==undefined);$('#dlg').className='dlg';renderField();$('#ov').classList.add('on')}
+function renderField(){const hasOpts=['dropdown','multi'].includes(FE.type);
+  $('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>${FE._new?'Add field':'Edit field'}</h2><button type="button" data-fact="close">Close</button></div>
+  <form id="ffrm" novalidate><div class="fg"><label>Field label *<input name="label" value="${esc(FE.label)}"></label>
+  <label>Field type<select name="type" ${FE._used?'disabled':''}>${FTYPES.map(([v,l])=>opt(v,l,FE.type)).join('')}</select>${FE._used?'<span class="help">Chapters already have values in this field, so its type is fixed.</span>':''}</label>
+  <label style="grid-column:1/-1">Help text<input name="help" value="${esc(FE.help||'')}"></label></div>
+  <fieldset><legend>Where and how</legend><div class="parts">
+   <label class="chk"><input type="checkbox" name="lay:Primary" ${!FE.layouts.length||FE.layouts.includes('Primary')?'checked':''}> Primary layout</label>
+   <label class="chk"><input type="checkbox" name="lay:Secondary" ${!FE.layouts.length||FE.layouts.includes('Secondary')?'checked':''}> Secondary layout</label>
+   <label class="chk"><input type="checkbox" name="required" ${FE.required?'checked':''}> Required</label>
+   <label class="chk"><input type="checkbox" name="inTable" ${FE.inTable?'checked':''}> Show as a column in the chapter list</label>
+   ${['dropdown','multi','checkbox'].includes(FE.type)?`<label class="chk"><input type="checkbox" name="filter" ${FE.filter?'checked':''}> Use as a filter on Chapters and Dashboard</label>`:''}</div></fieldset>
+  ${hasOpts?`<fieldset><legend>Options</legend>${FE.options.map((o,i)=>`<div class="lrow"><input type="text" data-fopt="${i}" value="${esc(o.label)}" aria-label="Option ${i+1}">
+   <button type="button" class="sm" data-fomove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" class="sm" data-fomove="${i}.1" ${i<FE.options.length-1?'':'disabled'} aria-label="Move down">↓</button>
+   <label class="chk sm" style="min-height:0"><input type="checkbox" data-fooff="${i}" ${o.off?'':'checked'}> Active</label><button type="button" class="sm" data-fodel="${i}" aria-label="Remove option">Remove</button></div>`).join('')}
+   <button type="button" class="sm" data-act2="addOpt">Add option</button><p class="mut sm">Renaming an option updates every chapter that uses it. Untick Active to stop offering an option without changing old chapters.</p></fieldset>`:''}
+  ${FE._errs.length?`<p class="errs">${FE._errs.map(esc).join('<br>')}</p>`:''}
+  <div class="foot">${FE._new?'':(FE.off?'<button type="button" data-act2="restoreF">Restore field</button>':'<button type="button" class="dan" data-act2="retireF">Retire field</button>')}${!FE._new&&FE.off?(FE._sure?'<button type="button" class="dan" data-act2="delF">Confirm: delete for good</button>':'<button type="button" class="dan" data-act2="delF">Delete for good</button>'):''}<span class="grow"></span><button type="button" data-fact="close">Cancel</button><button class="pri" type="submit">Save field</button></div></form>`}
+function readFieldForm(){const fm=$('#ffrm');if(!fm)return;const q=n=>fm.elements.namedItem(n);FE.label=q('label').value;if(q('type')&&!q('type').disabled)FE.type=q('type').value;FE.help=q('help').value;
+  const lay=['Primary','Secondary'].filter(l=>q('lay:'+l).checked);FE.layouts=lay.length===2?[]:lay;FE._noLay=!lay.length;FE.required=q('required').checked;FE.inTable=q('inTable').checked;FE.filter=!!q('filter')?.checked;
+  fm.querySelectorAll('[data-fopt]').forEach(i=>{FE.options[+i.dataset.fopt].label=i.value});fm.querySelectorAll('[data-fooff]').forEach(i=>{FE.options[+i.dataset.fooff].off=!i.checked})}
+async function saveFieldsDoc(next){await S.db.doc('settings/fields').set({core:next.core||{},custom:next.custom||[],updatedAt:new Date().toISOString()})}
+async function saveField(){readFieldForm();FE._errs=[];FE.label=FE.label.trim();if(!FE.label)FE._errs.push('Give the field a label.');if(FE._noLay)FE._errs.push('Pick at least one layout.');
+  if(['dropdown','multi'].includes(FE.type)){FE.options=FE.options.map(o=>({...o,label:o.label.trim()})).filter(o=>o.label||o._existing);if(!FE.options.filter(o=>!o.off).length)FE._errs.push('Add at least one option.');
+    const labs=FE.options.map(o=>o.label.toLowerCase());if(labs.some((l,i)=>!l||labs.indexOf(l)!==i))FE._errs.push('Options must be unique and not blank.')}
+  if(customs().some(f=>f.id!==FE.id&&f.label.toLowerCase()===FE.label.toLowerCase())||CORE.some(c=>c.label.toLowerCase()===FE.label.toLowerCase()))FE._errs.push('Another field already has this label.');
+  if(FE._errs.length){renderField();return}
+  const clean={id:FE.id,label:FE.label,type:FE.type,layouts:FE.layouts,required:FE.required,help:FE.help.trim(),options:['dropdown','multi'].includes(FE.type)?FE.options.map(o=>({id:o.id,label:o.label,...(o.off?{off:true}:{})})):[],inTable:FE.inTable,filter:FE.filter,...(FE.off?{off:true}:{})};
+  const list=[...customs()];const i=list.findIndex(f=>f.id===FE.id);if(i>=0)list[i]=clean;else list.push(clean);
+  try{await saveFieldsDoc({core:S.fc.core,custom:list});closeOv();toast('Field saved')}catch(e){FE._errs=[errMsg(e)];renderField()}}
+function setupLists(){if(!S.le)S.le={k:'statuses'};const k=S.le.k;if(!S.le.rows||S.le.forK!==k){S.le.rows=LA(k).map(x=>({v:x.v,orig:x.v,off:!!x.off,ph:x.ph}));S.le.forK=k}const d=LD[k];
+  const usage=v=>usedCount(k,v);
+  return `<div class="side"><div style="display:flex;flex-direction:column;gap:6px">${LISTDEF.map(l=>`<button type="button" class="lb ${l.k===k?'on':''}" data-list="${l.k}">${esc(l.label)}</button>`).join('')}<button type="button" class="lb" data-setup="schools">Schools and groups →</button></div>
+  <div class="pc"><h3>${esc(d.label)}</h3><p class="mut sm">Rename, reorder, add or retire options. Renaming updates every chapter that uses the old name. A retired option is no longer offered but stays on old chapters.${d.lock?` <b>${esc(d.lock.join(', '))}</b> ${d.lock.length>1?'are':'is'} used in calculations and can’t be renamed or retired.`:''}</p>
+  ${S.le.rows.map((r,i)=>{const locked=d.lock?.includes(r.orig),u=r.orig?usage(r.orig):0;return `<div class="lrow${k==='parts'?' ph':''}"><input type="text" data-lrow="${i}" value="${esc(r.v)}" ${locked?'disabled':''} aria-label="Option ${i+1}">${k==='parts'?`<select data-lph="${i}" aria-label="Phase">${PHASES.map(p=>opt(p,p,r.ph||'Prepare')).join('')}</select>`:''}
+   <button type="button" class="sm" data-lmove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" class="sm" data-lmove="${i}.1" ${i<S.le.rows.length-1?'':'disabled'} aria-label="Move down">↓</button>
+   <label class="chk sm" style="min-height:0"><input type="checkbox" data-loff="${i}" ${r.off?'':'checked'} ${locked?'disabled':''}> Active</label>
+   ${u?`<span class="badge">${u} in use</span>`:`<button type="button" class="sm" data-ldel="${i}" ${locked?'disabled':''}>Remove</button>`}</div>`}).join('')}
+  <div class="foot" style="justify-content:space-between"><button type="button" data-act2="addListRow">Add option</button><div class="bar" style="margin:0"><button type="button" data-act2="resetList">Undo changes</button><button type="button" class="pri" data-act2="saveList">Save list</button></div></div><p class="mut sm" id="listMsg"></p></div></div>`}
+function usedCount(k,v){const f=LD[k].field;if(k==='depts')return S.team.filter(m=>m.dept===v).length;if(k==='parts')return S.ch.filter(r=>r.progress&&r.progress[v]).length;return S.ch.filter(r=>r[f]===v).length}
+async function saveList(){const k=S.le.k,d=LD[k];const rows=S.le.rows.map(r=>({...r,v:r.v.trim()}));const vals=rows.map(r=>r.v.toLowerCase());
+  if(rows.some(r=>!r.v)){toast('Options can’t be blank.');return}if(vals.some((v,i)=>vals.indexOf(v)!==i)){toast('Two options have the same name.');return}if(!rows.some(r=>!r.off)){toast('Keep at least one active option.');return}
+  const renames=rows.filter(r=>r.orig&&r.orig!==r.v).map(r=>[r.orig,r.v]);const next={...S.lists,[k]:rows.map(r=>({v:r.v,...(r.off?{off:true}:{}),...(k==='parts'?{ph:r.ph||'Prepare'}:{})}))};
+  const full={};for(const l of LISTDEF)full[l.k]=next[l.k]||LA(l.k);
+  try{await S.db.doc('settings/lists').set({...full,updatedAt:new Date().toISOString()});}catch(e){toast(errMsg(e));return}
+  let n=0;if(renames.length){const msg=$('#listMsg');for(const[a,b]of renames){
+    if(k==='depts'){for(const m of S.team.filter(m=>m.dept===a)){await S.db.doc('team/'+m.id).update({dept:b});n++}}
+    else for(const r of S.ch){let up=null;if(k==='parts'&&r.progress&&a in r.progress){const p={...r.progress};p[b]=p[a];delete p[a];up={progress:p}}else if(r[d.field]===a){up={[d.field]:b};if(['subject','subjectsSecondary','gradePrimary','grade'].includes(d.field))up.dept=dept({...r,...up})}
+      if(up){try{await S.db.doc('chapters/'+r.id).update(up);n++;if(msg)msg.textContent=`Updating chapters… ${n}`}catch(e){}}}}}
+  S.le.rows=null;toast(renames.length?`List saved · ${n} record${n===1?'':'s'} updated`:'List saved')}
+function setupSchools(){const gs=S.groups.slice().sort((a,b)=>a.name.localeCompare(b.name)),ss=S.schools.slice().sort((a,b)=>a.name.localeCompare(b.name));const use=countBy(S.ch.flatMap(schoolsOf),x=>x);
+  return `<div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px">
+  <div class="pc"><h3>School groups</h3><p class="mut sm">Picking a group on the chapter form ticks all its schools at once.</p>
+  ${gs.map(g=>`<div class="lrow" style="grid-template-columns:minmax(0,1fr) auto auto"><input type="text" data-gname="${esc(g.id)}" value="${esc(g.name)}" aria-label="Group name"><span class="badge">${S.schools.filter(s=>s.groupId===g.id).length} schools</span><button type="button" class="sm dan" data-gdel="${esc(g.id)}">Delete</button></div>`).join('')||'<p class="mut">No groups yet.</p>'}
+  <div class="bar"><input class="grow" id="newGroup" placeholder="New group name"><button type="button" data-act2="addGroup">Add group</button></div></div>
+  <div class="pc"><h3>Schools (${ss.length})</h3><p class="mut sm">Renaming a school updates every chapter automatically. Untick Active to stop offering a school.</p>
+  <div class="bar"><input class="grow" id="newSchool" placeholder="New school name"><button type="button" data-act2="addSchool">Add school</button></div>
+  <div style="max-height:62vh;overflow:auto">${ss.map(s=>`<div class="lrow" style="grid-template-columns:minmax(0,1fr) minmax(120px,170px) auto auto"><input type="text" data-sname="${esc(s.id)}" value="${esc(s.name)}" aria-label="School name">
+   <select data-sgrp="${esc(s.id)}" aria-label="Group">${opt('','No group',s.groupId||'')}${gs.map(g=>opt(g.id,g.name,s.groupId||'')).join('')}</select>
+   <label class="chk sm" style="min-height:0"><input type="checkbox" data-sact="${esc(s.id)}" ${s.active!==false?'checked':''}> Active</label>${use[s.id]?`<span class="badge">${use[s.id]} ch.</span>`:`<button type="button" class="sm" data-sdel="${esc(s.id)}">Remove</button>`}</div>`).join('')}</div></div></div>`}
+
+/* ================= Weekly backups (admin) ================= */
+function weekId(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);return y+'-W'+pad(w)}
+const KEEP_WEEKS=12;
+async function makeBackup(manual){if(!S.editor||!S.db||(!manual&&!S.ch.length))return;const id=manual?weekId()+'-'+Date.now().toString(36):weekId();
+  const meta=S.db.doc('backups/'+id);if(!manual){try{const l=await meta.acquire({holder:S.uid||'x',ttlMs:60000});if(!l.acquired)return;const ex=await meta.get();if(ex.exists&&ex.data().done)return}catch(e){return}}
+  const rows=S.ch.map(r=>({...r}));const chunks=[];let cur=[],size=0;for(const r of rows){const n=JSON.stringify(r).length;if(size+n>180000&&cur.length){chunks.push(cur);cur=[];size=0}cur.push(r);size+=n}if(cur.length)chunks.push(cur);
+  try{for(let i=0;i<chunks.length;i++)await S.db.doc(`backups/${id}/chunks/${i}`).set({rows:chunks[i]});
+    await meta.set({done:true,week:weekId(),createdAt:new Date().toISOString(),count:rows.length,chunks:chunks.length,by:S.me?.name||'Admin',manual:!!manual,
+      team:Object.fromEntries(S.team.map(m=>[m.id,m.name])),schools:Object.fromEntries(S.schools.map(x=>[x.id,x.name]))});
+    if(manual)toast(`Backup saved: ${rows.length} chapters`);await pruneBackups()}catch(e){if(manual)toast('Backup failed: '+errMsg(e))}}
+async function pruneBackups(){try{const snap=await S.db.collection('backups').orderBy('createdAt','desc').get();const old=snap.docs.filter(d=>!d.data().manual).slice(KEEP_WEEKS).concat(snap.docs.filter(d=>d.data().manual).slice(KEEP_WEEKS));
+  for(const d of old){const n=d.data().chunks||0;for(let i=0;i<n;i++)await S.db.doc(`backups/${d.id}/chunks/${i}`).delete();await S.db.doc('backups/'+d.id).delete()}}catch(e){}}
+async function loadBackups(){try{const snap=await S.db.collection('backups').orderBy('createdAt','desc').limit(40).get();S.backups=snap.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.done)}catch(e){S.backups=[]}if(S.route==='setup'&&S.setup==='backups')render()}
+async function downloadBackup(id){const b=(S.backups||[]).find(x=>x.id===id);if(!b)return;toast('Preparing the backup file…');let rows=[];
+  try{for(let i=0;i<b.chunks;i++){const c=await S.db.doc(`backups/${id}/chunks/${i}`).get();if(c.exists)rows=rows.concat(c.data().rows||[])}}catch(e){toast('Couldn’t read that backup.');return}
+  const tName=S.tById,sName=S.sById;const prevT={...S.tById},prevS={...S.sById};
+  // use names as they were at backup time where the person or school has since been removed
+  for(const[k,v]of Object.entries(b.team||{}))if(!S.tById[k])S.tById[k]={id:k,name:v};for(const[k,v]of Object.entries(b.schools||{}))if(!S.sById[k])S.sById[k]={id:k,name:v};
+  const cols=dataCols();const aoa=[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>c[1](r)))];S.tById=prevT;S.sById=prevS;
+  await saveXlsx(`EduBrisk_CRM_backup_${b.week}_${(b.createdAt||'').slice(0,10)}.xlsx`,[['Chapters',aoa,cols.map(c=>Math.min(40,Math.max(10,c[0].length+2)))],['Backup info',[['Backup',b.id],['Taken',b.createdAt],['By',b.by],['Chapters',b.count],['Type',b.manual?'Manual':'Weekly automatic']],[16,40]]])}
+function setupBackups(){if(!S.backups){loadBackups();return '<p class="mut">Loading backups…</p>'}const thisWeek=weekId();const has=S.backups.some(b=>b.week===thisWeek&&!b.manual);
+  return `<div class="pc"><div class="bar" style="justify-content:space-between;margin-top:0"><div><h3>Weekly backups</h3><p class="mut sm" style="margin:4px 0 0">A full copy of every chapter is saved automatically once a week, the first time an admin opens the CRM that week. The last ${KEEP_WEEKS} weekly copies are kept. Only admins can see or download them.</p></div>
+  <button type="button" class="pri" data-act2="backupNow">Back up now</button></div>
+  <p class="sm">${has?'✓ This week’s automatic backup ('+thisWeek+') is done.':'This week’s automatic backup ('+thisWeek+') hasn’t run yet. It runs when an admin opens the CRM.'}</p>
+  ${S.backups.length?`<div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Week</th><th>Taken</th><th class="n">Chapters</th><th>Type</th><th>By</th><th></th></tr></thead><tbody>${S.backups.map(b=>`<tr><td><b>${esc(b.week)}</b></td><td>${esc(new Date(b.createdAt).toLocaleString())}</td><td class="n">${b.count}</td><td>${b.manual?'Manual':'Automatic'}</td><td>${esc(b.by||'')}</td><td><button type="button" class="sm" data-backup="${esc(b.id)}">Download Excel</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No backups yet.</p>'}</div>`}
+
+/* ================= Bulk upload ================= */
+const BULK_COLS=()=>{const P=parts(),cf=customs().filter(f=>!f.off);return['Record ID','Chapter','Grade','Subject','Schools','Owner','Status','Start date','EB Deadline Date','Deadline month','End date',...P,'Self review done','Review outcome','Notes',...cf.map(f=>f.label)]};
+function openBulk(){S.bulk={step:1};$('#dlg').className='dlg wide';renderBulk();$('#ov').classList.add('on')}
+function renderBulk(){const B=S.bulk;let h=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>Bulk upload chapters</h2><button type="button" data-fact="close" ${B.busy?'disabled':''}>Close</button></div>
+  <ol class="sm" style="padding-left:18px;margin:6px 0 12px"><li>Download the template. It lists every field, including your own, with the valid options on a second sheet.</li><li>Fill one row per chapter. Separate several schools with a semicolon (;). A school group name adds all its schools.</li><li>To update chapters you already have, export them first: the export’s Record ID column tells the upload which chapter to update. Blank cells leave existing values unchanged.</li></ol>
+  <div class="bar"><button type="button" data-act2="tpl">Download template</button><label class="grow" style="min-width:240px">Filled file (.xlsx or .csv)<input type="file" id="bulkFile" accept=".xlsx,.xls,.csv" ${B.busy?'disabled':''}></label></div>`;
+  if(B.error)h+=`<p class="errs">${esc(B.error)}</p>`;if(B.loading)h+='<p class="mut">Reading the file…</p>';
+  if(B.rows){const ok=B.rows.filter(r=>!r.errs.length),nw=ok.filter(r=>!r.id).length,up=ok.length-nw,bad=B.rows.length-ok.length;
+    h+=`<div class="kp" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${kc('x','Rows read',B.rows.length,esc(B.fileName),'var(--teal)')}${kc('x','New chapters',nw,'will be added','var(--ontime)')}${kc('x','Updates',up,'existing chapters','var(--ontrack)')}${kc('x','Rows with errors',bad,'will be skipped','var(--slipped)')}</div>
+    ${B.unknownCols?.length?`<p class="note warn sm">Columns not recognised and ignored: ${esc(B.unknownCols.join(', '))}</p>`:''}
+    <div class="tw" style="max-height:46vh;margin-top:12px"><table class="stack"><thead><tr><th class="n">Row</th><th>Chapter</th><th>Grade</th><th>Owner</th><th>Action</th><th>Problems</th></tr></thead><tbody>${B.rows.map(r=>`<tr><td class="n">${r.n}</td><td>${esc(r.rec.chapter||'')}</td><td>${esc(r.rec.gradePrimary||r.rec.grade||'')}</td><td>${esc(ownerName(r.rec.ownerId))}</td><td>${r.errs.length?'<b style="color:var(--red)">Skip</b>':r.id?'Update':'New'}</td><td class="sm" style="color:var(--red)">${r.errs.map(esc).join('<br>')}</td></tr>`).join('')}</tbody></table></div>
+    <div class="foot">${B.busy?`<span class="mut">Importing… ${B.done} of ${ok.length}</span>`:B.finished?`<span><b>Done:</b> ${B.done} chapters saved${B.failed?`, ${B.failed} failed`:''}.</span>`:`<button type="button" class="pri" data-act2="runBulk" ${ok.length?'':'disabled'}>Import ${ok.length} row${ok.length===1?'':'s'}</button>`}</div>`}
+  $('#dlg').innerHTML=h}
+async function downloadTemplate(){const cols=BULK_COLS();const ex=['','Example: Linear Equations','8','Mathematics',S.schools[0]?.name||'','',L('statuses')[0]||'','2026-12-01','2026-12-20','Dec 2026','',...parts().map(()=>''),'No','','',...customs().filter(f=>!f.off).map(()=>'')];
+  const lists=[['Column','Valid values'],['Layout','Not needed: set automatically from the owner’s department (Primary department = Primary layout)'],['Grade (Primary)',L('gradesP').join('; ')],['Grade (Secondary)',L('gradesS').join('; ')],['Subject (Primary)',L('subjectsP').join('; ')],['Subject (Secondary)',L('subjectsS').join('; ')],['Status',L('statuses').join('; ')],['Review outcome',L('outcomes').join('; ')],
+    ['PLTC section columns and Self review done','Yes, or leave blank. Sections: '+phaseGroups().map(([ph,ps])=>ph+': '+ps.join(', ')).join(' | ')],['Dates','YYYY-MM-DD, or an Excel date'],['Deadline month','e.g. Dec 2026'],['Owner',activeTeam().map(m=>m.name).join('; ')],['School groups',S.groups.map(g=>g.name).join('; ')],['Schools',S.schools.filter(s=>s.active!==false).map(s=>s.name).join('; ')],
+    ...customs().filter(f=>!f.off).map(f=>[f.label,['dropdown','multi'].includes(f.type)?(f.options||[]).filter(o=>!o.off).map(o=>o.label).join('; ')+(f.type==='multi'?' (several: separate with ;)':''):f.type==='checkbox'?'Yes, or blank':(FTYPES.find(t=>t[0]===f.type)||[])[1]])];
+  await saveXlsx('EduBrisk_CRM_upload_template.xlsx',[['Chapters',[cols,ex],cols.map(c=>Math.max(12,Math.min(32,c.length+4)))],['Valid values',lists,[28,120]]])}
+function cellDate(v){if(v instanceof Date&&!isNaN(v)){const d=new Date(v.getTime()+12*36e5);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  if(typeof v==='number'&&v>20000&&v<80000)return fromNum(Math.round(v-25569));const s=String(v??'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);
+  m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+pad(m[2])+'-'+pad(m[1])}
+  m=s.match(/^([A-Za-z]{3})[a-z]*[\s\-,]+(\d{4})$/);if(m){const i=MON.findIndex(x=>x.toLowerCase()===m[1].toLowerCase());if(i>=0)return m[2]+'-'+pad(i+1)+'-01'}m=s.match(/^(\d{4})-(\d{1,2})$/);if(m)return m[1]+'-'+pad(m[2])+'-01';return s?'?':''}
+const yes=v=>/^(y|yes|true|1|✓|☑|done|x)$/i.test(String(v??'').trim());
+const ci=(list,v)=>{const s=String(v??'').trim().toLowerCase().replace(/\s+/g,' ');return list.find(x=>x.toLowerCase()===s)};
+const gnorm=v=>{let s=String(v??'').trim().toUpperCase().replace(/^(GRADE|CLASS|STD)\s*/,'').replace(/\s+/g,'');if(s==='LKG')s='KG1';if(s==='UKG')s='KG2';return s};
+async function readBulk(file){const B=S.bulk;B.loading=true;B.error='';B.rows=null;B.finished=false;renderBulk();
+  try{await loadXLSX();const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];const aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+    const hi=aoa.findIndex(r=>r.some(c=>/^chapter$/i.test(String(c).trim())));if(hi<0)throw new Error('No “Chapter” column header was found. Use the template.');
+    const hdr=aoa[hi].map(c=>String(c).trim());const known=BULK_COLS().map(c=>c.toLowerCase());const extraKnown=['layout','department','delivery status','progress','school groups','self review date'];
+    B.unknownCols=hdr.filter(h=>h&&!known.includes(h.toLowerCase())&&!extraKnown.includes(h.toLowerCase()));
+    const col=name=>hdr.findIndex(h=>h.toLowerCase()===name.toLowerCase());const rows=[];
+    aoa.slice(hi+1).forEach((r,ix)=>{if(!r.some(c=>String(c).trim()))return;const get=name=>{const i=col(name);return i<0?'':r[i]};const has=name=>{const i=col(name);return i>=0&&String(r[i]??'').trim()!==''};
+      if(String(get('Chapter')).startsWith('Example:'))return;
+      const errs=[],id=String(get('Record ID')).trim(),ex=id?S.ch.find(c=>c.id===id):null;if(id&&!ex)errs.push('Record ID not found');
+      const base=ex?{...ex,progress:{...(ex.progress||{})},custom:{...(ex.custom||{})},schools:[...schoolsOf(ex)]}:{chapter:'',schools:[],progress:{},custom:{},status:L('statuses')[0]||'Not Started',selfReview:false,reviewOutcome:'',notes:'',startDate:'',ebDeadline:'',deadlineMonth:'',endDate:'',gradePrimary:'',grade:'',subject:'',subjectsSecondary:'',ownerId:''};
+      if(has('Chapter'))base.chapter=String(get('Chapter')).trim();
+      let lay=ex?(ex.layout||(ex.gradePrimary?'Primary':'Secondary')):'';{const om=has('Owner')?S.team.find(t=>t.name.toLowerCase()===String(get('Owner')).trim().toLowerCase()):null;if(om&&!ex)lay=om.dept==='Primary'?'Primary':'Secondary';else if(!lay&&has('Layout')){const l=ci(['Primary','Secondary'],get('Layout'));if(l)lay=l}}
+      if(has('Grade')){const gv=gnorm(get('Grade'));const inP=L('gradesP').find(x=>gnorm(x)===gv),inS=L('gradesS').find(x=>gnorm(x)===gv);
+        if(!lay)lay=inP?'Primary':inS?'Secondary':'';const gm=lay==='Primary'?inP:inS;if(!gm)errs.push(`Grade “${get('Grade')}” isn’t in the ${lay?lay+' ':''}grade list`);else{base.gradePrimary=lay==='Primary'?gm:'';base.grade=lay==='Primary'?'':gm}}
+      if(!lay)lay='Secondary';base.layout=lay;
+      if(has('Subject')){const sm=ci(subjectsFor(lay),get('Subject'));if(!sm)errs.push(`Subject “${get('Subject')}” isn’t in the ${lay} subject list`);else{base.subject=lay==='Primary'?sm:'';base.subjectsSecondary=lay==='Primary'?'':sm}}
+      if(has('Owner')){const m=S.team.find(t=>t.name.toLowerCase()===String(get('Owner')).trim().toLowerCase());if(!m)errs.push(`Owner “${get('Owner')}” isn’t on the team list`);else base.ownerId=m.id}
+      if(has('Schools')){const ids=[];for(const tok of String(get('Schools')).split(/[;\n]/).map(x=>x.trim()).filter(Boolean)){const s=S.schools.find(x=>x.name.toLowerCase()===tok.toLowerCase()),gr=S.groups.find(x=>x.name.toLowerCase()===tok.toLowerCase());
+        if(s)ids.push(s.id);else if(gr)ids.push(...S.schools.filter(x=>x.groupId===gr.id&&x.active!==false).map(x=>x.id));else errs.push(`School “${tok}” not found`)}base.schools=uniq(ids)}
+      if(has('Status')){const st=ci(L('statuses'),get('Status'));if(!st)errs.push(`Status “${get('Status')}” isn’t in the list`);else base.status=st}
+      for(const[c,k]of [['Start date','startDate'],['EB Deadline Date','ebDeadline'],['End date','endDate']])if(has(c)){const d=cellDate(get(c));if(d==='?')errs.push(`${c} isn’t a date`);else base[k]=d}
+      if(has('Deadline month')){const d=cellDate(get('Deadline month'));if(d==='?')errs.push('Deadline month isn’t a month');else base.deadlineMonth=d.slice(0,7)}
+      for(const p of parts())if(has(p))base.progress[p]=yes(get(p));for(const p of Object.keys(base.progress))if(!base.progress[p])delete base.progress[p];
+      if(has('Self review done'))base.selfReview=yes(get('Self review done'));
+      if(has('Review outcome')){const o=ci(L('outcomes'),get('Review outcome'));if(!o)errs.push(`Review outcome “${get('Review outcome')}” isn’t in the list`);else base.reviewOutcome=o}
+      if(has('Notes'))base.notes=String(get('Notes')).trim();
+      for(const f of customs().filter(f=>!f.off)){if(!has(f.label))continue;const raw=get(f.label);let v;
+        if(f.type==='dropdown'){const o=(f.options||[]).find(o=>o.label.toLowerCase()===String(raw).trim().toLowerCase());if(!o){errs.push(`${f.label}: “${raw}” isn’t an option`);continue}v=o.id}
+        else if(f.type==='multi'){v=[];for(const t of String(raw).split(/[;\n]/).map(x=>x.trim()).filter(Boolean)){const o=(f.options||[]).find(o=>o.label.toLowerCase()===t.toLowerCase());if(o)v.push(o.id);else errs.push(`${f.label}: “${t}” isn’t an option`)}}
+        else if(f.type==='checkbox')v=yes(raw);else if(f.type==='number'){v=Number(raw);if(isNaN(v)){errs.push(`${f.label} must be a number`);continue}}else if(f.type==='date'){v=cellDate(raw);if(v==='?'){errs.push(`${f.label} isn’t a date`);continue}}else v=String(raw).trim();
+        base.custom[f.id]=v}
+      if(!base.chapter)errs.push('Chapter name is missing');if(!(base.gradePrimary||base.grade)&&!has('Grade'))errs.push('Grade is missing');if(!(base.subject||base.subjectsSecondary)&&!has('Subject'))errs.push('Subject is missing');if(!base.ownerId&&!has('Owner'))errs.push('Owner is missing');
+      if(base.selfReview&&!base.reviewOutcome)errs.push('Review outcome is required when Self review done is Yes');if(!base.selfReview)base.reviewOutcome='';
+      rows.push({n:hi+ix+2,id:ex?ex.id:'',rec:base,errs:uniq(errs)})});
+    if(!rows.length)throw new Error('The file has no chapter rows under the header.');B.rows=rows;B.fileName=file.name}
+  catch(e){B.error=e.message||'Could not read that file.'}B.loading=false;renderBulk()}
+async function runBulk(){const B=S.bulk,ok=B.rows.filter(r=>!r.errs.length);B.busy=true;B.done=0;B.failed=0;renderBulk();const now=new Date().toISOString(),today=todayStr();
+  for(const r of ok){const prev=r.id?S.ch.find(c=>c.id===r.id):null;const{id,_sample,...rec}=r.rec;
+    if(rec.selfReview&&!(prev&&prev.selfReview))rec.selfReviewDate=today;if(!rec.selfReview)rec.selfReviewDate='';
+    Object.assign(rec,{dept:dept(rec),updatedAt:now,updatedBy:S.uid||'',createdAt:prev?.createdAt||now,createdBy:prev?.createdBy||S.uid||'',createdByM:prev?prev.createdByM||'':(S.me?.id||''),importedAt:now});
+    try{if(prev)await S.db.doc('chapters/'+prev.id).set(rec);else await S.db.collection('chapters').add(rec);B.done++}catch(e){B.failed++;if(e?.code==='quota_exceeded')break}
+    if(B.done%5===0)renderBulk()}
+  B.busy=false;B.finished=true;renderBulk();toast(`Bulk upload finished: ${B.done} saved`)}
+
+/* ================= events ================= */
+const view=$('#view'),ov=$('#ov'),tip=$('#tip');
+view.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q'){S.f.q=t.value;saveF();const l=chFiltered();$('#rows').innerHTML=rowsHTML(l);$('#count').textContent=countText(l);return}
+  if(t.id==='msq'){S.msq=t.value;render();return}
+  if(t.dataset.lrow!=null){S.le.rows[+t.dataset.lrow].v=t.value;return}});
+view.addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset.msall){const[g,k]=t.dataset.msall.split('.');S[g][k]=t.checked?[]:['__none__'];saveF();render();return}
+  if(t.dataset.msv){msToggle(t.dataset.msv,t.value,t.checked);render();return}
+  if(t.dataset.sel){t.checked?S.sel.add(t.dataset.sel):S.sel.delete(t.dataset.sel);render();return}
+  if(t.dataset.act==='selAll'){chFiltered().forEach(r=>t.checked?S.sel.add(r.id):S.sel.delete(r.id));render();return}
+  if(t.dataset.loff!=null){S.le.rows[+t.dataset.loff].off=!t.checked;return}
+  if(t.dataset.lph!=null){S.le.rows[+t.dataset.lph].ph=t.value;return}
+  try{
+  if(t.dataset.gname){const v=t.value.trim();if(v)await S.db.doc('groups/'+t.dataset.gname).set({name:v});return}
+  if(t.dataset.sname){const v=t.value.trim();const s=S.sById[t.dataset.sname];if(v&&s)await S.db.doc('schools/'+s.id).update({name:v});return}
+  if(t.dataset.sgrp){await S.db.doc('schools/'+t.dataset.sgrp).update({groupId:t.value||''});return}
+  if(t.dataset.sact){await S.db.doc('schools/'+t.dataset.sact).update({active:t.checked});return}
+  }catch(err){toast(errMsg(err))}});
+document.addEventListener('click',e=>{const t=e.target;if(S.openMs&&!t.closest('.ms')){S.openMs=null;render()}if(pop.style.display==='block'&&!t.closest('#pop')&&!t.closest('[data-dd]'))closePop()},true);
+view.addEventListener('click',async e=>{const t=e.target;
+  const mo=t.closest('[data-msopen]');if(mo){const id=mo.dataset.msopen;S.openMs=S.openMs===id?null:id;S.msq='';render();if(S.openMs)setTimeout(()=>$('#msq')?.focus(),0);return}
+  if(t.closest('[data-msdone]')){S.openMs=null;render();return}
+  const mc=t.closest('[data-msclear]');if(mc){const[g,k]=mc.dataset.msclear.split('.');S[g][k]=[];saveF();render();return}
+  if(t.closest('input[type=checkbox]')||t.closest('.msp'))return;
+  const dd=t.closest('[data-dd]');if(dd){openPop(dd,e.clientX,e.clientY);return}
+  const bk=t.closest('[data-backup]');if(bk){downloadBackup(bk.dataset.backup);return}
+  const a=t.closest('[data-act],[data-act2],[data-open],[data-member],[data-setup],[data-list],[data-fedit],[data-fmove],[data-lmove],[data-ldel],[data-gdel],[data-sdel]');if(!a)return;
+  if(a.dataset.open){openForm(a.dataset.open);return}
+  if(a.dataset.member){openMember(a.dataset.member);return}
+  if(a.dataset.setup){S.setup=a.dataset.setup;render();return}
+  if(a.dataset.list){S.le={k:a.dataset.list};render();return}
+  if(a.dataset.fedit){openField(a.dataset.fedit);return}
+  if(a.dataset.fmove){const[i,d]=a.dataset.fmove.split('.').map(Number);const l=[...customs()];const j=i+d;[l[i],l[j]]=[l[j],l[i]];try{await saveFieldsDoc({core:S.fc.core,custom:l})}catch(err){toast(errMsg(err))}return}
+  if(a.dataset.lmove){const[i,d]=a.dataset.lmove.split('.').map(Number);const r=S.le.rows;[r[i],r[i+d]]=[r[i+d],r[i]];render();return}
+  if(a.dataset.ldel){S.le.rows.splice(+a.dataset.ldel,1);render();return}
+  if(a.dataset.gdel){const id=a.dataset.gdel;try{for(const s of S.schools.filter(s=>s.groupId===id))await S.db.doc('schools/'+s.id).update({groupId:''});await S.db.doc('groups/'+id).delete();toast('Group deleted; its schools are now ungrouped')}catch(err){toast(errMsg(err))}return}
+  if(a.dataset.sdel){try{await S.db.doc('schools/'+a.dataset.sdel).delete();toast('School removed')}catch(err){toast(errMsg(err))}return}
+  const act=a.dataset.act||a.dataset.act2;
+  if(act==='new')openForm(null);
+  else if(act==='newMember')openMember(null);
+  else if(act==='newField')openField(null);
+  else if(act==='bulk')openBulk();
+  else if(act==='exportList')exportRows(chFiltered(),anyF('f')||S.f.q?'Chapters_filtered':'Chapters_all');
+  else if(act==='clearF'){S.f={q:''};saveF();render()}
+  else if(act==='resetDash'){S[a.dataset.g]={};saveF();render()}
+  else if(act==='selNone'){S.sel.clear();render()}
+  else if(act==='bulkOwner'){const to=$('#bulkOwner').value;if(!to){toast('Pick who to transfer to first');return}const ids=[...S.sel];a.disabled=true;let ok=0;
+    for(const id of ids){const r=S.ch.find(c=>c.id===id);try{await S.db.doc('chapters/'+id).update({ownerId:to,dept:r?dept({...r,ownerId:to}):'',updatedAt:new Date().toISOString(),updatedBy:S.uid||''});ok++}catch(err){}}S.sel.clear();render();toast(`${ok} chapter${ok===1?'':'s'} transferred to ${ownerName(to)}`)}
+  else if(act==='bulkDel'){if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent='Confirm delete '+S.sel.size;return}
+    const gone=S.ch.filter(r=>S.sel.has(r.id));for(const r of gone){try{await S.db.doc('chapters/'+r.id).delete()}catch(err){}}S.sel.clear();render();
+    toast(gone.length+' deleted',async()=>{for(const r of gone){const{id,...b}=r;await S.db.doc('chapters/'+id).set(b)}toast('Restored')})}
+  else if(act==='saveCore'){const core={};view.querySelectorAll('[data-core]').forEach(i=>{const[id,k]=i.dataset.core.split('.');core[id]=core[id]||{};if(i.type==='checkbox'){if(!i.disabled)core[id][k]=i.checked}else if(i.value.trim())core[id][k]=i.value.trim()});
+    try{await saveFieldsDoc({core,custom:customs()});toast('Built-in fields saved')}catch(err){toast(errMsg(err))}}
+  else if(act==='backupNow'){a.disabled=true;a.textContent='Backing up…';await makeBackup(true);S.backups=null;render()}
+  else if(act==='addListRow'){S.le.rows.push({v:'',orig:'',off:false,ph:S.le.rows[S.le.rows.length-1]?.ph||'Prepare'});render();setTimeout(()=>{const ins=view.querySelectorAll('[data-lrow]');ins[ins.length-1]?.focus()},0)}
+  else if(act==='resetList'){S.le.rows=null;render()}
+  else if(act==='saveList'){a.disabled=true;await saveList();render()}
+  else if(act==='addGroup'){const v=$('#newGroup').value.trim();if(!v)return;if(S.groups.some(g=>g.name.toLowerCase()===v.toLowerCase())){toast('That group already exists');return}try{await S.db.doc('groups/'+slug(v)+'-'+Date.now().toString(36)).set({name:v})}catch(err){toast(errMsg(err))}}
+  else if(act==='addSchool'){const v=$('#newSchool').value.trim();if(!v)return;if(S.schools.some(s=>s.name.toLowerCase()===v.toLowerCase())){toast('That school already exists');return}try{await S.db.doc('schools/'+slug(v)+'-'+Date.now().toString(36)).set({name:v,groupId:'',active:true})}catch(err){toast(errMsg(err))}}});
+view.addEventListener('pointermove',e=>{const m=e.target.closest&&e.target.closest('[data-tip]');if(!m||pop.style.display==='block'){tip.style.display='none';return}tip.textContent=m.getAttribute('data-tip');tip.style.display='block';
+  const w=tip.offsetWidth,hgt=tip.offsetHeight;let x=e.clientX+14,y=e.clientY-hgt-10;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+18;tip.style.left=x+'px';tip.style.top=y+'px'});
+view.addEventListener('pointerleave',()=>{tip.style.display='none'});
+// overlay
+ov.addEventListener('click',async e=>{if(e.target===ov){if(!S.bulk?.busy)closeOv();return}const t=e.target;
+  const op=t.closest('[data-open]');if(op&&S.dd){openForm(op.dataset.open);return}
+  const phb=t.closest('[data-phase]');if(phb&&F){const ps=phaseGroups().find(x=>x[0]===phb.dataset.phase)?.[1]||[];const all=ps.every(k=>F.progress[k]);F.progress={...F.progress};ps.forEach(k=>{if(all)delete F.progress[k];else F.progress[k]=true});renderForm();return}
+  const sg=t.closest('[data-sgroup]');if(sg&&F){const m=S.schools.filter(s=>s.groupId===sg.dataset.sgroup&&(s.active!==false||F.schools.includes(s.id))).map(s=>s.id);const all=m.every(id=>F.schools.includes(id));F.schools=all?F.schools.filter(id=>!m.includes(id)):uniq([...F.schools,...m]);renderForm();return}
+  const fa=t.closest('[data-fact],[data-act2],[data-fomove],[data-fodel]');if(!fa)return;
+  if(fa.dataset.fomove){readFieldForm();const[i,d]=fa.dataset.fomove.split('.').map(Number);const o=FE.options;[o[i],o[i+d]]=[o[i+d],o[i]];renderField();return}
+  if(fa.dataset.fodel){readFieldForm();const i=+fa.dataset.fodel,o=FE.options[i];if(o&&S.ch.some(r=>{const v=r.custom?.[FE.id];return v===o.id||(Array.isArray(v)&&v.includes(o.id))})){toast('Chapters use this option. Untick Active instead.');return}FE.options.splice(i,1);renderField();return}
+  const act=fa.dataset.fact||fa.dataset.act2;
+  if(act==='close')closeOv();
+  else if(act==='del'){F._del=true;renderForm()}else if(act==='delNo'){F._del=false;renderForm()}
+  else if(act==='delYes'){const r=F._prev;try{await S.db.doc('chapters/'+r.id).delete();closeOv();const{id,...b}=r;toast('Chapter deleted',async()=>{await S.db.doc('chapters/'+id).set(b);toast('Restored')})}catch(err){F._errs=[errMsg(err)];renderForm()}}
+  else if(act==='clone'){const id=F._prev.id;openForm(id,true)}
+  else if(act==='clearSchools'){F.schools=[];renderForm()}
+  else if(act==='exportDD'){exportRows(S.dd.rows,'Chapters_'+slug(S.dd.title))}
+  else if(act==='addOpt'){readFieldForm();FE.options.push({id:rid('o_'),label:''});renderField();setTimeout(()=>{const ins=$('#dlg').querySelectorAll('[data-fopt]');ins[ins.length-1]?.focus()},0)}
+  else if(act==='retireF'){readFieldForm();FE.off=true;await saveField()}else if(act==='restoreF'){readFieldForm();FE.off=false;await saveField()}
+  else if(act==='delF'){if(!FE._sure){FE._sure=true;readFieldForm();renderField();return}try{await saveFieldsDoc({core:S.fc.core,custom:customs().filter(f=>f.id!==FE.id)});closeOv();toast('Field deleted')}catch(err){toast(errMsg(err))}}
+  else if(act==='signOut'){closeOv();await S.B.signOut()}
+  else if(act==='tpl')downloadTemplate();
+  else if(act==='runBulk')runBulk()});
+ov.addEventListener('input',e=>{const t=e.target;if(t.id==='pickQ'){$('#pickList').innerHTML=pickList(t.value);return}
+  if(t.id==='sq'&&F){F._sq=t.value;const ss=t.selectionStart;renderForm();const n=$('#sq');n.focus();try{n.setSelectionRange(ss,ss)}catch(err){}return}
+  if(!F||!t.name||t.closest('#mfrm,#ffrm'))return;
+  if(t.name.startsWith('p:')){F.progress={...F.progress,[t.name.slice(2)]:t.checked};const nm=t.name;renderForm();$(`#dlg [name="${CSS.escape(nm)}"]`)?.focus();return}
+  if(t.name.startsWith('cf:')){const id=t.name.slice(3),f=cfById(id);if(f?.type==='multi'){const cur=new Set(F.custom[id]||[]);t.checked?cur.add(t.value):cur.delete(t.value);F.custom[id]=[...cur]}else if(f?.type==='checkbox')F.custom[id]=t.checked;else if(f?.type==='number')F.custom[id]=t.value===''?'':Number(t.value);else F.custom[id]=t.value;return}
+  if(t.name==='ownerId')return;
+  F[t.name]=t.type==='checkbox'?t.checked:t.value;
+  if(t.name==='selfReview'||t.name==='status'){F._errs=[];renderForm();$('#dlg [name='+t.name+']')?.focus()}else{const p=$('#prev');if(p)p.innerHTML=formPreview()}});
+ov.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='bulkFile'&&t.files[0]){readBulk(t.files[0]);return}
+  if(t.closest('#ffrm')){if(t.name==='type'){readFieldForm();if(['dropdown','multi'].includes(FE.type)&&!FE.options.length)FE.options=[{id:rid('o_'),label:''}];renderField()}return}
+  if(t.dataset.school&&F){t.checked?F.schools=uniq([...F.schools,t.dataset.school]):F.schools=F.schools.filter(x=>x!==t.dataset.school);renderForm();const el=$(`#dlg [data-school="${CSS.escape(t.dataset.school)}"]`);el&&el.focus();return}
+  if(!F||!t.name||t.closest('#mfrm'))return;
+  if(t.name.startsWith('cf:')){if(t.tagName==='SELECT'||t.type==='date'){F.custom[t.name.slice(3)]=t.value}return}
+  if(t.name==='ownerId'){F.ownerId=t.value;const lay=layoutForOwner(t.value);if(lay&&lay!==F.layout){F._layNote=!!(F.g||F.s);F.layout=lay;F.g='';F.s=''}renderForm();return}
+  if(t.tagName==='SELECT'||t.type==='date'){F[t.name]=t.value;
+    if(t.name==='ebDeadline'&&t.value&&!F.deadlineMonth){F.deadlineMonth=t.value.slice(0,7);const sel=$('#dlg [name=deadlineMonth]');if(sel){if(![...sel.options].some(o=>o.value===F.deadlineMonth))sel.insertAdjacentHTML('beforeend',opt(F.deadlineMonth,fmtM(F.deadlineMonth),''));sel.value=F.deadlineMonth}}
+    const p=$('#prev');if(p)p.innerHTML=formPreview()}});
+ov.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='frm')saveForm();else if(e.target.id==='mfrm')saveMember();else if(e.target.id==='ffrm')saveField()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(pop.style.display==='block'){closePop();return}if(S.openMs){S.openMs=null;render();return}if(ov.classList.contains('on')&&!S.bulk?.busy)closeOv()});
+$('#meBtn').addEventListener('click',()=>{if(S.user)openProfile()});
+
+/* ================= theme ================= */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>';
+const sysTheme=()=>{const h=document.documentElement.dataset.theme;if(h==='dark'||h==='light')return h;return window.matchMedia?.('(prefers-color-scheme: dark)')?.matches?'dark':'light'};
+let ebTheme=null;try{const t=localStorage.getItem('ebTheme');if(t==='dark'||t==='light')ebTheme=t}catch(e){}
+const curTheme=()=>ebTheme||sysTheme();
+function applyTheme(){document.documentElement.dataset.eb=curTheme();paintThemeBtn()}
+function paintThemeBtn(){const d=curTheme()==='dark';for(const b of [$('#themeBtn'),$('#themeBtn2')]){if(!b)continue;b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.title=d?'Switch to light mode':'Switch to dark mode'}}
+async function setTheme(t,save){ebTheme=t;applyTheme();try{localStorage.setItem('ebTheme',t)}catch(e){}
+  if(save&&S.db&&S.uid){try{await S.db.doc('users/'+S.uid).set({theme:t,at:new Date().toISOString()})}catch(e){}}}
+applyTheme();
+$('#themeBtn').addEventListener('click',()=>setTheme(curTheme()==='dark'?'light':'dark',true));$('#themeBtn2').addEventListener('click',()=>setTheme(curTheme()==='dark'?'light':'dark',false));
+try{window.matchMedia?.('(prefers-color-scheme: dark)')?.addEventListener('change',()=>{if(!ebTheme)applyTheme()})}catch(e){}
+new MutationObserver(()=>{if(!ebTheme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function setHH(){const h=$('#top')?.offsetHeight;if(h)document.documentElement.style.setProperty('--hh',h+'px')}
+window.addEventListener('resize',setHH);
+
+
+const BOOTSTRAP='alvin.j@edubrisk.com';
+const SEED_TEAM=[["alvin.j@edubrisk.com","Alvin Jose","Customer Engagement","admin","CRM owner"],["sonydas.c@edubrisk.com","Sony Das","Customer Engagement"],["sana.n@edubrisk.com","Sana Nazrin","Customer Engagement"],["ashly.s@edubrisk.com","Ashly Sara Jose","Customer Engagement"],["johncy.g@edubrisk.com","Johncy George","Customer Engagement"],
+ ["krishnadas@edubrisk.com","Krishnadas Saiju","Leadership","admin","CEO"],["finance@edubrisk.com","Diya Elizabeth","Finance"],["anjaly.u@edubrisk.com","Anjaly U","Mathematics"],["vandana.k@edubrisk.com","Vandana Konduru","Mathematics"],["diksha.p@edubrisk.com","Diksha Pandey","Mathematics"],["meezon.s@edubrisk.com","Meezon Sulthana","Mathematics"],
+ ["reena.t@edubrisk.com","Reena Tomar","Physics"],["monika.a@edubrisk.com","Monika Arora","Chemistry"],["aritra.b@edubrisk.com","Aritra Biswas","Biology"],["swapna.c@edubrisk.com","Swapna C","English","ebhead","Academic Director"],["mamta.sagar@edubrisk.com","Mamta Sagar","English","member","","Social Science"],["ludia.mm@edubrisk.com","Ludia Mariam Mathew","English"],
+ ["kala.p@edubrisk.com","Kala Padmanabhan","Hindi","ebhead"],["madhu.d@edubrisk.com","Madhu Dubey","Hindi"],["anushree.k@edubrisk.com","Anushree Kakkottil","Social Science"],["gopikamadhavan@edubrisk.com","Gopika Madhavan","Social Science"],["shwetha.s@edubrisk.com","Shweta Shukla","Social Science"],["alifiya.k@edubrisk.com","Alifiya","Computer Science"],
+ ["prasanth.p@edubrisk.com","Prasanth P K","Primary"],["rakhy.r@edubrisk.com","Rakhy Ravindran","Primary"],["fousia.s@edubrisk.com","Fousia Shairaj","Primary"],["niharika.g@edubrisk.com","Niharika Gupta","Primary"],["sameer.m@edubrisk.com","Sameer Muhammad","Primary"],["srinidhimurugesan@edubrisk.com","Srinidhi Murugesan","Primary"],["amuktha.m@edubrisk.com","Amuktha Malyada S.K","Primary"],["seena.s@edubrisk.com","Seena Sajil","Primary"],["media@edubrisk.com","Rini Thomas","Media"]];
+const SEED_GROUPS={"chinmaya-vidyalaya":"Chinmaya Vidyalaya","guru-nanak":"Guru Nanak schools","sharjah-indian-school":"Sharjah Indian School","tcis":"TCIS","aura":"Aura schools","metro":"Metro group (UAE)"};
+const SEED_SCHOOLS=[["mayoor-abu-dhabi","Mayoor Private School, Abu Dhabi"],["al-khozama-dammam","Al Khozama International School, Dammam, Saudi"],["new-al-wurood-jeddah","New Al Wurood International School, Jeddah, Saudi"],["miips-uaq","Metropolitan International Indian Pvt School, Umm Al Quwain","metro"],["miis-ajman","Metropolitan Indian International School, Ajman","metro"],["ciis-ajman","Cosmopolitan Indian International School, Ajman","metro"],["dunes-abu-dhabi","Dunes International School, Abu Dhabi"],["oasis","OASIS"],["sis-girls-ghubaiba","Sharjah Indian School- Girls- Ghubaiba","sharjah-indian-school"],["sis-boys-juwaiza","Sharjah Indian School- Boys- Juwaiza","sharjah-indian-school"],["sunrise-english","Sunrise English Private School"],["pes-sharjah","Progressive English School, Sharjah"],["bpms-trivandrum","BPMS, Trivandrum"],["aura-global-perinthalmanna","Aura Global School, Perinthalmanna","aura"],["aura-edify-kodungallur","Aura Edify Global School, Kodungallur","aura"],["assisi-kakkanad","Assisi Vidyaniketan Public School, Kakkanad, Kochi"],["global-public-kochi","Global Public School, Kochi"],["ahalia-palghat","Ahalia Public School, Palghat"],["guardian-angel-manjummel","Guardian Angel Manjummel"],["mes-perinthalmanna","MES Perinthalmanna"],["tcis-whitefield","TCIS, Whitefield","tcis"],["tcis-sarjapur","TCIS, Sarjapur (Haralur)","tcis"],["gnps-main","Guru Nanak Public School, Main Branch","guru-nanak"],["gnps-new","Guru Nanak Public School, New Branch","guru-nanak"],["guru-nanak-dev","Guru Nanak Dev Public School","guru-nanak"],["nittur-central","Nittur Central School"],["hosur-public","Hosur Public School"],["dav-chennai","DAV, Chennai"],["cv-anna-nagar","Chinmaya Vidyalaya Anna Nagar","chinmaya-vidyalaya"],["cv-taylor-road","Chinmaya Vidyalaya Taylor Road","chinmaya-vidyalaya"],["cv-virugambakkam","Chinmaya Vidyalaya Virugambakkam","chinmaya-vidyalaya"],["cv-sri-city","Chinmaya Vidyalaya Sri City","chinmaya-vidyalaya"],["cv-avadi","Chinmaya Vidyalaya Avadi","chinmaya-vidyalaya"],["cv-tirupathi","Chinmaya Vidyalaya Tirupathi","chinmaya-vidyalaya"],["sjss-coimbatore","Sree Jayendra Saraswathi School, Coimbatore"],["ravilla-tirunelveli","Ravilla Vidyalaya, Tirunelvelli"],["jyothi-nivas-aluva","Jyothi Nivas Public School, Aluva"],["al-aqsa-thrissur","Al Aqsa Public School, Thrissur"],["ies-chittillapilly","IES Public School, Chittillapilly"],["al-ansar","Al Ansar"],["world-peace-pune","World Peace School, Pune Branch"]];
+async function seedAll(){const db=S.db;let n=0;const msg=$('#seedMsg');const tick=t=>{n++;if(msg)msg.textContent=t+' ('+n+')'};
+  for(const[email,name,dept,role='member',title='',also='']of SEED_TEAM){await db.doc('team/'+email).set({email,name,dept,depts:uniq([dept,...also.split(/[,;&]/).map(x=>x.trim())].filter(Boolean)),role,title,also,active:true,note:''});tick('Team list')}
+  for(const[id,name]of Object.entries(SEED_GROUPS)){await db.doc('groups/'+id).set({name});tick('School groups')}
+  for(const[id,name,g='']of SEED_SCHOOLS){await db.doc('schools/'+id).set({name,groupId:g,active:true});tick('Schools')}}
+
+/* ================= sign-in screens ================= */
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const LOGO_IMG=()=>`<div class="logo2"><img src="${$('.logo img').src}" alt="EduBrisk"></div>`;
+function loginScreen(kind,extra){document.body.classList.add('out');const c=$('#lcard');
+  if(kind==='busy'){c.innerHTML=`${LOGO_IMG()}<h1>Signing you in…</h1><p class="lead">${esc(extra||'Checking your access to the EduBrisk CRM.')}</p><div class="spinner" role="status" aria-label="Loading"></div>`;return}
+  if(kind==='denied'){c.innerHTML=`${LOGO_IMG()}<h1>You’re not on the team list yet</h1><p class="lead"><b>${esc(extra)}</b> isn’t set up in the EduBrisk CRM. Ask an admin (Alvin) to add you on the Team page, then sign in again.</p><button type="button" class="gbtn" data-lact="out">Use a different account</button>`;return}
+  if(kind==='seed'){c.innerHTML=`${LOGO_IMG()}<h1>Set up the EduBrisk CRM</h1><p class="lead">Welcome, ${esc(S.user.name||'Alvin')}. The database is empty. Load the team list (${SEED_TEAM.length} people), ${SEED_SCHOOLS.length} schools and ${Object.keys(SEED_GROUPS).length} school groups to get started. You can edit all of it later.</p><button type="button" class="gbtn" data-lact="seed" style="background:var(--accent);color:var(--accentink);border-color:var(--accent)">Load team list and schools</button><p class="mut sm" id="seedMsg" style="margin-top:12px"></p><div class="lerr" id="lerr"></div>`;return}
+  c.innerHTML=`${LOGO_IMG()}<h1>Welcome to EduBrisk CRM</h1><p class="lead">Sign in to plan, track and deliver chapter customisations for every school.</p>
+   <button type="button" class="gbtn" id="gBtn" data-lact="in">${GICON}<span>Sign in with Google</span></button>
+   <div class="lnote">${LOCK}<span>Use your <b>@edubrisk.com</b> Google account. Only members of the EduBrisk team can sign in.</span></div><div class="feats"><span>Live dashboards</span><span>PLTC progress</span><span>Self-review tracking</span><span>Excel export</span></div><div class="lerr" id="lerr" role="alert">${esc(extra||'')}</div>`}
+$('#login').addEventListener('click',async e=>{const b=e.target.closest('[data-lact]');if(!b)return;const a=b.dataset.lact;
+  if(a==='in'){b.disabled=true;b.querySelector('span').textContent='Opening Google…';try{await S.B.signIn()}catch(err){const m=err?.code==='auth/popup-closed-by-user'||err?.code==='auth/cancelled-popup-request'?'':err?.code==='auth/unauthorized-domain'?'This web address isn’t authorised for sign-in yet. Add it in Firebase → Authentication → Settings → Authorised domains.':'Sign-in didn’t work: '+(err?.message||err);loginScreen('in',m)}}
+  else if(a==='out'){await S.B.signOut()}
+  else if(a==='seed'){b.disabled=true;b.textContent='Loading…';try{await seedAll();location.reload()}catch(err){$('#lerr').textContent='Couldn’t load: '+(err?.message||err)+'. Check that the Firestore security rules are published.';b.disabled=false;b.textContent='Try again'}}});
+
+/* ================= boot ================= */
+let unsubs=[];const stopAll=()=>{unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]};
+loginScreen('busy','Loading the EduBrisk CRM…');
+setTimeout(()=>{if(!S.B){const c=$('#lcard');c.innerHTML=`${LOGO_IMG()}<h1>Can’t reach the sign-in service</h1><p class="lead">The EduBrisk CRM couldn’t load Google sign-in. Check your internet connection or VPN, then reload the page.</p><button type="button" class="gbtn" onclick="location.reload()">Reload</button>`}},12000);
+window.ebStart=B=>{S.B=B;S.db=B.db;loginScreen('busy');
+  B.onAuth(async u=>{stopAll();Object.assign(S,{user:u,uid:u?u.email:null,me:null,team:[],tById:{},ch:[],loaded:{team:false,ch:false},err:''});
+    if(!u){loginScreen('in');return}
+    if(!/@edubrisk\.com$/i.test(u.email)){await B.signOut();loginScreen('in','Please sign in with your @edubrisk.com account. '+u.email+' isn’t an EduBrisk account.');return}
+    loginScreen('busy');
+    let meSnap=null;try{meSnap=await S.db.doc('team/'+u.email).get()}catch(e){}
+    if(!meSnap||!meSnap.exists||meSnap.data().active===false){
+      if(u.email===BOOTSTRAP){let empty=true;try{const t=await S.db.collection('team').limit(1).get();empty=t.empty}catch(e){}if(empty){loginScreen('seed');return}}
+      loginScreen('denied',u.email);return}
+    S.me={id:u.email,...meSnap.data()};startApp()})};
+function startApp(){const db=S.db;S.editor=role()==='admin';S.canWrite=role()!=='ebhead';document.body.classList.remove('out');
+  const slowT=setTimeout(()=>{S.slow=true;render()},10000);
+  const fail=e=>{clearTimeout(slowT);S.err=e?.code==='permission-denied'?'You don’t have access to some of this data.':'The database stopped answering. Reload the page to reconnect.';render()};
+  const reroute=()=>{const h=location.hash.slice(1);if(navItems().map(x=>x[0]).includes(h))S.route=h};reroute();
+  unsubs.push(db.collection('team').onSnapshot(s=>{S.team=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));S.tById=Object.fromEntries(S.team.map(m=>[m.id,m]));const me=S.tById[S.uid];if(me)S.me=me;S.editor=role()==='admin';S.canWrite=role()!=='ebhead';S.loaded.team=true;clearTimeout(slowT);reroute();render()},fail));
+  // chapters: everything for admins and EB Heads; department + own chapters for members (matches the security rules)
+  const parts_={};const merge=()=>{const m=new Map();for(const k in parts_)for(const r of parts_[k])m.set(r.id,r);S.ch=[...m.values()];S.loaded.ch=true;for(const id of [...S.sel])if(!S.ch.some(c=>c.id===id))S.sel.delete(id);if(S.dd)S.dd.rows=S.dd.rows.map(r=>S.ch.find(c=>c.id===r.id)||r);render()};
+  const onCh=k=>s=>{parts_[k]=s.docs.map(d=>({id:d.id,...d.data()}));merge();
+    if(k==='all'&&S.editor&&!S._bkTried&&!s.metadata.fromCache){S._bkTried=true;setTimeout(async()=>{try{const m=await db.doc('backups/'+weekId()).get();if(!(m.exists&&m.data().done))await makeBackup(false)}catch(e){}},4000)}};
+  if(seesAll())unsubs.push(db.collection('chapters').onSnapshot(onCh('all'),fail));
+  else{const ds=S.me.depts&&S.me.depts.length?S.me.depts:myDepts();for(const d of ds)unsubs.push(db.collection('chapters').where('dept','==',d).onSnapshot(onCh('d:'+d),fail));
+    unsubs.push(db.collection('chapters').where('ownerId','==',S.uid).onSnapshot(onCh('own'),fail));unsubs.push(db.collection('chapters').where('createdByM','==',S.uid).onSnapshot(onCh('mine'),fail));}
+  unsubs.push(db.collection('schools').onSnapshot(s=>{S.schools=s.docs.map(d=>({id:d.id,...d.data()}));S.sById=Object.fromEntries(S.schools.map(x=>[x.id,x]));render()},()=>{}));
+  unsubs.push(db.collection('groups').onSnapshot(s=>{S.groups=s.docs.map(d=>({id:d.id,...d.data()}));S.gById=Object.fromEntries(S.groups.map(x=>[x.id,x]));render()},()=>{}));
+  unsubs.push(db.doc('settings/lists').onSnapshot(s=>{const d=s.exists?s.data():{};const l={};for(const x of LISTDEF)if(Array.isArray(d[x.k])&&d[x.k].length)l[x.k]=d[x.k].map(v=>typeof v==='string'?{v}:v);S.lists=l;if(S.le)S.le.rows=null;render()},()=>{}));
+  unsubs.push(db.doc('settings/fields').onSnapshot(s=>{const d=s.exists?s.data():{};S.fc={core:d.core||{},custom:Array.isArray(d.custom)?d.custom:[]};render()},()=>{}));
+  db.doc('users/'+S.uid).get().then(d=>{const t=d.exists?d.data().theme:null;if((t==='dark'||t==='light')&&t!==ebTheme)setTheme(t,false)}).catch(()=>{});
+  route()}
+}
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,addDoc,onSnapshot,query,where,orderBy,limit} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyDa7KbwFJ4vAoG2GxWvOTglBzdirVoaaNU",authDomain:"edubriskcrm.firebaseapp.com",projectId:"edubriskcrm",storageBucket:"edubriskcrm.firebasestorage.app",messagingSenderId:"944634675019",appId:"1:944634675019:web:762224f3e880cc11f6f2ce"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
+const clean=d=>JSON.parse(JSON.stringify(d));
+const wd=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
+const wq=q=>({docs:q.docs.map(wd),size:q.size,empty:q.empty,metadata:q.metadata});
+function D(path){const r=doc(fs,path);return{id:r.id,path,get:async()=>wd(await getDoc(r)),set:d=>setDoc(r,clean(d)),update:d=>updateDoc(r,clean(d)),delete:()=>deleteDoc(r),
+  onSnapshot:(n,e)=>onSnapshot(r,s=>n(wd(s)),e),acquire:async()=>({acquired:true}),collection:p=>C(path+'/'+p)}}
+function Q(base,cons){return{where:(f,o,v)=>Q(base,[...cons,where(f,o,v)]),orderBy:(f,d)=>Q(base,[...cons,orderBy(f,d)]),limit:n=>Q(base,[...cons,limit(n)]),
+  get:async()=>wq(await getDocs(query(base,...cons))),onSnapshot:(n,e)=>onSnapshot(query(base,...cons),s=>n(wq(s)),e)}}
+function C(path){const base=collection(fs,path);return{...Q(base,[]),path,doc:id=>D(id?path+'/'+id:doc(base).path),add:async d=>{const r=await addDoc(base,clean(d));return D(r.path)}}}
+const provider=new GoogleAuthProvider();provider.setCustomParameters({hd:'edubrisk.com',prompt:'select_account'});
+getRedirectResult(auth).catch(()=>{});
+window.ebStart({db:{doc:D,collection:C},
+  onAuth:cb=>onAuthStateChanged(auth,u=>cb(u?{email:(u.email||'').toLowerCase(),name:u.displayName||'',photo:u.photoURL||'',verified:u.emailVerified}:null)),
+  signIn:async()=>{try{await signInWithPopup(auth,provider)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(e.code))await signInWithRedirect(auth,provider);else throw e}},
+  signOut:()=>signOut(auth)});
+</script>
+</body>
+</html>
