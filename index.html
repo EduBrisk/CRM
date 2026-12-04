@@ -23,7 +23,7 @@
 --band:light-dark(#2F516C,#0a1520);--bandink:#ffffff;
 --red:light-dark(#b3261e,#ff8077);--redbg:light-dark(#fbeceb,#3a1715);--amber:light-dark(#9a6700,#f0b84a);--amberbg:light-dark(#fff6e3,#352812);
 --ontrack:light-dark(#257de0,#338ced);--atrisk:light-dark(#f2a600,#f2b21b);--slipped:light-dark(#ec4647,#eb6263);
---ontime:light-dark(#008a17,#0aac23);--late:light-dark(#f47230,#e76624);--deliv:light-dark(#6a4ce2,#9887ef);--partial:light-dark(#b7791f,#e3a948);--untr:light-dark(#b4b9be,#4a5a6a);
+--ontime:light-dark(#008a17,#0aac23);--late:light-dark(#f47230,#e76624);--deliv:light-dark(#6a4ce2,#9887ef);--partial:light-dark(#b7791f,#e3a948);--built:light-dark(#7d8fa3,#7f93a8);--untr:light-dark(#b4b9be,#4a5a6a);
 --track:light-dark(#e6ebf0,#22364a);--shadow:light-dark(0 1px 2px rgba(30,36,51,.06),0 1px 2px rgba(0,0,0,.4));--hh:64px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root:root[data-eb=light]{color-scheme:light}:root:root[data-eb=dark]{color-scheme:dark}
@@ -203,7 +203,7 @@ body.out #login{display:grid}
 .qbtn{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .badge.part{color:var(--amber);border-color:var(--amber)}
 .ust{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
-.ust.ok{background:var(--ontime);color:#fff}.ust.pl{background:var(--atrisk);color:#14161a}
+.ust.ok{background:var(--ontime);color:#fff}.ust.ip{background:var(--ontrack);color:#fff}.ust.pl{background:var(--atrisk);color:#14161a}
 .seg{display:inline-flex;flex-wrap:wrap;gap:2px;margin:4px 0 12px;border:1.5px solid var(--rule);border-radius:999px;padding:3px;max-width:100%}
 .seg button{border:0;border-radius:999px;background:transparent;min-height:38px;padding:6px 16px}
 .seg button.on{background:var(--teal);color:light-dark(#fff,#0e1a26)}
@@ -213,6 +213,16 @@ body.out #login{display:grid}
 .upick{max-height:280px;overflow:auto;display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .pickrow{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;min-height:0;padding:8px 12px;border-radius:10px;width:100%;font-weight:600}
 .pickrow:hover{border-color:var(--blue)}
+/* question types (multi-select) */
+.qgrp{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.qtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:4px}
+.qt{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);border-radius:10px;padding:0 8px;min-height:44px}.qt.on{border-color:var(--blue);background:var(--tealbg)}
+.qt .chk{min-height:40px;flex:1}.qt input[type=number]{width:96px;min-height:34px;padding:4px 8px;flex:none}
+.badge.enr{color:var(--blue);border-color:var(--blue)}
+/* view as */
+.va{width:auto;max-width:260px;min-height:40px;font-size:14px;font-weight:700;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:6px 12px}.va option{color:#1e2433;background:#fff}
+.va.on{background:#F7904B;border-color:#F7904B;color:#1b1206}.vabar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:700px){.va{max-width:150px}}
 /* partially completed: priority quadrants */
 .quads,.qm{display:grid;grid-template-columns:26px 1fr 1fr;gap:8px;align-items:stretch;margin-top:6px}
 .qax{font-size:12px;font-weight:800;color:var(--mut);text-align:center;align-self:end;letter-spacing:.03em;text-transform:uppercase}.qax.v{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;justify-self:center}
@@ -258,7 +268,7 @@ body.out #login{display:grid}
   <a class="logo" href="#chapters" aria-label="EduBrisk CRM home"><img src="data:image/png;base64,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" alt="EduBrisk"></a>
   <div class="appn"><b>EduBrisk CRM</b><small>Content Customizations</small></div>
   <nav id="nav" aria-label="Main"></nav>
-  <div class="tr"><button class="icon" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme"></button><button class="me" id="meBtn" type="button"><span class="av" id="meAv">?</span><span id="meTx">Connecting…</span></button></div>
+  <div class="tr"><select id="viewAs" class="va" aria-label="View the CRM as" title="View the CRM as another team member" hidden></select><button class="icon" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme"></button><button class="me" id="meBtn" type="button"><span class="av" id="meAv">?</span><span id="meTx">Connecting…</span></button></div>
 </div></header>
 <main id="view"><p class="empty">Loading the CRM…</p></main>
 <div class="ov" id="ov"><div class="dlg" id="dlg" role="dialog" aria-modal="true"></div></div>
@@ -269,10 +279,10 @@ body.out #login{display:grid}
 {
 /* ================= constants ================= */
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const BUCKETS=[['Slipped','--slipped'],['At Risk','--atrisk'],['On Track','--ontrack'],['Delivered On Time','--ontime'],['Delivered','--deliv'],['Delivered Late','--late'],['Delivered (partial)','--partial'],['Untracked','--untr']];
+const BUCKETS=[['Slipped','--slipped'],['At Risk','--atrisk'],['On Track','--ontrack'],['Delivered On Time','--ontime'],['Delivered','--deliv'],['Delivered Late','--late'],['Delivered (partial)','--partial'],['Built earlier','--built'],['Untracked','--untr']];
 const BCOL=Object.fromEntries(BUCKETS.map(([k,v])=>[k,'var('+v+')']));
 const LISTDEF=[
-  {k:'statuses',label:'Statuses',def:['Not Started','In Progress','On Hold','Partially completed','Completed'],lock:['Partially completed','Completed'],field:'status'},
+  {k:'statuses',label:'Statuses',def:['Not Started','In Progress','On Hold','Partially completed','Completed','Built earlier'],lock:['Partially completed','Completed','Built earlier'],field:'status'},
   {k:'preasons',label:'Reasons a chapter is partially completed',def:['Built before the CRM (sections not tracked)','Team member left or was reassigned','Waiting for the school (input, textbook or approval)','Content or assets not available','Deprioritised for now','Other (explain in the notes)'],field:'partialReason'},
   {k:'outcomes',label:'Review outcomes',def:['Passed - no issues','Passed - minor fixes made','Needs rework','Sent for peer review'],field:'reviewOutcome'},
   {k:'parts',label:'Progress checklist (PLTC sections)',def:[['Teachers Note','Prepare'],['Diagnostic Test (DT)','Prepare'],['Step Down Support','Prepare'],['Structured View','Prepare'],['Key Words','Prepare'],['Content','Learn'],['Summary','Learn'],['Templates','Learn'],['Videos','Learn'],['Do and Discover','Learn'],['LCQ','Learn'],['Question Bank (QB)','Test'],['Reinforcement Quiz (RQ)','Test'],['Competency Based Questions','Test'],['Cross Curricular Links','Celebrate'],['Real Life','Celebrate'],['Know More','Celebrate']].map(([v,ph])=>({v,ph})),field:'progress'},
@@ -283,12 +293,15 @@ const LISTDEF=[
   {k:'depts',label:'Departments',def:['Mathematics','Physics','Chemistry','Biology','Hindi','English','Computer Science','Social Science','Primary','Customer Engagement','Media','Finance','Leadership'],lock:['Primary'],field:'dept'},
   {k:'qtypes',grp:'Question uploads',label:'Question types',def:['MCQ','Descriptive','Short answer','Long answer','Fill in the blanks','True or false','Match the following','Assertion-Reason (AR)','Case-based','HOTS'],up:'type'},
   {k:'qsections',grp:'Question uploads',label:'Sections',def:['Diagnostic Test (DT)','Reinforcement Quiz (RQ)','LCQ','Question Bank (QB)','Competency Based Questions'],up:'section'},
-  {k:'textbooks',grp:'Question uploads',label:'Textbooks and sources',def:['NCERT','NCERT (new edition)','School textbook','Other'],up:'textbook'}];
-const UPST=['Planned','Uploaded'];
+  {k:'textbooks',grp:'Question uploads',label:'Textbooks and sources',def:['NCERT','NCERT (new edition)','School textbook','Other'],up:'textbook'},
+  {k:'etypes',grp:'Enrichment',label:'Types of enrichment',def:['New content','More questions','Videos','Activities (Do and Discover)','Update for a new edition or syllabus','Error fixes','Templates or summary','Other'],en:'types'},
+  {k:'ereasons',grp:'Enrichment',label:'Reasons for enrichment',def:['School request','Internal review','Syllabus or textbook change','New client school','Quality improvement','Other'],en:'reason'}];
+const UPST=['Not Started','In Progress','Completed'],UDONE='Completed';
+const upNorm=u=>u.status==='Uploaded'?{...u,status:UDONE}:u.status==='Planned'?{...u,status:'Not Started'}:u;
 for(const l of LISTDEF)l.grp=l.grp||'Chapters';
 const LD=Object.fromEntries(LISTDEF.map(l=>[l.k,l]));
 const PHASES=['Prepare','Learn','Test','Celebrate'];
-const PARTIAL='Partially completed';
+const PARTIAL='Partially completed',BUILT='Built earlier';
 const QUADS=[{k:'Do',axes:'Important · Urgent',act:'Finish it now',c:'var(--slipped)'},{k:'Decide',axes:'Important · Not urgent',act:'Schedule a time to finish it',c:'var(--ontrack)'},{k:'Delegate',axes:'Not important · Urgent',act:'Give it to someone else',c:'var(--atrisk)'},{k:'Delete',axes:'Not important · Not urgent',act:'Not needed: drop it',c:'var(--untr)'}];
 const QBY=Object.fromEntries(QUADS.map(q=>[q.k,q]));
 const CORE=[
@@ -332,10 +345,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* ================= state ================= */
 const S={db:null,user:null,uid:null,editor:false,canWrite:true,team:[],tById:{},ch:[],linkId:null,me:null,
   schools:[],sById:{},groups:[],gById:{},lists:{},fc:{core:{},custom:[]},
-  loaded:{team:false,ch:false,up:false},err:'',slow:false,route:'chapters',sel:new Set(),
-  f:{q:''},d:{},p:{},r:{},u:{q:''},up:[],qc:{},openMs:null,msq:'',setup:'fields',le:null,dd:null,bulk:null};
-try{const st=JSON.parse(localStorage.getItem('crmF2')||'{}');for(const g of ['f','d','p','r','u'])if(st[g])Object.assign(S[g],st[g])}catch(e){}
-const saveF=()=>{try{localStorage.setItem('crmF2',JSON.stringify({f:S.f,d:S.d,p:S.p,r:S.r,u:S.u}))}catch(e){}};
+  loaded:{team:false,ch:false,up:false,en:false},err:'',slow:false,route:'chapters',sel:new Set(),
+  f:{q:''},d:{},p:{},r:{},q:{},e:{q:''},u:{q:''},en:[],up:[],qc:{},openMs:null,msq:'',setup:'fields',le:null,dd:null,bulk:null};
+try{const st=JSON.parse(localStorage.getItem('crmF2')||'{}');for(const g of ['f','d','p','r','q','e','u'])if(st[g])Object.assign(S[g],st[g])}catch(e){}
+const saveF=()=>{try{localStorage.setItem('crmF2',JSON.stringify({f:S.f,d:S.d,p:S.p,r:S.r,q:S.q,e:S.e,u:S.u}))}catch(e){}};
 
 /* ================= lists, fields, schools ================= */
 const LA=k=>{const b=(S.lists[k]||LD[k].def.map(v=>typeof v==='string'?{v}:{...v}));const miss=(LD[k].lock||[]).filter(v=>!b.some(x=>x.v===v));if(!miss.length)return b;const i=b.findIndex(x=>x.v===doneStatus);const add=miss.map(v=>({v}));return i<0?[...b,...add]:[...b.slice(0,i),...add.filter(x=>x.v!==doneStatus),...b.slice(i),...add.filter(x=>x.v===doneStatus)]};          // all, incl. retired
@@ -350,6 +363,16 @@ const phaseProg=(r,ps)=>ps.filter(k=>r.progress&&r.progress[k]).length;
 const doneStatus='Completed';
 function cfg(id){const c=CORE.find(x=>x.id===id),o=S.fc.core?.[id]||{};return{...c,label:o.label||c.label,help:o.help||'',required:c.lockReq?!!c.req:(c.noReq?false:!!o.required),hidden:c.hide?!!o.hidden:false}}
 const customs=()=>(S.fc.custom||[]);
+const UCORE=[{id:'date',label:'Upload date',lockReq:1},{id:'byId',label:'Uploaded by',lockReq:1},{id:'status',label:'Status',lockReq:1},{id:'chapter',label:'Chapter',lockReq:1},{id:'lines',label:'Questions',lockReq:1},{id:'textbook',label:'Textbook / source',hide:1},{id:'remarks',label:'Remarks',hide:1}];
+const ECORE=[{id:'byId',label:'Enriched by',lockReq:1},{id:'chapter',label:'Chapter',lockReq:1},{id:'sections',label:'What is being enriched (PLTC sections)',lockReq:1},{id:'types',label:'Type of enrichment',lockReq:1},{id:'reason',label:'Reason',lockReq:1},{id:'status',label:'Status',lockReq:1},{id:'startDate',label:'Start date',hide:1},{id:'targetDate',label:'Target date',hide:1},{id:'doneDate',label:'Done date',hide:1},{id:'notes',label:'Notes',lockReq:1}];
+const FSC={ch:{label:'Chapter form',ck:'core',uk:'custom',rec:'chapters'},up:{label:'Question upload form',ck:'upCore',uk:'upCustom',rec:'uploads'},en:{label:'Enrichment form',ck:'enCore',uk:'enCustom',rec:'enrichments'}};
+const coreOf=sc=>sc==='up'?UCORE:sc==='en'?ECORE:CORE;
+const scCustoms=sc=>(S.fc[FSC[sc].uk]||[]);
+function cfgS(sc,id){if(sc==='ch')return cfg(id);const c=coreOf(sc).find(x=>x.id===id)||{id,label:id},o=(S.fc[FSC[sc].ck]||{})[id]||{};return{...c,label:o.label||c.label,help:o.help||'',required:c.lockReq?true:!!o.required,hidden:c.hide?!!o.hidden:false}}
+const CFP=[['cf:','ch'],['ucf:','up'],['ecf:','en']];
+function cfRef(k){for(const[p,sc]of CFP)if(String(k).startsWith(p)){const id=k.slice(p.length);return{id,sc,f:scCustoms(sc).find(x=>x.id===id)}}return null}
+const scFilterKeys=(sc,p)=>scCustoms(sc).filter(f=>!f.off&&f.filter&&['dropdown','multi','checkbox'].includes(f.type)).map(f=>p+f.id);
+const recsOf=sc=>sc==='up'?S.up:sc==='en'?S.en:S.ch;
 const activeCustoms=lay=>customs().filter(f=>!f.off&&(!lay||!f.layouts?.length||f.layouts.includes(lay)));
 const cfById=id=>customs().find(f=>f.id===id);
 const optLabel=(f,id)=>f?.options?.find(o=>o.id===id)?.label??'';
@@ -375,7 +398,7 @@ const missingParts=r=>parts().filter(k=>!(r.progress&&r.progress[k]));
 const missingPhasesText=r=>phaseGroups().map(([ph,ps])=>{const m=ps.filter(k=>!(r.progress&&r.progress[k]));return m.length?ph+' '+(ps.length-m.length)+'/'+ps.length:''}).filter(Boolean).join(' · ');
 const contributors=r=>uniq(Object.values(r.progressBy||{}).map(x=>x&&x.by).filter(Boolean)).map(ownerName);
 const quadPill=q=>q&&QBY[q]?`<span class="pill" style="background:${QBY[q].c};${['Delegate','Delete'].includes(q)?'color:#14161a':''}">${esc(q)}</span>`:'<span class="mut sm">not set</span>';
-function delivery(r){if(r.status===PARTIAL)return 'Delivered (partial)';const dl=dnum(r.ebDeadline);if(dl==null)return 'Untracked';
+function delivery(r){if(r.status===PARTIAL)return 'Delivered (partial)';if(r.status===BUILT)return 'Built earlier';const dl=dnum(r.ebDeadline);if(dl==null)return 'Untracked';
   if(r.status===doneStatus){const e=dnum(r.endDate);if(e==null)return 'Delivered';return e>dl?'Delivered Late':'Delivered On Time'}
   const t=daysTo(r);if(t<0)return 'Slipped';if(t<=7)return 'At Risk';return 'On Track'}
 function dBucket(r){const t=daysTo(r);if(t==null)return 'No deadline';if(t<0)return 'Overdue';if(t<=7)return 'Due within 7d';if(t<=14)return 'Due 8-14d';if(t<=30)return 'Due 15-30d';return 'Beyond 30d'}
@@ -389,35 +412,38 @@ const ocol=k=>k==='Not reviewed'?'var(--untr)':k==='Done, no outcome'?'var(--del
 /* ================= roles & access ================= */
 function role(){const r=S.me?.role;return r==='admin'||r==='ebhead'||r==='uploader'?r:'member'}
 const isAdmin=()=>role()==='admin',isEB=()=>role()==='ebhead',isUp=()=>role()==='uploader',seesAll=()=>isAdmin()||isEB(),canExport=()=>seesAll();
-const canUpload=()=>S.canWrite&&!!S.me&&(isAdmin()||isUp()||role()==='member');
+const canUpload=()=>S.canWrite&&!!S.me&&(isAdmin()||isUp()||isEB()||role()==='member');
 const canEditUp=u=>!u?canUpload():canUpload()&&(isAdmin()||u.byId===S.uid);
 const roleLabel=r=>(ROLES.find(x=>x[0]===r)||ROLES[0])[1];
 const myDepts=()=>S.me?uniq([S.me.dept,...String(S.me.also||'').split(/[,;]/).map(x=>x.trim())].filter(Boolean)):[];
 const visible=()=>seesAll()||isUp()?S.ch:S.ch.filter(r=>S.me&&(myDepts().includes(dept(r))||r.ownerId===S.me.id||r.createdByM===S.me.id));
-const canAdd=()=>S.canWrite&&(isAdmin()||(role()==='member'&&!!S.me));
-const canEditRec=r=>!r?canAdd():S.canWrite&&(isAdmin()||(role()==='member'&&S.me&&(r.ownerId===S.me.id||r.createdByM===S.me.id)));
-const canTickRec=r=>!!r&&S.canWrite&&role()==='member'&&!canEditRec(r)&&myDepts().includes(dept(r));
+const isCreator=()=>role()==='member'||isEB();
+const canAdd=()=>S.canWrite&&(isAdmin()||(isCreator()&&!!S.me));
+const canEditRec=r=>!r?canAdd():S.canWrite&&(isAdmin()||(isCreator()&&S.me&&(r.ownerId===S.me.id||r.createdByM===S.me.id)));
+const canTickRec=r=>!!r&&S.canWrite&&isCreator()&&!canEditRec(r)&&myDepts().includes(dept(r));
 const activeTeam=()=>S.team.filter(m=>m.active!==false);
 const ownerTeam=()=>activeTeam().filter(m=>m.role!=='uploader');
 
 /* ================= filters ================= */
-const FK={f:['month','dept','status','quad','preason','deliv','owner','group','school','subject','grade'],d:['month','dept','owner','group','school','subject','grade','deliv','quad','preason'],p:['month','grade','subject','owner','group','school','deliv','quad','preason'],r:['month','dept','grade','owner','group','school','outcome'],
+const FK={f:['month','dept','status','quad','preason','deliv','owner','group','school','subject','grade'],d:['month','dept','owner','group','school','subject','grade','deliv','quad','preason'],p:['month','grade','subject','owner','group','school','deliv','quad','preason'],q:['month','dept','owner','group','school','subject','grade','quad','preason'],r:['month','dept','grade','owner','group','school','outcome'],
+  e:['emonth','eby','estatus','edept','esubject','egrade','etype','ephase','eschool','ereason'],
   u:['umonth','uby','ustatus','udept','usubject','ugrade','utype','usection','uschool','utext','usource']};
 const FL={month:'Deadline month',dept:'Department',status:'Status',deliv:'Delivery status',owner:'Owner',group:'School group',school:'School',subject:'Subject',grade:'Grade',outcome:'Review outcome',quad:'Priority (quadrant)',preason:'Partial reason',
-  umonth:'Upload month',uby:'Uploaded by',ustatus:'Status',udept:'Department',usubject:'Subject',ugrade:'Grade',utype:'Question type',usection:'Section',uschool:'School',utext:'Textbook / source',usource:'In the CRM?'};
+  umonth:'Upload month',uby:'Uploaded by',ustatus:'Status',udept:'Department',usubject:'Subject',ugrade:'Grade',utype:'Question type',usection:'Section',uschool:'School',utext:'Textbook / source',usource:'In the CRM?',emonth:'Month',eby:'Enriched by',estatus:'Status',edept:'Department',esubject:'Subject',egrade:'Grade',etype:'Type of enrichment',ephase:'PLTC phase',eschool:'School',ereason:'Reason'};
 const cfFilterKeys=()=>customs().filter(f=>!f.off&&f.filter&&['dropdown','multi','checkbox'].includes(f.type)).map(f=>'cf:'+f.id);
-const fkeys=g=>g==='f'||g==='d'?[...FK[g],...cfFilterKeys()]:FK[g];
+const fkeys=g=>g==='f'||g==='d'?[...FK[g],...cfFilterKeys()]:g==='u'?[...FK.u,...scFilterKeys('up','ucf:')]:g==='e'?[...FK.e,...scFilterKeys('en','ecf:')]:FK[g];
 function valOf(r,k){switch(k){case 'month':return recMonth(r);case 'dept':return dept(r);case 'owner':return r.ownerId||'';case 'subject':return subjOf(r);case 'deliv':return delivery(r);case 'grade':return gradeKey(r);case 'status':return r.status||'';
   case 'outcome':return outcomeOf(r);case 'school':return schoolsOf(r);case 'group':return uniq(schoolsOf(r).map(id=>S.sById[id]?.groupId).filter(Boolean));case 'open':return r.status===doneStatus?'Completed':'Open';case 'reviewed':return r.selfReview?'Reviewed':'Not reviewed';case 'rmonth':return (r.selfReviewDate||'').slice(0,7);case 'quad':return r.status===PARTIAL?(r.quadrant||'(not set)'):'';case 'preason':return r.status===PARTIAL?(r.partialReason||'(not set)'):'';
   case 'umonth':return (r.date||'').slice(0,7);case 'uby':return r.byId||'';case 'ustatus':return r.status||'';case 'udept':return uInfo(r).dept||'';case 'usubject':return uInfo(r).subject||'';case 'ugrade':return uInfo(r).grade||'';
-  case 'utype':return uniq((r.lines||[]).map(l=>l.type).filter(Boolean));case 'usection':return uniq((r.lines||[]).map(l=>l.section||'(no section)'));case 'uschool':return uInfo(r).schools;case 'utext':return r.textbook||'';case 'usource':return uLinked(r)?'In the CRM':'Not in the CRM yet'}
-  if(k.startsWith('cf:')){const f=cfById(k.slice(3));const v=(r.custom||{})[k.slice(3)];if(f?.type==='checkbox')return v?'Yes':'No';if(Array.isArray(v))return v;return v==null?'':String(v)}return ''}
-function labelOf(k,v){if(k==='month'||k==='rmonth'||k==='umonth')return fmtM(v);if(k==='owner'||k==='uby')return ownerName(v);if(k==='school'||k==='uschool')return schoolName(v);if(k==='group')return groupName(v);if(k.startsWith('cf:')){const f=cfById(k.slice(3));return f&&f.type!=='checkbox'?optLabel(f,v)||v:v}return v||'(blank)'}
+  case 'utype':return uniq((r.lines||[]).map(l=>l.type).filter(Boolean));case 'usection':return uniq((r.lines||[]).map(l=>l.section||'(no section)'));case 'uschool':return uInfo(r).schools;case 'utext':return r.textbook||'';case 'usource':return uLinked(r)?'In the CRM':'Not in the CRM yet';
+  case 'emonth':return enMonth(r);case 'eby':return r.byId||'';case 'estatus':return r.status||'';case 'edept':return enInfo(r).dept||'';case 'esubject':return enInfo(r).subject||'';case 'egrade':return enInfo(r).grade||'';case 'etype':return r.types||[];case 'ephase':return enPhases(r);case 'eschool':return enInfo(r).schools;case 'ereason':return r.reason||''}
+  {const cr=cfRef(k);if(cr){const f=cr.f;const v=(r.custom||{})[cr.id];if(f?.type==='checkbox')return v?'Yes':'No';if(Array.isArray(v))return v;return v==null?'':String(v)}}return ''}
+function labelOf(k,v){if(k==='month'||k==='rmonth'||k==='umonth'||k==='emonth')return fmtM(v);if(k==='owner'||k==='uby'||k==='eby')return ownerName(v);if(k==='school'||k==='uschool'||k==='eschool')return schoolName(v);if(k==='group')return groupName(v);{const cr=cfRef(k);if(cr){const f=cr.f;return f&&f.type!=='checkbox'?optLabel(f,v)||v:v}}return v||'(blank)'}
 function hit(val,arr){if(!arr||!arr.length)return true;if(arr.includes('__none__'))return false;return Array.isArray(val)?val.some(x=>arr.includes(x)):arr.includes(val)}
 const matchF=(r,g,skip)=>fkeys(g).every(k=>k===skip||hit(valOf(r,k),S[g][k]));
 function optsFor(g,k,data){let vals=uniq(data.flatMap(r=>{const v=valOf(r,k);return Array.isArray(v)?v:[v]}).filter(v=>v!==''));
   for(const s of S[g][k]||[])if(s!=='__none__'&&!vals.includes(s))vals.push(s);
-  if(k==='month'||k==='umonth')vals.sort().reverse();else if(k==='grade'||k==='ugrade'){const o=[...L('gradesP'),...L('gradesS')];vals.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else if(k==='quad')vals.sort((a,b)=>(QUADS.findIndex(q=>q.k===a)+5)%9-(QUADS.findIndex(q=>q.k===b)+5)%9);else if(k==='deliv')vals.sort((a,b)=>BUCKETS.findIndex(x=>x[0]===a)-BUCKETS.findIndex(x=>x[0]===b));
+  if(k==='month'||k==='umonth'||k==='emonth')vals.sort().reverse();else if(k==='estatus')vals.sort((a,b)=>EST.indexOf(a)-EST.indexOf(b));else if(k==='ephase')vals.sort((a,b)=>PHASES.indexOf(a)-PHASES.indexOf(b));else if(k==='egrade'){const o=[...L('gradesP'),...L('gradesS')];vals.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else if(k==='grade'||k==='ugrade'){const o=[...L('gradesP'),...L('gradesS')];vals.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else if(k==='quad')vals.sort((a,b)=>(QUADS.findIndex(q=>q.k===a)+5)%9-(QUADS.findIndex(q=>q.k===b)+5)%9);else if(k==='deliv')vals.sort((a,b)=>BUCKETS.findIndex(x=>x[0]===a)-BUCKETS.findIndex(x=>x[0]===b));
   else if(k==='status'){const o=L('statuses');vals.sort((a,b)=>o.indexOf(a)-o.indexOf(b))}else vals.sort((a,b)=>labelOf(k,a).localeCompare(labelOf(k,b)));
   return vals.map(v=>[v,labelOf(k,v)])}
 function ms(g,k,label,opts){const sel=S[g][k]||[],id=g+'.'+k,open=S.openMs===id;
@@ -428,7 +454,7 @@ function ms(g,k,label,opts){const sel=S[g][k]||[],id=g+'.'+k,open=S.openMs===id;
   <label class="msi"><input type="checkbox" data-msall="${esc(id)}" ${!sel.length?'checked':''}> <b>Select all</b></label>
   <div class="mslist">${shown.map(o=>`<label class="msi"><input type="checkbox" data-msv="${esc(id)}" value="${esc(o[0])}" ${!sel.length||sel.includes(o[0])?'checked':''}> ${esc(o[1])}</label>`).join('')||'<p class="mut sm">No options.</p>'}</div>
   <div class="msf"><button type="button" class="sm" data-msclear="${esc(id)}">Clear</button><button type="button" class="pri sm" data-msdone="1">Done</button></div></div>`:''}</div>`}
-function filterBar(g,data,keys){return keys.map(k=>{const lab=k.startsWith('cf:')?(cfById(k.slice(3))?.label||'Field'):FL[k];return ms(g,k,lab,optsFor(g,k,data))}).join('')}
+function filterBar(g,data,keys){return keys.map(k=>{const lab=cfRef(k)?(cfRef(k).f?.label||'Field'):FL[k];return ms(g,k,lab,optsFor(g,k,data))}).join('')}
 const anyF=g=>fkeys(g).some(k=>(S[g][k]||[]).length);
 function msToggle(id,v,on){const[g,k]=id.split('.');const all=S._msAll[id]||[];let sel=[...(S[g][k]||[])];
   if(!sel.length)sel=[...all];sel=sel.filter(x=>x!=='__none__');if(on){if(!sel.includes(v))sel.push(v)}else sel=sel.filter(x=>x!==v);
@@ -449,20 +475,33 @@ function hbars(rows,max,g,skip,key){max=max||Math.max(1,...rows.map(r=>r.v));if(
 
 /* ================= routing / render ================= */
 function navItems(){if(isUp())return [['chapters','Chapters'],['uploads','Question uploads'],['team','Team']];
-  const it=[['chapters','Chapters'],['uploads','Question uploads'],['dashboard',seesAll()?'Dashboard':'My department']];
+  const it=[['chapters','Chapters'],['uploads','Question uploads'],['dashboard',seesAll()?'Dashboard':'My department'],['partial','Partially completed'],['enrich','Enrichment']];
   if(seesAll()||myDepts().includes('Primary'))it.push(['primary','Primary']);it.push(['review','Self review'],['team','Team']);if(isAdmin())it.push(['setup','Setup']);return it}
+const realAdmin=()=>!!S.realUid&&S.tById[S.realUid]?.role==='admin';
+function guardDb(db){const blk=()=>{const e=new Error('view-as');e.code='view-as';return Promise.reject(e)};
+  const gd=d=>({...d,set:x=>S.viewAs?blk():d.set(x),update:x=>S.viewAs?blk():d.update(x),delete:()=>S.viewAs?blk():d.delete(),collection:p=>gc(d.collection(p))});
+  const gc=c=>({...c,doc:id=>gd(c.doc(id)),add:x=>S.viewAs?blk():c.add(x)});
+  return{doc:p=>gd(db.doc(p)),collection:p=>gc(db.collection(p))}}
+function setViewAs(id){if(!id||id===S.realUid){S.viewAs=null;S.uid=S.realUid;S.me=S.tById[S.realUid]||S.realMe}else{const m=S.tById[id];if(!m)return;S.viewAs=id;S.uid=id;S.me=m}
+  S.editor=role()==='admin'&&!S.viewAs;S.sel.clear();S.upMine=false;S._msAll={};S.openMs=null;if($('#ov').classList.contains('on'))closeOv();route();window.scrollTo?.(0,0)}
+function paintViewAs(){const sel=$('#viewAs');if(!sel)return;if(!realAdmin()){sel.hidden=true;return}sel.hidden=false;
+  const cur=S.viewAs||'';const team=S.team.filter(m=>m.id!==S.realUid).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const html=opt('','View as: me (admin)',cur)+team.map(m=>opt(m.id,`${m.name} · ${roleLabel(m.role||'member')}${m.dept?' · '+m.dept:''}${m.active===false?' (inactive)':''}`,cur)).join('');
+  if(sel.dataset.h!==html){sel.innerHTML=html;sel.dataset.h=html}sel.value=cur;sel.classList.toggle('on',!!S.viewAs)}
 function route(){const ok=navItems().map(x=>x[0]);const h=location.hash.slice(1);S.route=ok.includes(h)?h:'chapters';S.openMs=null;render()}
 window.addEventListener('hashchange',route);
 function render(){
   const ae=document.activeElement,aid=ae&&ae.id,ss=ae&&ae.selectionStart;
   $('#nav').innerHTML=navItems().map(([r,l])=>`<a href="#${r}" class="${S.route===r?'on':''}">${esc(l)}</a>`).join('');
   $('#meTx').textContent=S.me?S.me.name+' · '+roleLabel(role()):(S.user?S.user.email:'Signing in…');$('#meAv').textContent=S.me?S.me.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'?';setHH();
+  paintViewAs();
   const v=$('#view');
-  if(!S.loaded.team||!S.loaded.ch||!S.loaded.up){v.innerHTML=`<p class="empty">${S.err?esc(S.err):S.slow?'Still connecting to the record store… the data can’t be reached yet.':'Loading records…'}</p>`;return}
+  if(!S.loaded.team||!S.loaded.ch||!S.loaded.up||!S.loaded.en){v.innerHTML=`<p class="empty">${S.err?esc(S.err):S.slow?'Still connecting to the record store… the data can’t be reached yet.':'Loading records…'}</p>`;return}
   let h=S.err?`<div class="note err">${esc(S.err)}</div>`:'';
-  if(isEB())h+='<div class="note sm">EB Head view: you can see every chapter and dashboard and export data. Nothing can be edited from this account.</div>';
+  if(S.viewAs)h+=`<div class="note warn vabar"><span>Viewing the CRM as <b>${esc(S.me?.name||S.viewAs)}</b> · ${esc(roleLabel(role()))}${myDepts().length?' · '+esc(myDepts().join(', ')):''}. This is exactly what they see. Nothing can be saved while you’re viewing as someone else.</span><button type="button" class="sm" data-act="viewAsOff">Back to my view</button></div>`;
+  if(isEB())h+='<div class="note sm">EB Head view: you can see every chapter and dashboard, export data, and add and edit your own chapters.</div>';
   if(isUp()&&S.route==='chapters')h+='<div class="note sm">Uploader view: you can see every chapter and log question uploads against them. Chapters themselves can’t be edited from this account.</div>';
-  h+=({chapters:vChapters,uploads:vUploads,dashboard:()=>vDash('d'),primary:()=>vDash('p'),review:vReview,team:vTeam,setup:vSetup})[S.route]();
+  h+=({chapters:vChapters,uploads:vUploads,partial:vPartial,enrich:vEnrich,dashboard:()=>vDash('d'),primary:()=>vDash('p'),review:vReview,team:vTeam,setup:vSetup})[S.route]();
   v.innerHTML=h;
   if(aid){const el=document.getElementById(aid);if(el){el.focus();try{if(ss!=null)el.setSelectionRange(ss,ss)}catch(e){}}}
 }
@@ -476,7 +515,7 @@ function schoolCell(r){const s=schoolsOf(r);if(!s.length)return esc(r.school||''
 function rowsHTML(list){const adm=isAdmin(),tc=tableCustoms();
   if(!list.length)return `<tr><td colspan="${15+tc.length}" class="empty">${visible().length?'No chapters match these filters.':(canAdd()?'No chapters yet. Add the first one with “New chapter” or use Bulk upload.':'No chapters to show yet.')}</td></tr>`;
   return list.map(r=>`<tr class="click" data-open="${esc(r.id)}">${adm?`<td><input type="checkbox" data-sel="${esc(r.id)}" ${S.sel.has(r.id)?'checked':''} aria-label="Select"></td>`:''}
-  <td><b>${esc(r.chapter)}</b>${r.status===PARTIAL?` <span class="badge part">partial${r.quadrant?' · '+esc(r.quadrant):''}</span>`:''}${canEditRec(r)?'':canTickRec(r)?' <span class="badge" title="Same department: you can tick PLTC sections">tick PLTC</span>':' <span class="badge">view</span>'}</td><td>${esc(gradeKey(r))}</td><td>${esc(subjOf(r))}</td><td>${schoolCell(r)}</td><td>${esc(ownerName(r.ownerId))}</td><td>${esc(dept(r))}</td><td>${esc(r.status||'')}</td><td>${progCell(r)}</td>
+  <td><b>${esc(r.chapter)}</b>${r.status===PARTIAL?` <span class="badge part">partial${r.quadrant?' · '+esc(r.quadrant):''}</span>`:''}${(()=>{const n=enOf(r.id).length;return n?` <span class="badge enr" title="Enriched ${n} time${n>1?'s':''}">enriched${n>1?' ×'+n:''}</span>`:''})()}${canEditRec(r)?'':canTickRec(r)?' <span class="badge" title="Same department: you can tick PLTC sections">tick PLTC</span>':' <span class="badge">view</span>'}</td><td>${esc(gradeKey(r))}</td><td>${esc(subjOf(r))}</td><td>${schoolCell(r)}</td><td>${esc(ownerName(r.ownerId))}</td><td>${esc(dept(r))}</td><td>${esc(r.status||'')}</td><td>${progCell(r)}</td>
   <td style="white-space:nowrap">${r.deadlineMonth?fmtM(r.deadlineMonth):'<span class="mut">—</span>'}</td><td style="white-space:nowrap">${fmtD(r.ebDeadline)}</td><td>${pill(delivery(r))}</td><td>${r.selfReview?'✓ '+esc(r.reviewOutcome||''):'<span class="mut">—</span>'}</td><td class="n">${S.qc[r.id]?`<span ${tipA(qcTip(r.id))}>${S.qc[r.id].n}</span>`:'<span class="mut">—</span>'}</td>
   ${tc.map(f=>`<td>${esc(cfText(f,(r.custom||{})[f.id]))}</td>`).join('')}</tr>`).join('')}
 const countText=l=>`${l.length} of ${visible().length} chapters${seesAll()||isUp()?'':' · your department'+(myDepts().length>1?'s':'')+' ('+myDepts().join(', ')+')'}`;
@@ -491,7 +530,11 @@ function vChapters(){const adm=isAdmin(),list=chFiltered(),tc=tableCustoms();con
   <div class="tw"><table class="stack"><thead><tr>${adm?`<th><input type="checkbox" data-act="selAll" aria-label="Select all shown"></th>`:''}<th>Chapter</th><th>Grade</th><th>Subject</th><th>Schools</th><th>Owner</th><th>Department</th><th>Status</th><th>Progress</th><th>Deadline month</th><th>EB deadline</th><th>Delivery</th><th>Self review</th><th class="n" title="Questions uploaded (status Uploaded)">Questions</th>${tc.map(f=>`<th>${esc(f.label)}</th>`).join('')}</tr></thead><tbody id="rows">${rowsHTML(list)}</tbody></table></div>`}
 
 /* ================= Dashboards ================= */
-function dashBase(g){let A=visible();if(!seesAll())A=A.filter(r=>myDepts().includes(dept(r)));if(g==='p')A=A.filter(r=>dept(r)==='Primary');return A}
+const chKey=r=>gradeKey(r)+'|'+norm(subjOf(r))+'|'+norm(r.chapter);
+function distinctCh(arr){const m=new Map();for(const r of arr){const k=chKey(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}
+  return [...m.values()].map(a=>{if(a.length===1)return a[0];const open=a.filter(r=>r.status!==doneStatus);const pick=(open.length?open:a).slice().sort((x,y)=>(x.ebDeadline||'9999').localeCompare(y.ebDeadline||'9999'))[0];
+    return {...pick,schools:uniq(a.flatMap(schoolsOf)),_ids:a.map(r=>r.id),_n:a.length}})}
+function dashBase(g){let A=visible();if(!seesAll())A=A.filter(r=>myDepts().includes(dept(r)));if(g==='p')A=A.filter(r=>dept(r)==='Primary');if(g==='q')A=A.filter(r=>r.status===PARTIAL);return distinctCh(A)}
 const dset=(g,skip)=>dashBase(g).filter(r=>matchF(r,g,skip));
 function ring(items,total,center,sub,g,skip,key){const C=80,R=70,r=46;let a=-Math.PI/2,paths='';const gap=items.length>1?0.025:0,sel=S[g][key]||[];
   const pt=(rad,ang)=>[(C+rad*Math.cos(ang)).toFixed(2),(C+rad*Math.sin(ang)).toFixed(2)];const dimK=k=>sel.length&&!hit(k,sel)?' class="dim"':'';
@@ -515,9 +558,9 @@ function heatmap(data,g,skip,rk,ck,rows,cols,rlab,clab){const cell={};data.forEa
   return `<div class="scroll"><table class="heat"><thead><tr><th></th>${cols.map(c=>`<th>${esc(clab(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(rv=>`<tr><th>${esc(rlab(rv))}</th>${cols.map(cv=>{const v=cell[rv+'|'+cv]||0,p=v?Math.round(12+88*v/hmax):0;
     return `<td><button type="button" ${v?ddA(g,skip,[[rk,rv],[ck,cv]],rlab(rv)+' · '+clab(cv)):''} style="background:${v?`color-mix(in oklab,var(--ontrack) ${p}%,var(--card))`:'transparent'};color:${p>55?'#fff':'var(--ink)'}" ${tipA(`${v} chapters\n${rlab(rv)} · ${clab(cv)}${v?'\nClick for options':''}`)}>${v||''}</button></td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="mut sm">Darker = more chapters.</p>`}
 const kc=(g,lab,v,sub,c,key,val)=>`<${key?'button type="button" '+ddA(g,'',[[key,val]],lab):'div'} class="kc" style="--c:${c}"><span class="lab">${lab}</span><b>${v}</b><span class="mut sm">${sub}</span></${key?'button':'div'}>`;
-function dashHead(g,title,keys){const base=dashBase(g);S._msAll=S._msAll||{};for(const k of keys)S._msAll[g+'.'+k]=optsFor(g,k,base).map(o=>o[0]);const n=dset(g,'').length;
+function dashHead(g,title,keys){const base=dashBase(g);S._msAll=S._msAll||{};for(const k of keys)S._msAll[g+'.'+k]=optsFor(g,k,base).map(o=>o[0]);const L_=dset(g,''),n=L_.length,recs=L_.reduce((s,r)=>s+(r._n||1),0);
   const act=keys.filter(k=>(S[g][k]||[]).length);
-  let h=`<div class="bar" style="justify-content:space-between;margin-top:0"><div><h1>${esc(title)}</h1><p class="mut sm" style="margin:4px 0 0">${n} chapters in view${act.length?' · filtered by '+esc(act.map(k=>k.startsWith('cf:')?cfById(k.slice(3))?.label:FL[k]).join(', ')):' · no filters'}</p></div>
+  let h=`<div class="bar" style="justify-content:space-between;margin-top:0"><div><h1>${esc(title)}</h1><p class="mut sm" style="margin:4px 0 0">${n} chapter${n===1?'':'s'} in view${recs>n?` <span title="The same chapter (grade, subject and name) for several schools counts once">(from ${recs} records)</span>`:''}${act.length?' · filtered by '+esc(act.map(k=>cfRef(k)?cfRef(k).f?.label:FL[k]).join(', ')):' · no filters'}</p></div>
 </div>`;
   if(!base.length)h+='<div class="note sm">No chapters here yet. The charts fill in as soon as chapters are added.</div>';
   h+=`<div class="slc"><div class="filters" style="margin:0">${filterBar(g,base,keys)}${act.length?`<button type="button" data-act="resetDash" data-g="${g}">Clear all filters</button>`:''}</div>
@@ -529,7 +572,7 @@ function vDash(g){const P=g==='p';const keys=fkeys(g).filter(k=>seesAll()||k!=='
   const onTime=pct(bc['Delivered On Time']||0,judged),wd=L0.filter(r=>r.ebDeadline).length,comp=pct(wd,n),avgP=Math.round(L0.reduce((s,r)=>s+progOf(r).pc,0)/n),rv=L0.filter(r=>r.selfReview).length,rev=pct(rv,n);
   h+=`<div class="kp">${kc(g,'Total chapters',n,'in this view','var(--teal)')}${kc(g,'Completed',done,pct(done,n)+'% of chapters','var(--ontime)','status',doneStatus)}${kc(g,'Slipped',bc['Slipped']||0,'past deadline, not done','var(--slipped)','deliv','Slipped')}${kc(g,'At risk',bc['At Risk']||0,'due within 7 days','var(--atrisk)','deliv','At Risk')}
   ${kc(g,'On-time delivery',onTime+'%',judged+' judged deliveries','var(--ontrack)')}${kc(g,'Deadline compliance',comp+'%','have an EB deadline','var(--deliv)')}${kc(g,'Average progress',avgP+'%','checklist ticked','var(--teal)')}${kc(g,'Self-reviewed',rev+'%','MCQ self review done','var(--late)')}</div>`;
-  h+=partialBlock(g,L0);
+  {const pc=L0.filter(r=>r.status===PARTIAL).length;if(pc)h+=`<p class="sm" style="margin:10px 0 0"><b>${pc}</b> partially completed chapter${pc>1?'s':''} in this view. <a href="#partial">Open the Partially completed dashboard →</a></p>`}
   const Dd=dset(g,'deliv'),dbc=countBy(Dd,delivery);
   const donut=ring(BUCKETS.map(([b])=>({k:b,v:dbc[b]||0,c:BCOL[b]})).filter(x=>x.v),Dd.length,String(Dd.length),'chapters',g,'deliv','deliv');
   const trend=trendCols(dset(g,'month'),g,'month','month',delivery,BUCKETS.map(b=>b[0]),k=>BCOL[k],'deliv');
@@ -567,6 +610,7 @@ function vDash(g){const P=g==='p';const keys=fkeys(g).filter(k=>seesAll()||k!=='
   <div class="pc s6"><h3>PLTC progress, open chapters</h3><p class="mut sm">Average share of each phase’s sections ticked across the ${open.length} open chapters. Open a phase for its sections.</p>${open.length?hbars(partRows,100)+partDetail:'<p class="mut">No open chapters.</p>'}</div>
   <div class="pc s12"><h3>Needs attention: slipped and at risk (${att.length})</h3>${att.length?attTable(att):'<p class="mut">Nothing slipped or at risk in this view.</p>'}</div></div>`;
   return h}
+function vPartial(){const g='q',keys=fkeys(g).filter(k=>seesAll()||k!=='dept'||myDepts().length>1);let h=dashHead(g,'Partially completed chapters',keys);return h+partialBlock(g,dset(g,''))}
 function partialBlock(g,L0){const PP=L0.filter(r=>r.status===PARTIAL);const n=PP.length;
   const head=`<div class="pc s12" style="margin-top:14px"><div class="bar" style="justify-content:space-between;margin:0"><div><h3>Partially completed chapters (${n})</h3><p class="mut sm" style="margin:2px 0 0">Sorted into the priority matrix from the notes the team fills in. Click a box or a bar to see those chapters.</p></div>${n?`<button type="button" class="sm" ${ddA(g,'',[['status',PARTIAL]],'Partially completed')}>View all ${n}</button>`:''}</div>`;
   if(!n)return `<div class="pgrid">${head}<p class="mut" style="margin:10px 0 0">No partially completed chapters in this view.</p></div></div>`;
@@ -634,7 +678,7 @@ function dataCols(){const P=parts(),cf=customs().filter(f=>!f.off);
     ...P.map(k=>[k,r=>r.progress&&r.progress[k]?'Yes':'']),['Self review done',r=>r.selfReview?'Yes':'No'],['Review outcome',r=>r.reviewOutcome||''],['Self review date',r=>r.selfReviewDate||''],['Notes',r=>r.notes||''],['Partial reason',r=>r.status===PARTIAL?r.partialReason||'':''],['Quadrant',r=>r.status===PARTIAL?r.quadrant||'':''],['Missing PLTC sections',r=>r.status===PARTIAL?missingParts(r).join('; '):''],['Contributors',r=>contributors(r).join('; ')],['Questions uploaded',r=>S.qc[r.id]?.n||0],
     ...cf.map(f=>[f.label,r=>cfText(f,(r.custom||{})[f.id])])]}
 function openData(title,rows){S.dd={title,rows};closePopAll();renderData();$('#ov').classList.add('on')}
-function renderData(){const{title,rows}=S.dd;const show=[['Chapter',r=>`<b>${esc(r.chapter)}</b>`],['Grade',r=>esc(gradeKey(r))],['Subject',r=>esc(subjOf(r))],['Schools',schoolCell],['Owner',r=>esc(ownerName(r.ownerId))],['Department',r=>esc(dept(r))],['Status',r=>esc(r.status||'')],['Progress',progCell],['Deadline month',r=>r.deadlineMonth?fmtM(r.deadlineMonth):'—'],['EB deadline',r=>fmtD(r.ebDeadline)],['Delivery',r=>pill(delivery(r))],['Self review',r=>r.selfReview?'✓ '+esc(r.reviewOutcome||''):'—'],...tableCustoms().map(f=>[f.label,r=>esc(cfText(f,(r.custom||{})[f.id]))])];
+function renderData(){const{title,rows}=S.dd;const show=[['Chapter',r=>`<b>${esc(r.chapter)}</b>${r._n?` <span class="badge" title="Same chapter in ${r._n} records">${r._n} records</span>`:''}`],['Grade',r=>esc(gradeKey(r))],['Subject',r=>esc(subjOf(r))],['Schools',schoolCell],['Owner',r=>esc(ownerName(r.ownerId))],['Department',r=>esc(dept(r))],['Status',r=>esc(r.status||'')],['Progress',progCell],['Deadline month',r=>r.deadlineMonth?fmtM(r.deadlineMonth):'—'],['EB deadline',r=>fmtD(r.ebDeadline)],['Delivery',r=>pill(delivery(r))],['Self review',r=>r.selfReview?'✓ '+esc(r.reviewOutcome||''):'—'],...tableCustoms().map(f=>[f.label,r=>esc(cfText(f,(r.custom||{})[f.id]))])];
   $('#dlg').className='dlg wide';$('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><div><h2>${esc(title)}</h2><p class="mut sm" style="margin:4px 0 0">${rows.length} chapter${rows.length===1?'':'s'} behind this number</p></div><div class="bar" style="margin:0">${canExport()&&rows.length?'<button type="button" class="pri" data-fact="exportDD">Export to Excel</button>':''}<button type="button" data-fact="close">Close</button></div></div>
   ${rows.length?`<div class="tw" style="max-height:66vh"><table class="stack"><thead><tr>${show.map(c=>`<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,500).map(r=>`<tr ${r._sample?'':`class="click" data-open="${esc(r.id)}"`}>${show.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${rows.length>500?`<p class="mut sm">Showing 500 of ${rows.length}. The export has all of them.</p>`:''}`:'<p class="empty">No chapters.</p>'}
   ${!canExport()?'<p class="mut sm">Export is available to admins and EB Heads.</p>':''}`}
@@ -670,7 +714,7 @@ function schoolBox(dis,X){X=X||F;const q=X._sq.toLowerCase(),sel=new Set(X.schoo
   <input type="search" id="sq" placeholder="Search schools" value="${esc(X._sq)}" aria-label="Search schools" style="min-height:38px;margin-top:6px">
   <div class="slist">${list.map(s=>`<label class="msi"><input type="checkbox" data-school="${esc(s.id)}" ${sel.has(s.id)?'checked':''}> ${esc(s.name)}</label>`).join('')||'<p class="mut sm">No schools match. Admins add schools under Setup.</p>'}</div>
   ${X.schools.length?'<button type="button" class="sm" data-act2="clearSchools">Clear schools</button>':''}`}</div>`}
-function cfInput(f,dis){const v=F.custom[f.id],nm=`cf:${f.id}`,req=f.required?' *':'',help=f.help?`<span class="help">${esc(f.help)}</span>`:'';const opts=(f.options||[]).filter(o=>!o.off||o.id===v||(Array.isArray(v)&&v.includes(o.id)));
+function cfInput(f,dis,X,pre){X=X||F;const v=(X.custom||{})[f.id],nm=`${pre||'cf'}:${f.id}`,req=f.required?' *':'',help=f.help?`<span class="help">${esc(f.help)}</span>`:'';const opts=(f.options||[]).filter(o=>!o.off||o.id===v||(Array.isArray(v)&&v.includes(o.id)));
   switch(f.type){case 'long':return `<label style="grid-column:1/-1">${esc(f.label)}${req}<textarea name="${nm}" rows="3" ${dis}>${esc(v||'')}</textarea>${help}</label>`;
     case 'number':return `<label>${esc(f.label)}${req}<input type="number" name="${nm}" value="${esc(v??'')}" ${dis}>${help}</label>`;
     case 'date':return `<label>${esc(f.label)}${req}<input type="date" name="${nm}" value="${esc(v||'')}" ${dis}>${help}</label>`;
@@ -711,12 +755,12 @@ function renderForm(){const P=F.layout==='Primary',ed=canEditRec(F._prev),tk=!ed
   </div></fieldset>
   ${ac.length?`<fieldset><legend>Additional details</legend><div class="fg">${ac.map(f=>cfInput(f,dis)).join('')}</div></fieldset>`:''}
   ${notesBox(dis)}
-  <h3 style="margin:16px 0 8px">Calculated for you</h3><div class="comp" id="prev">${formPreview()}</div>
+  <h3 style="margin:16px 0 8px">Calculated for you</h3><div class="comp" id="prev">${formPreview()}</div>${F._prev?enHistory(F._prev.id):''}
   ${F._errs.length?`<div class="errs" style="margin-top:12px">${F._errs.map(esc).join('<br>')}</div>`:''}
   <div class="foot">${F._prev&&adm&&S.canWrite?(F._del?'<button type="button" class="dan" data-fact="delYes">Confirm delete</button><button type="button" data-fact="delNo">Keep it</button>':'<button type="button" class="dan" data-fact="del">Delete</button>'):''}
-   ${F._prev&&canAdd()&&(adm||ed)?'<button type="button" data-fact="clone">Clone chapter</button>':''}${F._prev&&canUpload()?'<button type="button" data-fact="qupCh">Log question upload</button>':''}<span class="grow"></span>
+   ${F._prev&&canAdd()&&(adm||ed)?'<button type="button" data-fact="clone">Clone chapter</button>':''}${F._prev&&canUpload()?'<button type="button" data-fact="qupCh">Log question upload</button>':''}${F._prev&&canEnrich()?'<button type="button" data-fact="enrichCh">Enrich this chapter</button>':''}<span class="grow"></span>
    <button type="button" data-fact="close">${ed?'Cancel':'Close'}</button>${ed?'<button class="pri" type="submit">Save chapter</button>':tk?'<button class="pri" type="submit">Save PLTC progress</button>':''}</div>
-  ${!ed&&!tk?`<p class="mut sm">${isEB()?'EB Heads can view but not edit chapters.':'Only the chapter’s owner, the person who added it, or an admin can edit it.'}</p>`:''}</form>`}
+  ${!ed&&!tk?`<p class="mut sm">Only the chapter’s owner, the person who added it, or an admin can edit it.</p>`:''}</form>`}
 function notesBox(dis){const isP=F.status===PARTIAL,done=F.status===doneStatus,miss=missingParts(F);
   return `<fieldset><legend>Notes</legend>
   ${isP?`<div class="note warn sm" style="margin-top:0">${miss.length?`Not every PLTC section is ticked (${esc(missingPhasesText(F))}), so this chapter is <b>${PARTIAL}</b>. `:''}Give the reason and pick its priority, so it shows on the dashboard. It can be completed later.</div>`:''}
@@ -749,8 +793,8 @@ async function saveForm(){if(F._prev&&!canEditRec(F._prev)&&canTickRec(F._prev))
   const btn=$('#frm button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Saving…'}
   try{const linkUp=F._linkUp;if(prev)await S.db.doc('chapters/'+prev.id).set(rec);else{const nr=await S.db.collection('chapters').add(rec);if(linkUp){try{await S.db.doc('uploads/'+linkUp).update({source:'crm',chapterId:nr.id,...upSnap({...rec,id:nr.id}),updatedAt:now,updatedBy:S.uid||''})}catch(e){}}}closeOv();toast(prev?(prev.ownerId!==rec.ownerId?'Saved and transferred to '+ownerName(rec.ownerId):'Chapter saved'):'Chapter added')}
   catch(e){F._errs=[errMsg(e)];renderForm()}}
-function errMsg(e){return e?.code==='permission-denied'?'You don’t have permission to do that.':e?.code==='quota_exceeded'?'The record store is full. Delete old records before adding more.':e?.code==='invalid_argument'?'You don’t have permission to change this. Admin setup needs you to be an Editor on this page.':'Couldn’t save just now. Try again in a moment.'}
-function closeOv(){$('#ov').classList.remove('on');$('#dlg').style.maxWidth='';F=null;M=null;FE=null;U=null;S.dd=null;if(S.bulk&&!S.bulk.busy)S.bulk=null;$('#dlg').className='dlg'}
+function errMsg(e){return e?.code==='view-as'?'You’re viewing the CRM as someone else, so nothing is saved. Go back to your own view first.':e?.code==='permission-denied'?'You don’t have permission to do that.':e?.code==='quota_exceeded'?'The record store is full. Delete old records before adding more.':e?.code==='invalid_argument'?'You don’t have permission to change this. Admin setup needs you to be an Editor on this page.':'Couldn’t save just now. Try again in a moment.'}
+function closeOv(){$('#ov').classList.remove('on');$('#dlg').style.maxWidth='';F=null;M=null;FE=null;U=null;E=null;S.dd=null;if(S.bulk&&!S.bulk.busy)S.bulk=null;$('#dlg').className='dlg'}
 const closePopAll=()=>{closePop();S.openMs=null};
 
 /* ================= Team ================= */
@@ -758,7 +802,7 @@ let M=null;
 function vTeam(){const adm=isAdmin(),owned=countBy(S.ch,r=>r.ownerId||'');const unknown=S.ch.filter(r=>r.ownerId&&!S.tById[r.ownerId]).length;
   const groups={};S.team.forEach(m=>{(groups[m.dept||'No department']=groups[m.dept||'No department']||[]).push(m)});
   return `<div class="bar" style="justify-content:space-between"><h1>Team</h1>${adm?'<button class="pri" type="button" data-act="newMember">Add member</button>':''}</div>
-  <div class="note sm"><b>Roles.</b> <b>Admin</b>: sees and edits everything, deletes, bulk uploads, manages setup. <b>EB Head</b>: sees every chapter and dashboard and exports, never edits. <b>Member</b>: sees their department’s chapters and dashboard, edits only chapters they own or added, and logs their own question uploads. <b>Uploader</b>: sees every chapter read-only and logs question uploads; can’t own chapters.<br>
+  <div class="note sm"><b>Roles.</b> <b>Admin</b>: sees and edits everything, deletes, bulk uploads, manages setup. <b>EB Head</b>: sees every chapter and dashboard, exports, adds chapters and edits the ones they own or added. <b>Member</b>: sees their department’s chapters and dashboard, edits only chapters they own or added, and logs their own question uploads. <b>Uploader</b>: sees every chapter read-only and logs question uploads; can’t own chapters.<br>
   Everyone signs in with their EduBrisk Google account; only people on this list get in. Every rule here is enforced by the database itself.</div>
   ${unknown?`<div class="note warn">${unknown} chapter${unknown>1?'s are':' is'} owned by someone no longer on this list.</div>`:''}
   ${!S.team.length?'<p class="empty">The team list is empty.</p>':`<div class="tw"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Department</th><th>Role</th><th>Job title</th><th>Also covers</th><th class="n">Chapters</th><th>Note</th></tr></thead><tbody>
@@ -799,29 +843,30 @@ function vSetup(){if(!isAdmin())return '<p class="empty">Setup is for admins.</p
   let h=`<h1>Setup</h1><p class="mut">Change the chapter form, its dropdown options and the school list. Changes apply to everyone straight away.</p>
   <div class="tabs">${TB.map(([k,l])=>`<button type="button" class="${S.setup===k?'on':''}" data-setup="${k}">${l}</button>`).join('')}</div>`;
   if(S.setup==='fields')h+=setupFields();else if(S.setup==='lists')h+=setupLists();else if(S.setup==='backups')h+=setupBackups();else h+=setupSchools();return h}
-function setupFields(){const cf=customs();
-  return `<div class="card pc"><h3>Built-in fields</h3><p class="mut sm">Rename them, add help text, and choose which are required or hidden. Fields used in calculations can’t be removed or made optional.</p>
-  <div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Field</th><th>Label on the form</th><th>Help text</th><th>Required</th><th>Hidden</th></tr></thead><tbody>${CORE.map(c=>{const k=cfg(c.id);return `<tr><td class="mut sm">${esc(c.label)}${c.lockReq?' <span class="badge">calculation</span>':''}</td>
-   <td><input type="text" data-core="${c.id}.label" value="${esc(S.fc.core?.[c.id]?.label||'')}" placeholder="${esc(c.label)}" aria-label="Label"></td><td><input type="text" data-core="${c.id}.help" value="${esc(S.fc.core?.[c.id]?.help||'')}" placeholder="Optional" aria-label="Help text"></td>
+function setupFields(){const sc=S.fscope||'ch',cf=scCustoms(sc),C=coreOf(sc),co=S.fc[FSC[sc].ck]||{},isCh=sc==='ch';
+  return `<div class="tabs" style="margin-top:0">${Object.entries(FSC).map(([k,v])=>`<button type="button" class="${sc===k?'on':''}" data-fscope="${k}">${v.label}</button>`).join('')}</div>
+  <div class="card pc"><h3>${esc(FSC[sc].label)}: built-in fields</h3><p class="mut sm">Rename them, add help text, and choose which are required or hidden. Fields the CRM needs for its calculations can’t be hidden or made optional.</p>
+  <div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Field</th><th>Label on the form</th><th>Help text</th><th>Required</th><th>Hidden</th></tr></thead><tbody>${C.map(c=>{const k=cfgS(sc,c.id);return `<tr><td class="mut sm">${esc(c.label)}${c.lockReq?' <span class="badge">calculation</span>':''}</td>
+   <td><input type="text" data-core="${c.id}.label" value="${esc(co[c.id]?.label||'')}" placeholder="${esc(c.label)}" aria-label="Label"></td><td><input type="text" data-core="${c.id}.help" value="${esc(co[c.id]?.help||'')}" placeholder="Optional" aria-label="Help text"></td>
    <td><input type="checkbox" data-core="${c.id}.required" ${k.required?'checked':''} ${c.lockReq||c.noReq?'disabled':''} aria-label="Required"></td><td><input type="checkbox" data-core="${c.id}.hidden" ${k.hidden?'checked':''} ${c.hide?'':'disabled'} aria-label="Hidden"></td></tr>`}).join('')}</tbody></table></div>
   <div class="foot"><button type="button" class="pri" data-act="saveCore">Save built-in fields</button></div></div>
-  <div class="card pc" style="margin-top:16px"><div class="bar" style="justify-content:space-between;margin-top:0"><h3>Your own fields</h3><button type="button" class="pri" data-act="newField">Add field</button></div>
-  <p class="mut sm">They appear on the chapter form under “Additional details”, in the order shown, and in exports and bulk upload.</p>
-  ${cf.length?`<div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Order</th><th>Field</th><th>Type</th><th>Layouts</th><th>Options</th><th>Settings</th><th></th></tr></thead><tbody>${cf.map((f,i)=>`<tr><td style="white-space:nowrap"><button type="button" class="sm" data-fmove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button> <button type="button" class="sm" data-fmove="${i}.1" ${i<cf.length-1?'':'disabled'} aria-label="Move down">↓</button></td>
-   <td><b>${esc(f.label)}</b>${f.off?' <span class="badge">retired</span>':''}${f.required?' <span class="badge">required</span>':''}</td><td>${esc((FTYPES.find(t=>t[0]===f.type)||[])[1]||f.type)}</td><td>${esc(f.layouts?.length?f.layouts.join(', '):'Both')}</td>
+  <div class="card pc" style="margin-top:16px"><div class="bar" style="justify-content:space-between;margin-top:0"><h3>${esc(FSC[sc].label)}: your own fields</h3><button type="button" class="pri" data-act="newField">Add field</button></div>
+  <p class="mut sm">${isCh?'They appear on the chapter form under “Additional details”, in the order shown, and in exports and bulk upload.':'They appear on the form under “Additional details”, in the order shown, in the export, and as filters if you tick that.'}</p>
+  ${cf.length?`<div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Order</th><th>Field</th><th>Type</th>${isCh?'<th>Layouts</th>':''}<th>Options</th><th>Settings</th><th></th></tr></thead><tbody>${cf.map((f,i)=>`<tr><td style="white-space:nowrap"><button type="button" class="sm" data-fmove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button> <button type="button" class="sm" data-fmove="${i}.1" ${i<cf.length-1?'':'disabled'} aria-label="Move down">↓</button></td>
+   <td><b>${esc(f.label)}</b>${f.off?' <span class="badge">retired</span>':''}${f.required?' <span class="badge">required</span>':''}</td><td>${esc((FTYPES.find(t=>t[0]===f.type)||[])[1]||f.type)}</td>${isCh?`<td>${esc(f.layouts?.length?f.layouts.join(', '):'Both')}</td>`:''}
    <td class="sm">${['dropdown','multi'].includes(f.type)?esc((f.options||[]).filter(o=>!o.off).map(o=>o.label).join(', ')):''}</td><td class="sm mut">${[f.inTable&&'table column',f.filter&&'filter'].filter(Boolean).join(', ')}</td><td><button type="button" class="sm" data-fedit="${esc(f.id)}">Edit</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No extra fields yet.</p>'}</div>`}
-function openField(id){const f=id?cfById(id):null;FE=f?JSON.parse(JSON.stringify(f)):{id:rid('cf_'),label:'',type:'text',layouts:[],required:false,help:'',options:[],inTable:false,filter:false,off:false};FE._new=!f;FE._errs=[];FE._used=!!f&&S.ch.some(r=>r.custom&&r.custom[f.id]!==undefined);$('#dlg').className='dlg';renderField();$('#ov').classList.add('on')}
+function openField(id){const sc=S.fscope||'ch';const f=id?scCustoms(sc).find(x=>x.id===id):null;FE=f?JSON.parse(JSON.stringify(f)):{id:rid('cf_'),label:'',type:'text',layouts:[],required:false,help:'',options:[],inTable:false,filter:false,off:false};FE._sc=sc;FE._new=!f;FE._errs=[];FE._used=!!f&&recsOf(sc).some(r=>r.custom&&r.custom[f.id]!==undefined);$('#dlg').className='dlg';renderField();$('#ov').classList.add('on')}
 function renderField(){const hasOpts=['dropdown','multi'].includes(FE.type);
   $('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>${FE._new?'Add field':'Edit field'}</h2><button type="button" data-fact="close">Close</button></div>
   <form id="ffrm" novalidate><div class="fg"><label>Field label *<input name="label" value="${esc(FE.label)}"></label>
-  <label>Field type<select name="type" ${FE._used?'disabled':''}>${FTYPES.map(([v,l])=>opt(v,l,FE.type)).join('')}</select>${FE._used?'<span class="help">Chapters already have values in this field, so its type is fixed.</span>':''}</label>
+  <label>Field type<select name="type" ${FE._used?'disabled':''}>${FTYPES.map(([v,l])=>opt(v,l,FE.type)).join('')}</select>${FE._used?'<span class="help">Records already have values in this field, so its type is fixed.</span>':''}</label>
   <label style="grid-column:1/-1">Help text<input name="help" value="${esc(FE.help||'')}"></label></div>
   <fieldset><legend>Where and how</legend><div class="parts">
-   <label class="chk"><input type="checkbox" name="lay:Primary" ${!FE.layouts.length||FE.layouts.includes('Primary')?'checked':''}> Primary layout</label>
-   <label class="chk"><input type="checkbox" name="lay:Secondary" ${!FE.layouts.length||FE.layouts.includes('Secondary')?'checked':''}> Secondary layout</label>
+   ${FE._sc==='ch'?`<label class="chk"><input type="checkbox" name="lay:Primary" ${!FE.layouts.length||FE.layouts.includes('Primary')?'checked':''}> Primary layout</label>
+   <label class="chk"><input type="checkbox" name="lay:Secondary" ${!FE.layouts.length||FE.layouts.includes('Secondary')?'checked':''}> Secondary layout</label>`:''}
    <label class="chk"><input type="checkbox" name="required" ${FE.required?'checked':''}> Required</label>
-   <label class="chk"><input type="checkbox" name="inTable" ${FE.inTable?'checked':''}> Show as a column in the chapter list</label>
-   ${['dropdown','multi','checkbox'].includes(FE.type)?`<label class="chk"><input type="checkbox" name="filter" ${FE.filter?'checked':''}> Use as a filter on Chapters and Dashboard</label>`:''}</div></fieldset>
+   ${FE._sc==='ch'?`<label class="chk"><input type="checkbox" name="inTable" ${FE.inTable?'checked':''}> Show as a column in the chapter list</label>`:''}
+   ${['dropdown','multi','checkbox'].includes(FE.type)?`<label class="chk"><input type="checkbox" name="filter" ${FE.filter?'checked':''}> ${FE._sc==='ch'?'Use as a filter on Chapters and Dashboard':FE._sc==='up'?'Use as a filter on Question uploads':'Use as a filter on Enrichment'}</label>`:''}</div></fieldset>
   ${hasOpts?`<fieldset><legend>Options</legend>${FE.options.map((o,i)=>`<div class="lrow"><input type="text" data-fopt="${i}" value="${esc(o.label)}" aria-label="Option ${i+1}">
    <button type="button" class="sm" data-fomove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" class="sm" data-fomove="${i}.1" ${i<FE.options.length-1?'':'disabled'} aria-label="Move down">↓</button>
    <label class="chk sm" style="min-height:0"><input type="checkbox" data-fooff="${i}" ${o.off?'':'checked'}> Active</label><button type="button" class="sm" data-fodel="${i}" aria-label="Remove option">Remove</button></div>`).join('')}
@@ -829,27 +874,27 @@ function renderField(){const hasOpts=['dropdown','multi'].includes(FE.type);
   ${FE._errs.length?`<p class="errs">${FE._errs.map(esc).join('<br>')}</p>`:''}
   <div class="foot">${FE._new?'':(FE.off?'<button type="button" data-act2="restoreF">Restore field</button>':'<button type="button" class="dan" data-act2="retireF">Retire field</button>')}${!FE._new&&FE.off?(FE._sure?'<button type="button" class="dan" data-act2="delF">Confirm: delete for good</button>':'<button type="button" class="dan" data-act2="delF">Delete for good</button>'):''}<span class="grow"></span><button type="button" data-fact="close">Cancel</button><button class="pri" type="submit">Save field</button></div></form>`}
 function readFieldForm(){const fm=$('#ffrm');if(!fm)return;const q=n=>fm.elements.namedItem(n);FE.label=q('label').value;if(q('type')&&!q('type').disabled)FE.type=q('type').value;FE.help=q('help').value;
-  const lay=['Primary','Secondary'].filter(l=>q('lay:'+l).checked);FE.layouts=lay.length===2?[]:lay;FE._noLay=!lay.length;FE.required=q('required').checked;FE.inTable=q('inTable').checked;FE.filter=!!q('filter')?.checked;
+  const lay=FE._sc==='ch'?['Primary','Secondary'].filter(l=>q('lay:'+l).checked):['Primary','Secondary'];FE.layouts=lay.length===2?[]:lay;FE._noLay=!lay.length;FE.required=q('required').checked;FE.inTable=!!q('inTable')?.checked;FE.filter=!!q('filter')?.checked;
   fm.querySelectorAll('[data-fopt]').forEach(i=>{FE.options[+i.dataset.fopt].label=i.value});fm.querySelectorAll('[data-fooff]').forEach(i=>{FE.options[+i.dataset.fooff].off=!i.checked})}
-async function saveFieldsDoc(next){await S.db.doc('settings/fields').set({core:next.core||{},custom:next.custom||[],updatedAt:new Date().toISOString()})}
+async function saveFieldsDoc(next){const cur={core:S.fc.core||{},custom:S.fc.custom||[],upCore:S.fc.upCore||{},upCustom:S.fc.upCustom||[],enCore:S.fc.enCore||{},enCustom:S.fc.enCustom||[]};await S.db.doc('settings/fields').set({...cur,...next,updatedAt:new Date().toISOString()})}
 async function saveField(){readFieldForm();FE._errs=[];FE.label=FE.label.trim();if(!FE.label)FE._errs.push('Give the field a label.');if(FE._noLay)FE._errs.push('Pick at least one layout.');
   if(['dropdown','multi'].includes(FE.type)){FE.options=FE.options.map(o=>({...o,label:o.label.trim()})).filter(o=>o.label||o._existing);if(!FE.options.filter(o=>!o.off).length)FE._errs.push('Add at least one option.');
     const labs=FE.options.map(o=>o.label.toLowerCase());if(labs.some((l,i)=>!l||labs.indexOf(l)!==i))FE._errs.push('Options must be unique and not blank.')}
-  if(customs().some(f=>f.id!==FE.id&&f.label.toLowerCase()===FE.label.toLowerCase())||CORE.some(c=>c.label.toLowerCase()===FE.label.toLowerCase()))FE._errs.push('Another field already has this label.');
+  if(scCustoms(FE._sc).some(f=>f.id!==FE.id&&f.label.toLowerCase()===FE.label.toLowerCase())||coreOf(FE._sc).some(c=>c.label.toLowerCase()===FE.label.toLowerCase()))FE._errs.push('Another field already has this label.');
   if(FE._errs.length){renderField();return}
   const clean={id:FE.id,label:FE.label,type:FE.type,layouts:FE.layouts,required:FE.required,help:FE.help.trim(),options:['dropdown','multi'].includes(FE.type)?FE.options.map(o=>({id:o.id,label:o.label,...(o.off?{off:true}:{})})):[],inTable:FE.inTable,filter:FE.filter,...(FE.off?{off:true}:{})};
-  const list=[...customs()];const i=list.findIndex(f=>f.id===FE.id);if(i>=0)list[i]=clean;else list.push(clean);
-  try{await saveFieldsDoc({core:S.fc.core,custom:list});closeOv();toast('Field saved')}catch(e){FE._errs=[errMsg(e)];renderField()}}
+  const list=[...scCustoms(FE._sc)];const i=list.findIndex(f=>f.id===FE.id);if(i>=0)list[i]=clean;else list.push(clean);
+  try{await saveFieldsDoc({[FSC[FE._sc].uk]:list});closeOv();toast('Field saved')}catch(e){FE._errs=[errMsg(e)];renderField()}}
 function setupLists(){if(!S.le)S.le={k:'statuses'};const k=S.le.k;if(!S.le.rows||S.le.forK!==k){S.le.rows=LA(k).map(x=>({v:x.v,orig:x.v,off:!!x.off,ph:x.ph}));S.le.forK=k}const d=LD[k];
   const usage=v=>usedCount(k,v);
-  return `<div class="side"><div style="display:flex;flex-direction:column;gap:6px">${['Chapters','Question uploads'].map(g=>`<div class="grp">${g}</div>`+LISTDEF.filter(l=>l.grp===g).map(l=>`<button type="button" class="lb ${l.k===k?'on':''}" data-list="${l.k}">${esc(l.label)}</button>`).join('')).join('')}<button type="button" class="lb" data-setup="schools">Schools and groups →</button></div>
+  return `<div class="side"><div style="display:flex;flex-direction:column;gap:6px">${['Chapters','Question uploads','Enrichment'].map(g=>`<div class="grp">${g}</div>`+LISTDEF.filter(l=>l.grp===g).map(l=>`<button type="button" class="lb ${l.k===k?'on':''}" data-list="${l.k}">${esc(l.label)}</button>`).join('')).join('')}<button type="button" class="lb" data-setup="schools">Schools and groups →</button></div>
   <div class="pc"><h3>${d.grp!=='Chapters'?esc(d.grp)+': ':''}${esc(d.label)}</h3><p class="mut sm">Rename, reorder, add or retire options. Renaming updates every chapter that uses the old name. A retired option is no longer offered but stays on old chapters.${d.lock?` <b>${esc(d.lock.join(', '))}</b> ${d.lock.length>1?'are':'is'} used in calculations and can’t be renamed or retired.`:''}</p>
   ${S.le.rows.map((r,i)=>{const locked=d.lock?.includes(r.orig),u=r.orig?usage(r.orig):0;return `<div class="lrow${k==='parts'?' ph':''}"><input type="text" data-lrow="${i}" value="${esc(r.v)}" ${locked?'disabled':''} aria-label="Option ${i+1}">${k==='parts'?`<select data-lph="${i}" aria-label="Phase">${PHASES.map(p=>opt(p,p,r.ph||'Prepare')).join('')}</select>`:''}
    <button type="button" class="sm" data-lmove="${i}.-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" class="sm" data-lmove="${i}.1" ${i<S.le.rows.length-1?'':'disabled'} aria-label="Move down">↓</button>
    <label class="chk sm" style="min-height:0"><input type="checkbox" data-loff="${i}" ${r.off?'':'checked'} ${locked?'disabled':''}> Active</label>
    ${u?`<span class="badge">${u} in use</span>`:`<button type="button" class="sm" data-ldel="${i}" ${locked?'disabled':''}>Remove</button>`}</div>`}).join('')}
   <div class="foot" style="justify-content:space-between"><button type="button" data-act2="addListRow">Add option</button><div class="bar" style="margin:0"><button type="button" data-act2="resetList">Undo changes</button><button type="button" class="pri" data-act2="saveList">Save list</button></div></div><p class="mut sm" id="listMsg"></p></div></div>`}
-function usedCount(k,v){const d0=LD[k];if(d0.up)return d0.up==='textbook'?S.up.filter(u=>u.textbook===v).length:S.up.filter(u=>(u.lines||[]).some(l=>l[d0.up]===v)).length;const f=LD[k].field;if(k==='depts')return S.team.filter(m=>m.dept===v).length;if(k==='parts')return S.ch.filter(r=>r.progress&&r.progress[v]).length;return S.ch.filter(r=>r[f]===v).length}
+function usedCount(k,v){const d0=LD[k];if(d0.en)return d0.en==='types'?S.en.filter(e=>(e.types||[]).includes(v)).length:S.en.filter(e=>e[d0.en]===v).length;if(d0.up)return d0.up==='textbook'?S.up.filter(u=>u.textbook===v).length:S.up.filter(u=>(u.lines||[]).some(l=>l[d0.up]===v)).length;const f=LD[k].field;if(k==='depts')return S.team.filter(m=>m.dept===v).length;if(k==='parts')return S.ch.filter(r=>r.progress&&r.progress[v]).length;return S.ch.filter(r=>r[f]===v).length}
 async function saveList(){const k=S.le.k,d=LD[k];const rows=S.le.rows.map(r=>({...r,v:r.v.trim()}));const vals=rows.map(r=>r.v.toLowerCase());
   if(rows.some(r=>!r.v)){toast('Options can’t be blank.');return}if(vals.some((v,i)=>vals.indexOf(v)!==i)){toast('Two options have the same name.');return}if(!rows.some(r=>!r.off)){toast('Keep at least one active option.');return}
   const renames=rows.filter(r=>r.orig&&r.orig!==r.v).map(r=>[r.orig,r.v]);const next={...S.lists,[k]:rows.map(r=>({v:r.v,...(r.off?{off:true}:{}),...(k==='parts'?{ph:r.ph||'Prepare'}:{})}))};
@@ -857,10 +902,11 @@ async function saveList(){const k=S.le.k,d=LD[k];const rows=S.le.rows.map(r=>({.
   try{await S.db.doc('settings/lists').set({...full,updatedAt:new Date().toISOString()});}catch(e){toast(errMsg(e));return}
   let n=0;if(renames.length){const msg=$('#listMsg');for(const[a,b]of renames){
     if(k==='depts'){for(const m of S.team.filter(m=>m.dept===a)){await S.db.doc('team/'+m.id).update({dept:b});n++}}
-    else if(!d.up)for(const r of S.ch){let up=null;if(k==='parts'&&r.progress&&a in r.progress){const p={...r.progress};p[b]=p[a];delete p[a];up={progress:p}}else if(r[d.field]===a){up={[d.field]:b};if(['subject','subjectsSecondary','gradePrimary','grade'].includes(d.field))up.dept=dept({...r,...up})}
+    else if(!d.up&&!d.en)for(const r of S.ch){let up=null;if(k==='parts'&&r.progress&&a in r.progress){const p={...r.progress};p[b]=p[a];delete p[a];up={progress:p}}else if(r[d.field]===a){up={[d.field]:b};if(['subject','subjectsSecondary','gradePrimary','grade'].includes(d.field))up.dept=dept({...r,...up})}
       if(up){try{await S.db.doc('chapters/'+r.id).update(up);n++;if(msg)msg.textContent=`Updating chapters… ${n}`}catch(e){}}}}}
   for(const[a,b]of renames){
-    if(d.up){for(const u of S.up){let up=null;if(d.up==='textbook'){if(u.textbook===a)up={textbook:b}}else if((u.lines||[]).some(l=>l[d.up]===a))up={lines:u.lines.map(l=>l[d.up]===a?{...l,[d.up]:b}:l)};if(up){try{await S.db.doc('uploads/'+u.id).update(up);n++}catch(e){}}}}
+    if(d.en){for(const x of S.en){let up=null;if(d.en==='types'){if((x.types||[]).includes(a))up={types:x.types.map(t=>t===a?b:t)}}else if(x[d.en]===a)up={[d.en]:b};if(up){try{await S.db.doc('enrichments/'+x.id).update(up);n++}catch(e){}}}}
+    else if(d.up){for(const u of S.up){let up=null;if(d.up==='textbook'){if(u.textbook===a)up={textbook:b}}else if((u.lines||[]).some(l=>l[d.up]===a))up={lines:u.lines.map(l=>l[d.up]===a?{...l,[d.up]:b}:l)};if(up){try{await S.db.doc('uploads/'+u.id).update(up);n++}catch(e){}}}}
     else if(['gradesP','gradesS','subjectsP','subjectsS'].includes(k)){const f=k.startsWith('grades')?'grade':'subject';for(const u of S.up)if(!uLinked(u)&&u[f]===a){try{await S.db.doc('uploads/'+u.id).update({[f]:b});n++}catch(e){}}}}
   S.le.rows=null;toast(renames.length?`List saved · ${n} record${n===1?'':'s'} updated`:'List saved')}
 function setupSchools(){const gs=S.groups.slice().sort((a,b)=>a.name.localeCompare(b.name)),ss=S.schools.slice().sort((a,b)=>a.name.localeCompare(b.name));const use=countBy([...S.ch.flatMap(schoolsOf),...S.up.filter(u=>!uLinked(u)).flatMap(u=>u.schools||[])],x=>x);
@@ -880,28 +926,29 @@ const KEEP_WEEKS=12;
 async function makeBackup(manual){if(!S.editor||!S.db||(!manual&&!S.ch.length))return;const id=manual?weekId()+'-'+Date.now().toString(36):weekId();
   const meta=S.db.doc('backups/'+id);if(!manual){try{const l=await meta.acquire({holder:S.uid||'x',ttlMs:60000});if(!l.acquired)return;const ex=await meta.get();if(ex.exists&&ex.data().done)return}catch(e){return}}
   const chunk=list=>{const out=[];let cur=[],size=0;for(const r of list){const n=JSON.stringify(r).length;if(size+n>180000&&cur.length){out.push(cur);cur=[];size=0}cur.push(r);size+=n}if(cur.length)out.push(cur);return out};
-  const rows=S.ch.map(r=>({...r})),chunks=chunk(rows),urows=S.up.map(r=>({...r})),uch=chunk(urows);
+  const rows=S.ch.map(r=>({...r})),chunks=chunk(rows),urows=S.up.map(r=>({...r})),uch=chunk(urows),erows=S.en.map(r=>({...r})),ech=chunk(erows);
   try{for(let i=0;i<chunks.length;i++)await S.db.doc(`backups/${id}/chunks/${i}`).set({rows:chunks[i]});
     for(let i=0;i<uch.length;i++)await S.db.doc(`backups/${id}/uchunks/${i}`).set({rows:uch[i]});
-    await meta.set({done:true,week:weekId(),createdAt:new Date().toISOString(),count:rows.length,chunks:chunks.length,ucount:urows.length,uchunks:uch.length,by:S.me?.name||'Admin',manual:!!manual,
+    for(let i=0;i<ech.length;i++)await S.db.doc(`backups/${id}/echunks/${i}`).set({rows:ech[i]});
+    await meta.set({done:true,week:weekId(),createdAt:new Date().toISOString(),count:rows.length,chunks:chunks.length,ucount:urows.length,uchunks:uch.length,ecount:erows.length,echunks:ech.length,by:S.me?.name||'Admin',manual:!!manual,
       team:Object.fromEntries(S.team.map(m=>[m.id,m.name])),schools:Object.fromEntries(S.schools.map(x=>[x.id,x.name]))});
-    if(manual)toast(`Backup saved: ${rows.length} chapters, ${urows.length} question uploads`);await pruneBackups()}catch(e){if(manual)toast('Backup failed: '+errMsg(e))}}
+    if(manual)toast(`Backup saved: ${rows.length} chapters, ${urows.length} question uploads, ${erows.length} enrichments`);await pruneBackups()}catch(e){if(manual)toast('Backup failed: '+errMsg(e))}}
 async function pruneBackups(){try{const snap=await S.db.collection('backups').orderBy('createdAt','desc').get();const old=snap.docs.filter(d=>!d.data().manual).slice(KEEP_WEEKS).concat(snap.docs.filter(d=>d.data().manual).slice(KEEP_WEEKS));
-  for(const d of old){const x=d.data();for(const[sub,n]of [['chunks',x.chunks],['uchunks',x.uchunks]])for(let i=0;i<(n||0);i++)await S.db.doc(`backups/${d.id}/${sub}/${i}`).delete();await S.db.doc('backups/'+d.id).delete()}}catch(e){}}
+  for(const d of old){const x=d.data();for(const[sub,n]of [['chunks',x.chunks],['uchunks',x.uchunks],['echunks',x.echunks]])for(let i=0;i<(n||0);i++)await S.db.doc(`backups/${d.id}/${sub}/${i}`).delete();await S.db.doc('backups/'+d.id).delete()}}catch(e){}}
 async function loadBackups(){try{const snap=await S.db.collection('backups').orderBy('createdAt','desc').limit(40).get();S.backups=snap.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.done)}catch(e){S.backups=[]}if(S.route==='setup'&&S.setup==='backups')render()}
 async function downloadBackup(id){const b=(S.backups||[]).find(x=>x.id===id);if(!b)return;toast('Preparing the backup file…');let rows=[];
-  let urows=[];
-  try{const rd=async(sub,n)=>{let out=[];for(let i=0;i<(n||0);i++){const c=await S.db.doc(`backups/${id}/${sub}/${i}`).get();if(c.exists)out=out.concat(c.data().rows||[])}return out};rows=await rd('chunks',b.chunks);urows=await rd('uchunks',b.uchunks)}catch(e){toast('Couldn’t read that backup.');return}
+  let urows=[],erows=[];
+  try{const rd=async(sub,n)=>{let out=[];for(let i=0;i<(n||0);i++){const c=await S.db.doc(`backups/${id}/${sub}/${i}`).get();if(c.exists)out=out.concat(c.data().rows||[])}return out};rows=await rd('chunks',b.chunks);urows=await rd('uchunks',b.uchunks);erows=await rd('echunks',b.echunks)}catch(e){toast('Couldn’t read that backup.');return}
   const tName=S.tById,sName=S.sById;const prevT={...S.tById},prevS={...S.sById};
   // use names as they were at backup time where the person or school has since been removed
   for(const[k,v]of Object.entries(b.team||{}))if(!S.tById[k])S.tById[k]={id:k,name:v};for(const[k,v]of Object.entries(b.schools||{}))if(!S.sById[k])S.sById[k]={id:k,name:v};
-  const cols=dataCols();const aoa=[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>c[1](r)))];const uaoa=uploadsAoa(urows);S.tById=prevT;S.sById=prevS;
-  await saveXlsx(`EduBrisk_CRM_backup_${b.week}_${(b.createdAt||'').slice(0,10)}.xlsx`,[['Chapters',aoa,cols.map(c=>Math.min(40,Math.max(10,c[0].length+2)))],['Question uploads',uaoa,UPH.map(h=>Math.min(40,Math.max(10,h.length+2)))],['Backup info',[['Backup',b.id],['Taken',b.createdAt],['By',b.by],['Chapters',b.count],['Question uploads',b.ucount??'(not in this backup)'],['Type',b.manual?'Manual':'Weekly automatic']],[16,40]]])}
+  const cols=dataCols();const aoa=[cols.map(c=>c[0]),...rows.map(r=>cols.map(c=>c[1](r)))];const uaoa=uploadsAoa(urows),eaoa=enAoa(erows);S.tById=prevT;S.sById=prevS;
+  await saveXlsx(`EduBrisk_CRM_backup_${b.week}_${(b.createdAt||'').slice(0,10)}.xlsx`,[['Chapters',aoa,cols.map(c=>Math.min(40,Math.max(10,c[0].length+2)))],['Question uploads',uaoa,UPH.map(h=>Math.min(40,Math.max(10,h.length+2)))],['Enrichment',eaoa,ENH().map(h=>Math.min(40,Math.max(10,h.length+2)))],['Backup info',[['Backup',b.id],['Taken',b.createdAt],['By',b.by],['Chapters',b.count],['Question uploads',b.ucount??'(not in this backup)'],['Enrichments',b.ecount??'(not in this backup)'],['Type',b.manual?'Manual':'Weekly automatic']],[16,40]]])}
 function setupBackups(){if(!S.backups){loadBackups();return '<p class="mut">Loading backups…</p>'}const thisWeek=weekId();const has=S.backups.some(b=>b.week===thisWeek&&!b.manual);
-  return `<div class="pc"><div class="bar" style="justify-content:space-between;margin-top:0"><div><h3>Weekly backups</h3><p class="mut sm" style="margin:4px 0 0">A full copy of every chapter and question upload is saved automatically once a week, the first time an admin opens the CRM that week. The last ${KEEP_WEEKS} weekly copies are kept. Only admins can see or download them.</p></div>
+  return `<div class="pc"><div class="bar" style="justify-content:space-between;margin-top:0"><div><h3>Weekly backups</h3><p class="mut sm" style="margin:4px 0 0">A full copy of every chapter, question upload and enrichment is saved automatically once a week, the first time an admin opens the CRM that week. The last ${KEEP_WEEKS} weekly copies are kept. Only admins can see or download them.</p></div>
   <button type="button" class="pri" data-act2="backupNow">Back up now</button></div>
   <p class="sm">${has?'✓ This week’s automatic backup ('+thisWeek+') is done.':'This week’s automatic backup ('+thisWeek+') hasn’t run yet. It runs when an admin opens the CRM.'}</p>
-  ${S.backups.length?`<div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Week</th><th>Taken</th><th class="n">Chapters</th><th class="n">Uploads</th><th>Type</th><th>By</th><th></th></tr></thead><tbody>${S.backups.map(b=>`<tr><td><b>${esc(b.week)}</b></td><td>${esc(new Date(b.createdAt).toLocaleString())}</td><td class="n">${b.count}</td><td class="n">${b.ucount??'—'}</td><td>${b.manual?'Manual':'Automatic'}</td><td>${esc(b.by||'')}</td><td><button type="button" class="sm" data-backup="${esc(b.id)}">Download Excel</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No backups yet.</p>'}</div>`}
+  ${S.backups.length?`<div class="tw" style="max-height:none"><table class="stack"><thead><tr><th>Week</th><th>Taken</th><th class="n">Chapters</th><th class="n">Uploads</th><th class="n">Enrichments</th><th>Type</th><th>By</th><th></th></tr></thead><tbody>${S.backups.map(b=>`<tr><td><b>${esc(b.week)}</b></td><td>${esc(new Date(b.createdAt).toLocaleString())}</td><td class="n">${b.count}</td><td class="n">${b.ucount??'—'}</td><td class="n">${b.ecount??'—'}</td><td>${b.manual?'Manual':'Automatic'}</td><td>${esc(b.by||'')}</td><td><button type="button" class="sm" data-backup="${esc(b.id)}">Download Excel</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No backups yet.</p>'}</div>`}
 
 /* ================= Bulk upload ================= */
 const BULK_COLS=()=>{const P=parts(),cf=customs().filter(f=>!f.off);return['Record ID','Chapter','Grade','Subject','Schools','Owner','Status','Start date','EB Deadline Date','Deadline month','End date',...P,'Self review done','Review outcome','Notes','Partial reason','Quadrant',...cf.map(f=>f.label)]};
@@ -977,7 +1024,7 @@ async function readBulk(file){const B=S.bulk;B.loading=true;B.error='';B.rows=nu
       const base=ex?{...ex,progress:{...(ex.progress||{})},custom:{...(ex.custom||{})},schools:[...schoolsOf(ex)]}:{chapter:'',schools:[],progress:{},custom:{},status:L('statuses')[0]||'Not Started',selfReview:false,reviewOutcome:'',notes:'',startDate:'',ebDeadline:'',deadlineMonth:'',endDate:'',gradePrimary:'',grade:'',subject:'',subjectsSecondary:'',ownerId:''};
       if(has('Chapter'))base.chapter=String(get('Chapter')).trim();
       if(ex&&!canEditRec(ex))errs.push('You can only update chapters you own or added');
-      let lay=ex?(ex.layout||(ex.gradePrimary?'Primary':'Secondary')):'';if(!isAdmin()&&!ex)lay=layoutForOwner(S.uid)||'';else {const om=has('Owner')?S.team.find(t=>t.role!=='uploader'&&t.name.toLowerCase()===String(get('Owner')).trim().toLowerCase()):null;if(!lay&&!has('Grade')&&om&&!ex)lay=om.dept==='Primary'?'Primary':'Secondary';else if(!lay&&has('Layout')){const l=ci(['Primary','Secondary'],get('Layout'));if(l)lay=l}}
+      let lay=ex?(ex.layout||(ex.gradePrimary?'Primary':'Secondary')):'';if(role()==='member'&&!ex)lay=layoutForOwner(S.uid)||'';else {const om=has('Owner')?S.team.find(t=>t.role!=='uploader'&&t.name.toLowerCase()===String(get('Owner')).trim().toLowerCase()):null;if(!lay&&!has('Grade')&&om&&!ex)lay=om.dept==='Primary'?'Primary':'Secondary';else if(!lay&&has('Layout')){const l=ci(['Primary','Secondary'],get('Layout'));if(l)lay=l}}
       if(has('Grade')){const gv=gnorm(get('Grade'));const inP=L('gradesP').find(x=>gnorm(x)===gv),inS=L('gradesS').find(x=>gnorm(x)===gv);
         if(!lay)lay=inP?'Primary':inS?'Secondary':'';const gm=lay==='Primary'?inP:inS;if(!gm)errs.push(`Grade “${get('Grade')}” isn’t in the ${lay?lay+' ':''}grade list`);else{base.gradePrimary=lay==='Primary'?gm:'';base.grade=lay==='Primary'?'':gm}}
       if(!lay)lay='Secondary';base.layout=lay;
@@ -1004,7 +1051,7 @@ async function readBulk(file){const B=S.bulk;B.loading=true;B.error='';B.rows=nu
       const info=[];if(base.status===doneStatus&&missingParts(base).length){base.status=PARTIAL;info.push('Not every PLTC section is Yes, so this will be saved as '+PARTIAL)}
       if(base.status!==doneStatus&&!base.notes)errs.push('Notes are missing (needed for every chapter except Completed)');
       if(base.status===PARTIAL){if(!base.partialReason)errs.push('Partial reason is missing');if(!base.quadrant)errs.push('Quadrant is missing (Do, Decide, Delegate or Delete)')}else{base.quadrant='';base.partialReason=''}
-      if(!isAdmin()&&!errs.length){const dd=dept({...base});if(!myDepts().includes(dd))errs.push(`This chapter belongs to ${dd}, not your department`)}
+      if(role()==='member'&&!errs.length){const dd=dept({...base});if(!myDepts().includes(dd))errs.push(`This chapter belongs to ${dd}, not your department`)}
       if(base.selfReview&&!base.reviewOutcome)errs.push('Review outcome is required when Self review done is Yes');if(!base.selfReview)base.reviewOutcome='';
       rows.push({n:hi+ix+2,id:ex?ex.id:'',rec:base,errs:uniq(errs),info})});
     if(!rows.length)throw new Error('The file has no chapter rows under the header.');B.rows=rows;B.fileName=file.name}
@@ -1030,7 +1077,7 @@ const uTotal=lines=>(lines||[]).reduce((s,l)=>s+(Number(l.count)||0),0);
 const uTot=u=>u.total??uTotal(u.lines);
 const secShort=s=>{const m=String(s||'').match(/\(([^)]+)\)\s*$/);return m?m[1]:s};
 const linesText=lines=>(lines||[]).filter(l=>l.type).map(l=>`${l.type} ${Number(l.count)||0}${l.section?' ('+secShort(l.section)+')':''}`).join(' · ');
-function rebuildQC(){const q={};for(const u of S.up){if(u.status!=='Uploaded'||!uLinked(u))continue;const x=q[u.chapterId]=q[u.chapterId]||{n:0,t:{}};
+function rebuildQC(){const q={};for(const u of S.up){if(u.status!==UDONE||!uLinked(u))continue;const x=q[u.chapterId]=q[u.chapterId]||{n:0,t:{}};
   for(const l of u.lines||[]){const n=Number(l.count)||0;x.n+=n;if(l.type)x.t[l.type]=(x.t[l.type]||0)+n}}S.qc=q}
 const qcTip=id=>{const x=S.qc[id];return x?Object.entries(x.t).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(' · '):''};
 function uDeptNew(X){const P=layOfGrade(X.grade)==='Primary';return dept({gradePrimary:P?X.grade:'',grade:P?'':X.grade,subject:P?X.subject:'',subjectsSecondary:P?'':X.subject,ownerId:X.byId})}
@@ -1038,8 +1085,8 @@ function upFiltered(){const q=(S.u.q||'').trim().toLowerCase();
   return S.up.filter(u=>(!S.upMine||u.byId===S.uid)&&matchF(u,'u')&&(!q||(()=>{const i=uInfo(u);return [i.chapter,ownerName(u.byId),linesText(u.lines),i.schools.map(schoolName).join(' '),u.textbook,u.remarks,i.grade,i.subject].join(' ').toLowerCase().includes(q)})()))
     .sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.createdAt||'').localeCompare(a.createdAt||''))}
 function vUploads(){const list=upFiltered(),keys=fkeys('u');S._msAll=S._msAll||{};for(const k of keys)S._msAll['u.'+k]=optsFor('u',k,S.up).map(o=>o[0]);
-  const done=list.filter(u=>u.status==='Uploaded'),today=todayStr(),t0=dnum(today);const sum=a=>a.reduce((s,u)=>s+uTot(u),0);
-  const qTot=sum(done),qToday=sum(done.filter(u=>u.date===today)),q7=sum(done.filter(u=>{const d=dnum(u.date);return d!=null&&t0-d<7&&t0-d>=0})),qPlan=sum(list.filter(u=>u.status==='Planned'));
+  const done=list.filter(u=>u.status===UDONE),today=todayStr(),t0=dnum(today);const sum=a=>a.reduce((s,u)=>s+uTot(u),0);
+  const qTot=sum(done),qToday=sum(done.filter(u=>u.date===today)),q7=sum(done.filter(u=>{const d=dnum(u.date);return d!=null&&t0-d<7&&t0-d>=0})),qPlan=sum(list.filter(u=>u.status!==UDONE));
   const chs=new Set(list.map(u=>{const i=uInfo(u);return uLinked(u)?'id:'+u.chapterId:'n:'+i.grade+'|'+norm(i.chapter)})).size,notCRM=list.filter(u=>!uLinked(u)).length;
   const agg=fn=>{const m={};for(const u of done)for(const[k,v]of fn(u))m[k]=(m[k]||0)+v;return Object.entries(m).map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v)};
   const byP=agg(u=>[[ownerName(u.byId),uTot(u)]]).slice(0,14),byT=agg(u=>(u.lines||[]).map(l=>[l.type||'(no type)',Number(l.count)||0])),byD=agg(u=>[[uInfo(u).dept||'(no department)',uTot(u)]]);
@@ -1051,16 +1098,19 @@ function vUploads(){const list=upFiltered(),keys=fkeys('u');S._msAll=S._msAll||{
    ${canUpload()?'<button type="button" class="pri" data-act="qup">Question upload</button>':''}</div></div>
   <div class="filters"><label style="flex:1 1 240px">Search<input type="search" id="uq" value="${esc(S.u.q)}" placeholder="Chapter, person, type, school, remarks…"></label>${filterBar('u',S.up,keys)}${anyF('u')||S.u.q?'<button type="button" data-act="clearU">Clear filters</button>':''}</div>
   <p class="mut sm">${list.length} of ${S.up.length} entries${f?' · filtered':''}</p>
-  <div class="kp k6">${kc('u','Questions uploaded',qTot,'status Uploaded','var(--ontime)')}${kc('u','Uploaded today',qToday,fmtD(today),'var(--teal)')}${kc('u','Last 7 days',q7,'questions uploaded','var(--ontrack)')}${kc('u','Planned questions',qPlan,'not yet uploaded','var(--atrisk)')}${kc('u','Chapters covered',chs,'distinct chapters','var(--deliv)')}${kc('u','Not in the CRM yet',notCRM,'entries to link','var(--late)')}</div>
-  <div class="pgrid"><div class="pc s6"><h3>Questions by person</h3><p class="mut sm">Status Uploaded only</p>${hbars(byP)}</div><div class="pc s6"><h3>Questions by type</h3><p class="mut sm">Status Uploaded only</p>${hbars(byT)}</div>
+  <div class="kp k6">${kc('u','Questions uploaded',qTot,'status Completed','var(--ontime)')}${kc('u','Uploaded today',qToday,fmtD(today),'var(--teal)')}${kc('u','Last 7 days',q7,'questions uploaded','var(--ontrack)')}${kc('u','Not completed yet',qPlan,'Not Started or In Progress','var(--atrisk)')}${kc('u','Chapters covered',chs,'distinct chapters','var(--deliv)')}${kc('u','Not in the CRM yet',notCRM,'entries to link','var(--late)')}</div>
+  <div class="pgrid"><div class="pc s6"><h3>Questions by person</h3><p class="mut sm">Status Completed only</p>${hbars(byP)}</div><div class="pc s6"><h3>Questions by type</h3><p class="mut sm">Status Completed only</p>${hbars(byT)}</div>
   <div class="pc s6"><h3>Questions by department</h3>${hbars(byD)}</div><div class="pc s6"><h3>Questions per day, last 14 days</h3>${hbars(days)}</div></div>
   <h3 style="margin:18px 0 8px">Entries</h3>
   <div class="tw"><table class="stack"><thead><tr><th>Date</th><th>Uploaded by</th><th>Chapter</th><th>Grade</th><th>Subject</th><th>Schools / textbook</th><th>Questions</th><th class="n">Total</th><th>Status</th><th>Remarks</th></tr></thead><tbody>${list.length?list.slice(0,500).map(u=>{const i=uInfo(u),sc=i.schools;
-   return `<tr class="click" data-uopen="${esc(u.id)}"><td style="white-space:nowrap">${fmtD(u.date)}</td><td>${esc(ownerName(u.byId))}</td><td><b>${esc(i.chapter)}</b>${uLinked(u)?'':' <span class="badge part">not in CRM</span>'}${canEditUp(u)?'':' <span class="badge">view</span>'}</td><td>${esc(i.grade)}</td><td>${esc(i.subject)}</td><td>${esc([sc.length?schoolName(sc[0])+(sc.length>1?' +'+(sc.length-1):''):'',u.textbook].filter(Boolean).join(' · '))}</td><td class="sm">${esc(linesText(u.lines))}</td><td class="n">${uTot(u)}</td><td><span class="ust ${u.status==='Uploaded'?'ok':'pl'}">${esc(u.status||'')}</span></td><td class="sm">${esc(u.remarks||'')}</td></tr>`}).join('')
+   return `<tr class="click" data-uopen="${esc(u.id)}"><td style="white-space:nowrap">${fmtD(u.date)}</td><td>${esc(ownerName(u.byId))}</td><td><b>${esc(i.chapter)}</b>${uLinked(u)?'':' <span class="badge part">not in CRM</span>'}${canEditUp(u)?'':' <span class="badge">view</span>'}</td><td>${esc(i.grade)}</td><td>${esc(i.subject)}</td><td>${esc([sc.length?schoolName(sc[0])+(sc.length>1?' +'+(sc.length-1):''):'',u.textbook].filter(Boolean).join(' · '))}</td><td class="sm">${esc(linesText(u.lines))}</td><td class="n">${uTot(u)}</td><td><span class="ust ${u.status===UDONE?'ok':u.status==='In Progress'?'ip':'pl'}">${esc(u.status||'')}</span></td><td class="sm">${esc(u.remarks||'')}</td></tr>`}).join('')
    :`<tr><td colspan="10" class="empty">${S.up.length?'No entries match these filters.':(canUpload()?'No uploads logged yet. Use “Question upload” to add the first one.':'No uploads logged yet.')}</td></tr>`}</tbody></table></div>${list.length>500?`<p class="mut sm">Showing 500 of ${list.length}. The export has all of them.</p>`:''}`}
-function blankUp(chId){return{date:todayStr(),byId:S.uid,status:'Uploaded',source:'crm',chapterId:chId||'',chapter:'',grade:'',subject:'',schools:[],textbook:'',lines:[{section:'',type:'',count:''}],remarks:''}}
+function linesToGroups(lines){const g=[];for(const l of lines||[]){if(!l.type)continue;let x=g.find(y=>y.section===(l.section||''));if(!x){x={section:l.section||'',counts:{}};g.push(x)}x.counts[l.type]=(Number(x.counts[l.type])||0)+(Number(l.count)||0)}return g.length?g:[{section:'',counts:{}}]}
+const groupsToLines=gs=>gs.flatMap(g=>Object.entries(g.counts).map(([type,count])=>({section:g.section||'',type,count})));
+const grpTotal=()=>(U?.groups||[]).reduce((s,g)=>s+Object.values(g.counts).reduce((a,c)=>a+(Number(c)||0),0),0);
+function blankUp(chId){return{date:todayStr(),byId:S.uid,status:UDONE,source:'crm',chapterId:chId||'',chapter:'',grade:'',subject:'',schools:[],textbook:'',lines:[{section:'',type:'',count:''}],remarks:''}}
 function openUp(id,chId){closePopAll();const u=id?S.up.find(x=>x.id===id):null;if(id&&!u)return;F=null;
-  U=u?{...blankUp(),...JSON.parse(JSON.stringify(u)),_prev:u}:blankUp(chId);if(!Array.isArray(U.lines)||!U.lines.length)U.lines=[{section:'',type:'',count:''}];if(!Array.isArray(U.schools))U.schools=[];
+  U=u?{...blankUp(),...JSON.parse(JSON.stringify(u)),_prev:u}:blankUp(chId);if(!Array.isArray(U.lines)||!U.lines.length)U.lines=[];if(!Array.isArray(U.schools))U.schools=[];U.custom=U.custom||{};U.groups=linesToGroups(U.lines);
   U._errs=[];U._sq='';U._cq='';U._del=false;$('#dlg').className='dlg';$('#dlg').style.maxWidth='';renderUp();$('#ov').classList.add('on')}
 function upPickList(q){q=(q||'').trim().toLowerCase();const rows=visible().filter(r=>!q||[r.chapter,gradeKey(r),subjOf(r),schoolsText(r),ownerName(r.ownerId)].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a.chapter).localeCompare(String(b.chapter))).slice(0,40);
   return rows.map(r=>`<button type="button" class="pickrow" data-upick="${esc(r.id)}"><span>${esc(r.chapter)}</span><small class="mut">Grade ${esc(gradeKey(r))} · ${esc(subjOf(r))} · ${esc(ownerName(r.ownerId))}${schoolsOf(r).length?' · '+esc(schoolsText(r)):''}</small></button>`).join('')||'<p class="mut sm">No chapters match. Switch to “Chapter not in the CRM yet” to type it in.</p>'}
@@ -1074,7 +1124,7 @@ function renderUp(){const ed=canEditUp(U._prev),dis=ed?'':'disabled',adm=isAdmin
   else{src=`<div class="fg"><label style="grid-column:1/-1">Chapter name *<input name="u:chapter" value="${esc(U.chapter)}" ${dis}></label>
      <label>Grade *<select name="u:grade" ${dis}>${opt('','Choose…',U.grade)}${grades.map(g=>opt(g,g,U.grade)).join('')}</select></label>
      <label>Subject *<select name="u:subject" ${dis}>${opt('','Choose…',U.subject)}${subs.map(x=>opt(x,x,U.subject)).join('')}</select></label>
-     <label>Textbook / source<select name="u:textbook" ${dis}>${opt('','None',U.textbook)}${optsWithCurrent(L('textbooks'),U.textbook).map(x=>opt(x,x,U.textbook)).join('')}</select></label>
+     ${cfgS('up','textbook').hidden?'':`<label>${esc(cfgS('up','textbook').label)}${cfgS('up','textbook').required?' *':''}<select name="u:textbook" ${dis}>${opt('','None',U.textbook)}${optsWithCurrent(L('textbooks'),U.textbook).map(x=>opt(x,x,U.textbook)).join('')}</select></label>`}
      <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">School(s) <span class="mut" style="font-weight:400">· at least one school or a textbook · ${U.schools.length} selected</span></span>${schoolBox(!ed,U)}</div></div>
      <div class="comp" style="margin-top:10px"><div><b>Department</b>${esc(U.grade?uDeptNew(U):'—')}</div><div><b>Layout</b>${U.grade?layOfGrade(U.grade):'—'}</div></div>
      ${ed&&canAdd()?'<div class="bar"><button type="button" class="sm" data-uact="toCRM">Add it to the CRM and link this upload</button><span class="mut sm">Saves this upload, then opens New chapter with these details.</span></div>':''}`}
@@ -1082,29 +1132,33 @@ function renderUp(){const ed=canEditUp(U._prev),dis=ed?'':'disabled',adm=isAdmin
   $('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>${U._prev?'Question upload':'Log a question upload'}</h2><button type="button" data-fact="close">Close</button></div>
   <form id="ufrm" novalidate>
   <fieldset><legend>Upload</legend><div class="fg">
-   <label>Upload date *<input type="date" name="u:date" value="${esc(U.date)}" ${dis}></label>
-   <label>Uploaded by *<select name="u:byId" ${ed&&adm?'':'disabled'}>${team.map(m=>opt(m.id,m.name,U.byId)).join('')}${S.tById[U.byId]?'':opt(U.byId,U.byId||'—',U.byId)}</select>${adm?'':'<span class="help">You log uploads as yourself.</span>'}</label>
-   <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">Status *</span><div class="seg">${UPST.map(x=>`<button type="button" class="${U.status===x?'on':''}" data-uact="st:${x}" ${dis}>${x==='Planned'?'Planned (agenda)':'Uploaded (report)'}</button>`).join('')}</div></div>
+   <label>${esc(cfgS('up','date').label)} *<input type="date" name="u:date" value="${esc(U.date)}" ${dis}></label>
+   <label>${esc(cfgS('up','byId').label)} *<select name="u:byId" ${ed&&adm?'':'disabled'}>${team.map(m=>opt(m.id,m.name,U.byId)).join('')}${S.tById[U.byId]?'':opt(U.byId,U.byId||'—',U.byId)}</select>${adm?'':'<span class="help">You log uploads as yourself.</span>'}</label>
+   <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">${esc(cfgS('up','status').label)} *</span><div class="seg">${UPST.map(x=>`<button type="button" class="${U.status===x?'on':''}" data-uact="st:${x}" ${dis}>${x}</button>`).join('')}</div></div>
   </div></fieldset>
-  <fieldset><legend>Chapter</legend><div class="seg">${[['crm','Existing chapter in the CRM'],['new','Chapter not in the CRM yet']].map(([v,l])=>`<button type="button" class="${U.source===v?'on':''}" data-usrc="${v}" ${dis}>${l}</button>`).join('')}</div>${src}</fieldset>
-  <fieldset><legend>Questions</legend><div class="qhead sm mut"><span>Section</span><span>Question type *</span><span>Count *</span><span></span></div>
-   ${U.lines.map((l,i)=>`<div class="lrow q"><select data-lsec="${i}" aria-label="Section" ${dis}>${opt('','(no section)',l.section)}${optsWithCurrent(secs,l.section).map(x=>opt(x,x,l.section)).join('')}</select><select data-ltype="${i}" aria-label="Question type" ${dis}>${opt('','Choose…',l.type)}${optsWithCurrent(types,l.type).map(x=>opt(x,x,l.type)).join('')}</select><input type="number" min="1" step="1" data-lcount="${i}" value="${esc(l.count)}" aria-label="Count" ${dis}>${ed&&U.lines.length>1?`<button type="button" class="sm" data-ldelq="${i}" aria-label="Remove line">Remove</button>`:'<span></span>'}</div>`).join('')}
-   <div class="bar">${ed?'<button type="button" class="sm" data-uact="addLine">Add a line</button>':''}<span class="grow"></span><b>Total: <span id="utot">${uTotal(U.lines)}</span> questions</b></div></fieldset>
-  <label>Remarks<textarea name="u:remarks" rows="2" ${dis}>${esc(U.remarks)}</textarea></label>
+  <fieldset><legend>${esc(cfgS('up','chapter').label)}</legend><div class="seg">${[['crm','Existing chapter in the CRM'],['new','Chapter not in the CRM yet']].map(([v,l])=>`<button type="button" class="${U.source===v?'on':''}" data-usrc="${v}" ${dis}>${l}</button>`).join('')}</div>${src}</fieldset>
+  <fieldset><legend>${esc(cfgS('up','lines').label)} *</legend>${cfgS('up','lines').help?`<span class="help">${esc(cfgS('up','lines').help)}</span>`:''}<p class="mut sm" style="margin-top:0">Pick the section, tick every question type, and enter how many of each.</p>
+   ${U.groups.map((g,i)=>{const ts=uniq([...types,...Object.keys(g.counts)]);return `<div class="qgrp"><div class="bar" style="margin:0 0 6px;align-items:end"><label style="flex:1 1 220px">Section<select data-gsec="${i}" ${dis}>${opt('','(no section)',g.section)}${optsWithCurrent(secs,g.section).map(x=>opt(x,x,g.section)).join('')}</select></label>${ed&&U.groups.length>1?`<button type="button" class="sm" data-gdel="${i}">Remove this section</button>`:''}</div>
+    <span class="msl" style="font-size:12.5px">Question types *</span><div class="qtypes">${ts.map(ty=>{const on=ty in g.counts;return `<div class="qt ${on?'on':''}"><label class="chk sm"><input type="checkbox" data-gtype="${i}" value="${esc(ty)}" ${on?'checked':''} ${dis}> ${esc(ty)}</label>${on?`<input type="number" min="1" step="1" data-gcount="${i}" data-ty="${esc(ty)}" value="${esc(g.counts[ty])}" placeholder="How many" aria-label="${esc(ty)}: how many" ${dis}>`:''}</div>`}).join('')}</div></div>`}).join('')}
+   <div class="bar">${ed?'<button type="button" class="sm" data-uact="addGroup">Add another section</button>':''}<span class="grow"></span><b>Total: <span id="utot">${grpTotal()}</span> questions</b></div></fieldset>
+  ${scCustoms('up').filter(f=>!f.off).length?`<fieldset><legend>Additional details</legend><div class="fg">${scCustoms('up').filter(f=>!f.off).map(f=>cfInput(f,dis,U,'ucf')).join('')}</div></fieldset>`:''}
+  ${cfgS('up','remarks').hidden?'':`<label>${esc(cfgS('up','remarks').label)}${cfgS('up','remarks').required?' *':''}<textarea name="u:remarks" rows="2" ${dis}>${esc(U.remarks)}</textarea>${cfgS('up','remarks').help?`<span class="help">${esc(cfgS('up','remarks').help)}</span>`:''}</label>`}
   ${U._errs.length?`<div class="errs" style="margin-top:12px">${U._errs.map(esc).join('<br>')}</div>`:''}
   <div class="foot">${U._prev&&adm&&S.canWrite?(U._del?'<button type="button" class="dan" data-uact="delYes">Confirm delete</button><button type="button" data-uact="delNo">Keep it</button>':'<button type="button" class="dan" data-uact="del">Delete</button>'):''}<span class="grow"></span>
    <button type="button" data-fact="close">${ed?'Cancel':'Close'}</button>${ed?'<button class="pri" type="submit">Save upload</button>':''}</div>
-  ${!ed?`<p class="mut sm">${isEB()?'EB Heads can view but not edit uploads.':'Only the person who logged this upload, or an admin, can edit it.'}</p>`:''}</form>`}
+  ${!ed?`<p class="mut sm">Only the person who logged this upload, or an admin, can edit it.</p>`:''}</form>`}
 function validateUp(){const e=[];if(!U.date)e.push('Pick the upload date.');if(!U.byId)e.push('Pick who uploaded.');if(!UPST.includes(U.status))e.push('Pick a status.');
   if(U.source==='crm'){if(!U.chapterId)e.push('Pick the chapter, or switch to “Chapter not in the CRM yet”.')}
   else{if(!String(U.chapter||'').trim())e.push('Type the chapter name.');if(!U.grade)e.push('Pick a grade.');if(!U.subject)e.push('Pick a subject.');if(!U.schools.length&&!U.textbook)e.push('Pick at least one school or a textbook / source.')}
-  const ls=U.lines.filter(l=>l.type||l.count||l.section);if(!ls.length)e.push('Add at least one question line.');
-  ls.forEach((l,i)=>{if(!l.type)e.push(`Line ${i+1}: pick a question type.`);const n=Number(l.count);if(!Number.isInteger(n)||n<1)e.push(`Line ${i+1}: the count must be a whole number, 1 or more.`)});return e}
+  U.lines=groupsToLines(U.groups);if(!U.lines.length)e.push('Tick at least one question type.');
+  U.lines.forEach(l=>{const n=Number(l.count);if(l.count===''||!Number.isInteger(n)||n<1)e.push(`${l.type}${l.section?' ('+secShort(l.section)+')':''}: enter how many, a whole number of 1 or more.`)});
+  const ct=cfgS('up','textbook'),cr=cfgS('up','remarks');if(U.source==='new'&&ct.required&&!ct.hidden&&!U.textbook)e.push(ct.label+' is required.');if(cr.required&&!cr.hidden&&!String(U.remarks||'').trim())e.push(cr.label+' is required.');
+  return [...e,...missCustom('up',U)]}
 function upSnap(c){return{chapter:c.chapter,grade:c.gradePrimary||c.grade||'',layout:c.layout||(c.gradePrimary?'Primary':'Secondary'),subject:c.subjectsSecondary||c.subject||'',schools:[...schoolsOf(c)],dept:dept(c)}}
 function upDoc(){const now=new Date().toISOString(),prev=U._prev;const lines=U.lines.filter(l=>l.type||l.count||l.section).map(l=>({section:l.section||'',type:l.type,count:Number(l.count)}));
   let snap;if(U.source==='crm'){const c=chById(U.chapterId);snap=c?upSnap(c):{chapter:U.chapter||'',grade:U.grade||'',layout:U.layout||'',subject:U.subject||'',schools:U.schools||[],dept:U.dept||''}}
   else snap={chapter:String(U.chapter).trim(),grade:U.grade,layout:layOfGrade(U.grade),subject:U.subject,schools:[...U.schools],dept:uDeptNew(U)};
-  return{date:U.date,byId:U.byId,status:U.status,source:U.source,chapterId:U.source==='crm'?U.chapterId:'',...snap,textbook:U.textbook||'',lines,total:uTotal(lines),remarks:String(U.remarks||'').trim(),
+  return{date:U.date,byId:U.byId,status:U.status,source:U.source,chapterId:U.source==='crm'?U.chapterId:'',...snap,textbook:U.textbook||'',lines,total:uTotal(lines),remarks:String(U.remarks||'').trim(),custom:Object.fromEntries(Object.entries(U.custom||{}).filter(([,v])=>v!==undefined&&v!=='')),
     createdAt:prev?.createdAt||now,createdBy:prev?.createdBy||S.uid||'',updatedAt:now,updatedBy:S.uid||''}}
 async function saveUp(keepOpen){U._errs=validateUp();if(U._errs.length){renderUp();return null}const rec=upDoc(),prev=U._prev;
   const btn=$('#ufrm button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Saving…'}
@@ -1113,10 +1167,130 @@ async function saveUp(keepOpen){U._errs=validateUp();if(U._errs.length){renderUp
   catch(e){U._errs=[errMsg(e)];renderUp();return null}}
 async function upToCRM(){const X=U;const id=await saveUp(true);if(!id)return;U=null;openForm(null);F.chapter=X.chapter;F.g=X.grade;F.s=X.subject;F.schools=[...X.schools];F.layout=layOfGrade(X.grade);F._linkUp=id;renderForm();toast('Upload saved. Finish the chapter and save it to link the upload.')}
 async function delUp(){const u=U._prev;try{await S.db.doc('uploads/'+u.id).delete();closeOv();const{id,...b}=u;toast('Upload deleted',async()=>{await S.db.doc('uploads/'+id).set(b);toast('Restored')})}catch(e){U._errs=[errMsg(e)];renderUp()}}
-const UPH=['Upload ID','Date','Uploaded by','Status','In the CRM?','Chapter record ID','Chapter','Grade','Subject','Department','Schools','Textbook / source','Section','Question type','Count','Entry total','Remarks'];
-function uploadsAoa(rows){const aoa=[UPH];for(const u of rows){const i=uInfo(u);const base=[u.id||'',u.date||'',ownerName(u.byId),u.status||'',uLinked(u)?'Yes':'No',u.chapterId||'',i.chapter,i.grade,i.subject,i.dept,i.schools.map(schoolName).join('; '),u.textbook||''];
-  const ls=(u.lines||[]).length?u.lines:[{}];for(const l of ls)aoa.push([...base,l.section||'',l.type||'',Number(l.count)||0,uTot(u),u.remarks||''])}return aoa}
+const UPH0=['Upload ID','Date','Uploaded by','Status','In the CRM?','Chapter record ID','Chapter','Grade','Subject','Department','Schools','Textbook / source','Section','Question type','Count','Entry total','Remarks'];
+const UPHf=()=>[...UPH0,...scCustoms('up').filter(f=>!f.off).map(f=>f.label)];const UPH=UPH0;
+function uploadsAoa(rows){const ucf=scCustoms('up').filter(f=>!f.off);const aoa=[UPHf()];for(const u of rows){const i=uInfo(u);const base=[u.id||'',u.date||'',ownerName(u.byId),u.status||'',uLinked(u)?'Yes':'No',u.chapterId||'',i.chapter,i.grade,i.subject,i.dept,i.schools.map(schoolName).join('; '),u.textbook||''];
+  const ls=(u.lines||[]).length?u.lines:[{}];for(const l of ls)aoa.push([...base,l.section||'',l.type||'',Number(l.count)||0,uTot(u),u.remarks||'',...ucf.map(f=>cfText(f,(u.custom||{})[f.id]))])}return aoa}
 function exportUploads(rows){if(!canExport()){toast('Export is for admins and EB Heads.');return}saveXlsx(`EduBrisk_CRM_Question_uploads_${todayStr()}.xlsx`,[['Question uploads',uploadsAoa(rows),UPH.map(h=>Math.min(40,Math.max(10,h.length+2)))]])}
+
+/* ================= Chapter enrichment ================= */
+let E=null;
+const EST=['Not Started','In Progress','Completed'],EDONE='Completed';
+const canEnrich=()=>S.canWrite&&!!S.me&&(isAdmin()||isCreator());
+const canEditEn=e=>!e?canEnrich():canEnrich()&&(isAdmin()||e.byId===S.uid);
+const enVisible=()=>seesAll()?S.en:S.en.filter(e=>myDepts().includes(e.dept)||e.byId===S.uid);
+const enOf=chId=>S.en.filter(e=>e.chapterId===chId);
+function enInfo(e){const c=e.chapterId?chById(e.chapterId):null;if(c)return{chapter:c.chapter,grade:c.gradePrimary||c.grade||'',subject:c.subjectsSecondary||c.subject||'',schools:schoolsOf(c),dept:dept(c),live:true};
+  return{chapter:e.chapter||'',grade:e.grade||'',subject:e.subject||'',schools:Array.isArray(e.schools)?e.schools:[],dept:e.dept||'',live:false}}
+const enKey=e=>{const i=enInfo(e);return (i.grade||'No Grade')+'|'+norm(i.subject)+'|'+norm(i.chapter)};
+const enMonth=e=>(e.doneDate||e.startDate||(e.createdAt||'').slice(0,10)).slice(0,7);
+const enPhases=e=>uniq((e.sections||[]).map(partPhase));
+const enPhaseText=e=>phaseGroups().map(([ph,ps])=>{const n=ps.filter(k=>(e.sections||[]).includes(k)).length;return n?ph+' '+n+'/'+ps.length:''}).filter(Boolean).join(' · ');
+const enOverdue=e=>e.status!==EDONE&&!!e.targetDate&&e.targetDate<todayStr();
+const enPill=s=>`<span class="ust ${s===EDONE?'ok':s==='In Progress'?'ip':'pl'}">${esc(s||'')}</span>`;
+function enSnap(c){return{chapter:c.chapter,grade:c.gradePrimary||c.grade||'',layout:c.layout||(c.gradePrimary?'Primary':'Secondary'),subject:c.subjectsSecondary||c.subject||'',schools:[...schoolsOf(c)],dept:dept(c)}}
+function enFiltered(){const q=(S.e.q||'').trim().toLowerCase();
+  return enVisible().filter(e=>matchF(e,'e')&&(!q||(()=>{const i=enInfo(e);return [i.chapter,i.grade,i.subject,ownerName(e.byId),(e.types||[]).join(' '),(e.sections||[]).join(' '),e.reason,e.notes,i.schools.map(schoolName).join(' ')].join(' ').toLowerCase().includes(q)})()))
+    .sort((a,b)=>(b.startDate||(b.createdAt||'').slice(0,10)).localeCompare(a.startDate||(a.createdAt||'').slice(0,10)))}
+function ebars(rows,key,suf){if(!rows.length)return '<p class="mut sm">Nothing in this view.</p>';const max=Math.max(1,...rows.map(r=>r.v));
+  return rows.map(r=>`<div class="hb${key?' tclick':''}" ${key?`data-eset="${esc(key+'='+(r.x??r.k))}" title="Click to filter"`:''}><span class="l" title="${esc(r.k)}">${esc(r.k)}</span><span class="t"><i style="width:${r.v*100/max}%;background:var(--teal)" ${tipA(r.k+': '+r.v+(suf||''))}></i></span><span class="v">${r.v}${suf||''}</span></div>`).join('')}
+function vEnrich(){const keys=fkeys('e').filter(k=>seesAll()||k!=='edept'||myDepts().length>1),base=enVisible();S._msAll=S._msAll||{};for(const k of keys)S._msAll['e.'+k]=optsFor('e',k,base).map(o=>o[0]);
+  const list=enFiltered(),f=anyF('e')||S.e.q,mon=todayStr().slice(0,7),cnt=countBy(list,e=>e.status||'');
+  const byKey=countBy(list,enKey),chN=Object.keys(byKey).length,multi=Object.values(byKey).filter(v=>v>1).length;
+  const doneM=list.filter(e=>e.status===EDONE&&(e.doneDate||'').startsWith(mon)).length,over=list.filter(enOverdue);
+  const card=(lab,v,sub,c,set)=>`<${set?`button type="button" data-eset="${esc(set)}"`:'div'} class="kc" style="--c:${c}"><span class="lab">${esc(lab)}</span><b>${v}</b><span class="mut sm">${esc(sub)}</span></${set?'button':'div'}>`;
+  const agg=(fn,lab,n)=>{const m={};for(const e of list)for(const x of [].concat(fn(e)))if(x!==''&&x!=null)(m[x]=m[x]||new Set()).add(e.id);return Object.entries(m).map(([x,s])=>({x,k:lab?lab(x):x,v:s.size})).sort((a,b)=>b.v-a.v).slice(0,n||10)};
+  const ms=[];for(let i=11;i>=0;i--)ms.push(shiftM(mon,-i));const trend=ms.map(m=>({k:fmtM(m),x:m,v:list.filter(e=>e.status===EDONE&&(e.doneDate||'').startsWith(m)).length})).filter((r,i,a)=>r.v||a.slice(0,i).some(x=>x.v));
+  const phaseRows=PHASES.map(ph=>({k:ph,x:ph,v:list.filter(e=>enPhases(e).includes(ph)).length})).filter(r=>r.v);
+  return `<div class="bar" style="justify-content:space-between"><div><h1>Chapter enrichment</h1><p class="mut sm" style="margin:4px 0 0">Work on chapters that already exist, often built by an earlier team: new content, more questions, a PLTC phase. ${list.length} enrichment${list.length===1?'':'s'} of ${chN} chapter${chN===1?'':'s'}${f?' · filtered':''}</p></div><div class="bar" style="margin:0">
+   ${canExport()?`<button type="button" data-act="exportEn">Export ${f?'shown ('+list.length+')':'all'} to Excel</button>`:''}${canEnrich()?'<button type="button" class="pri" data-act="newEn">New enrichment</button>':''}</div></div>
+  <div class="filters"><label style="flex:1 1 240px">Search<input type="search" id="eq" value="${esc(S.e.q)}" placeholder="Chapter, person, type, section, notes…"></label>${filterBar('e',base,keys)}${f?'<button type="button" data-act="clearE">Clear filters</button>':''}</div>
+  <div class="kp">${card('Enrichments',list.length,'in this view','var(--teal)')}${card('Not started',cnt['Not Started']||0,'planned','var(--untr)','estatus=Not Started')}${card('In progress',cnt['In Progress']||0,'being enriched now','var(--ontrack)','estatus=In Progress')}${card('Completed',cnt[EDONE]||0,'all time in view','var(--ontime)','estatus='+EDONE)}
+   ${card('Completed this month',doneM,fmtM(mon),'var(--deliv)')}${card('Overdue',over.length,'past the target date','var(--slipped)')}${card('Chapters enriched',chN,'distinct chapters','var(--late)')}${card('Enriched more than once',multi,'chapters','var(--atrisk)')}</div>
+  ${!base.length?`<div class="note sm" style="margin-top:14px">No enrichments yet. Open a chapter and use <b>Enrich this chapter</b>, or use <b>New enrichment</b>, which can also add a chapter that isn’t in the CRM yet.</div>`:''}
+  <div class="pgrid">
+   <div class="pc s4"><h3>By team member</h3>${ebars(agg(e=>e.byId,ownerName,12),'eby')}</div>
+   <div class="pc s4"><h3>By department</h3>${ebars(agg(e=>enInfo(e).dept),'edept')}</div>
+   <div class="pc s4"><h3>By type of enrichment</h3>${ebars(agg(e=>e.types||[]),'etype')}</div>
+   <div class="pc s4"><h3>By PLTC phase</h3><p class="mut sm">Enrichments that touch each phase</p>${ebars(phaseRows,'ephase')}</div>
+   <div class="pc s4"><h3>By school</h3>${ebars(agg(e=>enInfo(e).schools,schoolName),'eschool')}</div>
+   <div class="pc s4"><h3>By reason</h3>${ebars(agg(e=>e.reason),'ereason')}</div>
+   <div class="pc s4"><h3>By grade</h3>${ebars(agg(e=>enInfo(e).grade,x=>'Grade '+x),'egrade')}</div>
+   <div class="pc s4"><h3>By subject</h3>${ebars(agg(e=>enInfo(e).subject),'esubject')}</div>
+   <div class="pc s4"><h3>Completed per month</h3>${ebars(trend,'emonth')}</div>
+   <div class="pc s12"><h3>Enrichments</h3><div class="tw" style="max-height:520px"><table class="stack"><thead><tr><th>Start</th><th>Chapter</th><th>Grade</th><th>Subject</th><th>Schools</th><th>Enriched by</th><th>PLTC phases</th><th>Types</th><th>Status</th><th>Target</th><th>Notes</th></tr></thead><tbody>
+   ${list.length?list.slice(0,500).map(e=>{const i=enInfo(e);return `<tr class="click" data-eopen="${esc(e.id)}"><td style="white-space:nowrap">${fmtD(e.startDate||(e.createdAt||'').slice(0,10))}</td><td><b>${esc(i.chapter)}</b>${e.source==='new'?' <span class="badge" title="Added to the CRM from this enrichment">added</span>':''}${canEditEn(e)?'':' <span class="badge">view</span>'}</td><td>${esc(i.grade)}</td><td>${esc(i.subject)}</td><td>${esc(i.schools.length?schoolName(i.schools[0])+(i.schools.length>1?' +'+(i.schools.length-1):''):'')}</td><td>${esc(ownerName(e.byId))}</td><td class="sm">${esc(enPhaseText(e))}</td><td class="sm">${esc((e.types||[]).join(', '))}</td><td>${enPill(e.status)}</td><td style="white-space:nowrap${enOverdue(e)?';color:var(--red);font-weight:700':''}">${e.targetDate?fmtD(e.targetDate):''}</td><td class="sm" style="max-width:300px">${esc(e.notes||'')}</td></tr>`}).join('')
+   :`<tr><td colspan="11" class="empty">${base.length?'No enrichments match these filters.':'No enrichments yet.'}</td></tr>`}</tbody></table></div>${list.length>500?`<p class="mut sm">Showing 500 of ${list.length}. The export has all of them.</p>`:''}</div></div>`}
+function enHistory(chId){const a=enOf(chId).sort((x,y)=>(y.startDate||y.createdAt||'').localeCompare(x.startDate||x.createdAt||''));if(!a.length)return '';
+  return `<h3 style="margin:16px 0 8px">Enrichment history (${a.length})</h3><div class="tw" style="max-height:260px"><table class="stack"><thead><tr><th>Start</th><th>Enriched by</th><th>PLTC phases</th><th>Types</th><th>Status</th><th>Notes</th></tr></thead><tbody>${a.map(e=>`<tr class="click" data-eopen="${esc(e.id)}"><td style="white-space:nowrap">${fmtD(e.startDate||(e.createdAt||'').slice(0,10))}</td><td>${esc(ownerName(e.byId))}</td><td class="sm">${esc(enPhaseText(e))}</td><td class="sm">${esc((e.types||[]).join(', '))}</td><td>${enPill(e.status)}</td><td class="sm">${esc(e.notes||'')}</td></tr>`).join('')}</tbody></table></div>`}
+/* form */
+function blankEn(chId){return{byId:S.uid,source:'crm',chapterId:chId||'',chapter:'',grade:'',subject:'',schools:[],sections:[],types:[],reason:'',status:'In Progress',startDate:todayStr(),targetDate:'',doneDate:'',notes:'',custom:{}}}
+function openEn(id,chId){closePopAll();const e=id?S.en.find(x=>x.id===id):null;if(id&&!e)return;F=null;U=null;
+  E=e?{...blankEn(),...JSON.parse(JSON.stringify(e)),_prev:e}:blankEn(chId);if(!Array.isArray(E.schools))E.schools=[];E.custom=E.custom||{};
+  E._errs=[];E._sq='';E._cq='';E._del=false;$('#dlg').className='dlg wide';$('#dlg').style.maxWidth='';renderEn();$('#ov').classList.add('on')}
+function enPickList(q){q=(q||'').trim().toLowerCase();const rows=visible().filter(r=>!q||[r.chapter,gradeKey(r),subjOf(r),schoolsText(r),ownerName(r.ownerId)].join(' ').toLowerCase().includes(q)).sort((a,b)=>String(a.chapter).localeCompare(String(b.chapter))).slice(0,40);
+  return rows.map(r=>`<button type="button" class="pickrow" data-epick="${esc(r.id)}"><span>${esc(r.chapter)}</span><small class="mut">Grade ${esc(gradeKey(r))} · ${esc(subjOf(r))} · ${esc(ownerName(r.ownerId))}${schoolsOf(r).length?' · '+esc(schoolsText(r)):''} · ${esc(r.status||'')}</small></button>`).join('')||'<p class="mut sm">No chapters match. Switch to “Chapter not in the CRM yet” to add it.</p>'}
+function renderEn(){const prev=E._prev,ed=canEditEn(prev),dis=ed?'':'disabled',adm=isAdmin();const c=E.source==='crm'&&E.chapterId?chById(E.chapterId):null;
+  const cg=id=>cfgS('en',id),lab=id=>esc(cg(id).label)+(cg(id).required?' *':''),hl=id=>cg(id).help?`<span class="help">${esc(cg(id).help)}</span>`:'',show=id=>!cg(id).hidden;
+  const team=S.team.filter(m=>(m.active!==false&&m.role!=='uploader')||m.id===E.byId);
+  const grades=optsWithCurrent(allGrades(),E.grade),subs=optsWithCurrent(E.grade?subjectsFor(layOfGrade(E.grade)):uniq([...L('subjectsP'),...L('subjectsS')]),E.subject);
+  let src='';
+  if(E.source==='crm'){if(E.chapterId){const i=enInfo(E);src=`<div class="comp"><div style="grid-column:1/-1"><b>Chapter</b>${esc(i.chapter)}${c?'':' <span class="mut sm">(not visible to you or removed: details from the saved copy)</span>'}</div><div><b>Grade</b>${esc(i.grade)}</div><div><b>Subject</b>${esc(i.subject)}</div><div><b>Schools</b>${esc(i.schools.map(schoolName).join('; ')||'—')}</div><div><b>Owner</b>${esc(c?ownerName(c.ownerId):'—')}</div><div><b>Status</b>${esc(c?.status||'—')}</div><div><b>PLTC</b>${c?progCell(c):'—'}</div></div>${ed&&!prev?'<div class="bar"><button type="button" class="sm" data-eact="unpick">Pick a different chapter</button></div>':''}`}
+    else src=ed?`<label>Find the chapter *<input type="search" id="ecq" value="${esc(E._cq)}" placeholder="Search chapter, grade, subject, school or owner"></label><div class="upick" id="epickList">${enPickList(E._cq)}</div>`:'<p class="mut">No chapter picked.</p>'}
+  else{src=`<div class="note sm" style="margin-top:0">The chapter will be <b>added to the CRM</b> with status “${BUILT}”, owned by the person enriching it, and this enrichment will be linked to it.</div><div class="fg"><label style="grid-column:1/-1">Chapter name *<input name="e:chapter" value="${esc(E.chapter)}" ${dis}></label>
+     <label>Grade *<select name="e:grade" ${dis}>${opt('','Choose…',E.grade)}${grades.map(g=>opt(g,g,E.grade)).join('')}</select></label>
+     <label>Subject *<select name="e:subject" ${dis}>${opt('','Choose…',E.subject)}${subs.map(x=>opt(x,x,E.subject)).join('')}</select></label>
+     <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">Schools * <span class="mut" style="font-weight:400">· ${E.schools.length} selected</span></span>${schoolBox(!ed,E)}</div></div>`}
+  const cfs=scCustoms('en').filter(f=>!f.off);
+  $('#dlg').innerHTML=`<div class="bar" style="justify-content:space-between;margin-top:0"><h2>${prev?'Enrichment: '+esc(enInfo(E).chapter):'Enrich a chapter'}</h2><button type="button" data-fact="close">Close</button></div>
+  <form id="efrm" novalidate>
+  <fieldset><legend>${lab('chapter')}</legend>${prev?'':`<div class="seg">${[['crm','Existing chapter in the CRM'],['new','Chapter not in the CRM yet (add it)']].map(([v,l])=>`<button type="button" class="${E.source===v?'on':''}" data-esrc="${v}" ${dis}>${l}</button>`).join('')}</div>`}${hl('chapter')}${src}</fieldset>
+  <fieldset><legend>${lab('sections')}</legend>${hl('sections')}<p class="mut sm" style="margin-top:0">Tick every PLTC section you are adding to or improving. This doesn’t change the chapter’s own progress checklist.</p>
+   <div class="phases">${phaseGroups().map(([ph,ps])=>{const n=ps.filter(k=>E.sections.includes(k)).length;return `<div class="phase"><div class="phh"><b>${esc(ph.toUpperCase())}</b><span class="mut sm">${n}/${ps.length}</span>${ed?`<button type="button" class="sm" data-ephase="${esc(ph)}">${n===ps.length?'Untick all':'Tick all'}</button>`:''}</div>${ps.map(k=>`<label class="chk"><input type="checkbox" data-esec="${esc(k)}" ${E.sections.includes(k)?'checked':''} ${dis}> ${esc(k)}</label>`).join('')}</div>`}).join('')}</div></fieldset>
+  <fieldset><legend>Details</legend><div class="fg">
+   <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">${lab('types')}</span>${hl('types')}<div class="parts">${optsWithCurrent(L('etypes'),'').concat(E.types.filter(x=>!L('etypes').includes(x))).map(t=>`<label class="chk"><input type="checkbox" data-etype value="${esc(t)}" ${E.types.includes(t)?'checked':''} ${dis}> ${esc(t)}</label>`).join('')}</div></div>
+   <label>${lab('reason')}<select name="e:reason" ${dis}>${opt('','Choose…',E.reason)}${optsWithCurrent(L('ereasons'),E.reason).map(x=>opt(x,x,E.reason)).join('')}</select>${hl('reason')}</label>
+   <label>${lab('byId')}<select name="e:byId" ${ed&&adm?'':'disabled'}>${team.map(m=>opt(m.id,m.name,E.byId)).join('')}${S.tById[E.byId]?'':opt(E.byId,E.byId||'—',E.byId)}</select>${adm?hl('byId'):'<span class="help">You log enrichments as yourself.</span>'}</label>
+   <div style="grid-column:1/-1"><span class="msl" style="font-size:13px">${lab('status')}</span><div class="seg">${EST.map(x=>`<button type="button" class="${E.status===x?'on':''}" data-est="${x}" ${dis}>${x}</button>`).join('')}</div></div>
+   ${show('startDate')?`<label>${lab('startDate')}<input type="date" name="e:startDate" value="${esc(E.startDate)}" ${dis}>${hl('startDate')}</label>`:''}
+   ${show('targetDate')?`<label>${lab('targetDate')}<input type="date" name="e:targetDate" value="${esc(E.targetDate)}" ${dis}>${hl('targetDate')}</label>`:''}
+   ${show('doneDate')?`<label>${lab('doneDate')}${E.status===EDONE?'':' <span class="mut" style="font-weight:400">(set when Completed)</span>'}<input type="date" name="e:doneDate" value="${esc(E.doneDate)}" ${E.status===EDONE?dis:'disabled'}>${hl('doneDate')}</label>`:''}
+   <label style="grid-column:1/-1">${lab('notes')} <span class="mut" style="font-weight:400">: what was updated, and why</span><textarea name="e:notes" rows="3" ${dis}>${esc(E.notes)}</textarea>${hl('notes')}</label>
+  </div></fieldset>
+  ${cfs.length?`<fieldset><legend>Additional details</legend><div class="fg">${cfs.map(f=>cfInput(f,dis,E,'ecf')).join('')}</div></fieldset>`:''}
+  ${E._errs.length?`<div class="errs" style="margin-top:12px">${E._errs.map(esc).join('<br>')}</div>`:''}
+  <div class="foot">${prev&&adm&&S.canWrite?(E._del?'<button type="button" class="dan" data-eact="delYes">Confirm delete</button><button type="button" data-eact="delNo">Keep it</button>':'<button type="button" class="dan" data-eact="del">Delete</button>'):''}
+   ${E.chapterId&&chById(E.chapterId)?`<button type="button" data-eact="openCh">Open the chapter</button>`:''}<span class="grow"></span>
+   <button type="button" data-fact="close">${ed?'Cancel':'Close'}</button>${ed?'<button class="pri" type="submit">Save enrichment</button>':''}</div>
+  ${!ed?'<p class="mut sm">Only the person who logged this enrichment, or an admin, can edit it.</p>':''}</form>`}
+const missCustom=(sc,X)=>scCustoms(sc).filter(f=>!f.off&&f.required).filter(f=>{const v=(X.custom||{})[f.id];return v===undefined||v===''||(Array.isArray(v)&&!v.length)||(f.type==='checkbox'&&!v)}).map(f=>f.label+' is required.');
+function setCustomVal(X,sc,t){const id=t.name.slice(t.name.indexOf(':')+1),f=scCustoms(sc).find(x=>x.id===id);X.custom=X.custom||{};
+  if(f?.type==='multi'){const cur=new Set(X.custom[id]||[]);t.checked?cur.add(t.value):cur.delete(t.value);X.custom[id]=[...cur]}else if(f?.type==='checkbox')X.custom[id]=t.checked;else if(f?.type==='number')X.custom[id]=t.value===''?'':Number(t.value);else X.custom[id]=t.value}
+function validateEn(){const e=[],cg=id=>cfgS('en',id);if(!E.byId)e.push('Pick who is enriching it.');
+  if(E.source==='crm'){if(!E.chapterId)e.push('Pick the chapter, or switch to “Chapter not in the CRM yet”.')}
+  else{if(!String(E.chapter||'').trim())e.push('Type the chapter name.');if(!E.grade)e.push('Pick a grade.');if(!E.subject)e.push('Pick a subject.');if(!E.schools.length)e.push('Pick at least one school.');
+    if(E.chapter&&E.grade&&E.subject){const k=E.grade+'|'+norm(E.subject)+'|'+norm(E.chapter);const dup=S.ch.find(r=>chKey(r)===k);if(dup)e.push(`“${dup.chapter}” (Grade ${gradeKey(dup)}, ${subjOf(dup)}) is already in the CRM. Switch to “Existing chapter in the CRM” and pick it.`)}}
+  if(!E.sections.length)e.push('Tick at least one PLTC section that is being enriched.');if(!E.types.length)e.push('Tick at least one type of enrichment.');if(!E.reason)e.push('Pick the reason.');if(!EST.includes(E.status))e.push('Pick a status.');
+  if(!String(E.notes||'').trim())e.push('Notes are required: what was updated, and why.');
+  for(const id of ['startDate','targetDate','doneDate'])if(cg(id).required&&!cg(id).hidden&&!E[id]&&!(id==='doneDate'&&E.status!==EDONE))e.push(cg(id).label+' is required.');
+  if(E.startDate&&E.targetDate&&E.targetDate<E.startDate)e.push('The target date is before the start date.');
+  return [...e,...missCustom('en',E)]}
+async function saveEn(){E._errs=validateEn();if(E._errs.length){renderEn();return}const prev=E._prev,now=new Date().toISOString(),today=todayStr();
+  const btn=$('#efrm button[type=submit]');if(btn){btn.disabled=true;btn.textContent='Saving…'}
+  try{let chapterId=E.chapterId,snap;
+    if(!prev&&E.source==='new'){const P=layOfGrade(E.grade)==='Primary';const rec={layout:P?'Primary':'Secondary',chapter:String(E.chapter).trim(),schools:[...E.schools],gradePrimary:P?E.grade:'',grade:P?'':E.grade,subject:P?E.subject:'',subjectsSecondary:P?'':E.subject,ownerId:E.byId,status:BUILT,startDate:'',ebDeadline:'',deadlineMonth:'',progress:{},progressBy:{},endDate:'',quadrant:'',partialReason:'',selfReview:false,reviewOutcome:'',selfReviewDate:'',notes:'Built earlier. Added to the CRM for enrichment on '+fmtD(today)+'.',custom:{}};
+      Object.assign(rec,{dept:dept(rec),createdAt:now,createdBy:S.uid||'',createdByM:S.uid||'',updatedAt:now,updatedBy:S.uid||''});const nr=await S.db.collection('chapters').add(rec);chapterId=nr.id;snap=enSnap({...rec,id:nr.id})}
+    else{const c=chById(chapterId);snap=c?enSnap(c):{chapter:E.chapter||'',grade:E.grade||'',layout:E.layout||'',subject:E.subject||'',schools:E.schools||[],dept:E.dept||''}}
+    const cf={};for(const f of scCustoms('en'))if(E.custom&&E.custom[f.id]!==undefined&&E.custom[f.id]!=='')cf[f.id]=E.custom[f.id];
+    const doc={byId:E.byId,source:prev?(prev.source||'crm'):E.source,chapterId,...snap,sections:phaseGroups().flatMap(([,ps])=>ps).filter(k=>E.sections.includes(k)).concat(E.sections.filter(k=>!parts().includes(k))),types:[...E.types],reason:E.reason,status:E.status,startDate:E.startDate||'',targetDate:E.targetDate||'',doneDate:E.status===EDONE?(E.doneDate||today):'',notes:String(E.notes).trim(),custom:cf,
+      createdAt:prev?.createdAt||now,createdBy:prev?.createdBy||S.uid||'',updatedAt:now,updatedBy:S.uid||''};
+    if(prev)await S.db.doc('enrichments/'+prev.id).set(doc);else await S.db.collection('enrichments').add(doc);
+    const wasNew=!prev&&E.source==='new';closeOv();toast(prev?'Enrichment saved':(wasNew?'Chapter added to the CRM and enrichment logged':'Enrichment logged'))}
+  catch(x){E._errs=[errMsg(x)];renderEn()}}
+async function delEn(){const e=E._prev;try{await S.db.doc('enrichments/'+e.id).delete();closeOv();const{id,...b}=e;toast('Enrichment deleted',async()=>{await S.db.doc('enrichments/'+id).set(b);toast('Restored')})}catch(x){E._errs=[errMsg(x)];renderEn()}}
+const ENH=()=>['Enrichment ID','Chapter record ID','Chapter','Grade','Subject','Department','Schools','Enriched by','Status','Start date','Target date','Done date','Overdue','PLTC phases','PLTC sections','Types of enrichment','Reason','Notes','Added to the CRM from enrichment',...scCustoms('en').filter(f=>!f.off).map(f=>f.label)];
+function enAoa(rows){const cf=scCustoms('en').filter(f=>!f.off);return [ENH(),...rows.map(e=>{const i=enInfo(e);return [e.id||'',e.chapterId||'',i.chapter,i.grade,i.subject,i.dept,i.schools.map(schoolName).join('; '),ownerName(e.byId),e.status||'',e.startDate||'',e.targetDate||'',e.doneDate||'',enOverdue(e)?'Yes':'',enPhases(e).join('; '),(e.sections||[]).join('; '),(e.types||[]).join('; '),e.reason||'',e.notes||'',e.source==='new'?'Yes':'',...cf.map(f=>cfText(f,(e.custom||{})[f.id]))]})]}
+function exportEn(rows){if(!canExport()){toast('Export is for admins and EB Heads.');return}saveXlsx(`EduBrisk_CRM_Enrichment_${todayStr()}.xlsx`,[['Enrichment',enAoa(rows),ENH().map(h=>Math.min(40,Math.max(10,h.length+2)))]])}
 
 /* ================= events ================= */
 const view=$('#view'),ov=$('#ov'),tip=$('#tip');
@@ -1124,6 +1298,7 @@ view.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q'){S.f.q=t.value;saveF();const l=chFiltered();$('#rows').innerHTML=rowsHTML(l);$('#count').textContent=countText(l);return}
   if(t.id==='msq'){S.msq=t.value;render();return}
   if(t.id==='uq'){S.u.q=t.value;saveF();render();return}
+  if(t.id==='eq'){S.e.q=t.value;saveF();render();return}
   if(t.dataset.lrow!=null){S.le.rows[+t.dataset.lrow].v=t.value;return}});
 view.addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.msall){const[g,k]=t.dataset.msall.split('.');S[g][k]=t.checked?[]:['__none__'];saveF();render();return}
@@ -1146,6 +1321,8 @@ view.addEventListener('click',async e=>{const t=e.target;
   if(t.closest('input[type=checkbox]')||t.closest('.msp'))return;
   const dd=t.closest('[data-dd]');if(dd){openPop(dd,e.clientX,e.clientY);return}
   const bk=t.closest('[data-backup]');if(bk){downloadBackup(bk.dataset.backup);return}
+  const fs_=t.closest('[data-fscope]');if(fs_){S.fscope=fs_.dataset.fscope;render();return}
+  const ex_=t.closest('[data-eopen],[data-eset]');if(ex_){if(ex_.dataset.eopen){openEn(ex_.dataset.eopen);return}let v=ex_.dataset.eset;const i=v.indexOf('=');S.e[v.slice(0,i)]=[v.slice(i+1)];saveF();render();return}
   const ux=t.closest('[data-uopen]');if(ux){
     if(ux.dataset.uopen){openUp(ux.dataset.uopen);return}}
   const a=t.closest('[data-act],[data-act2],[data-open],[data-member],[data-setup],[data-list],[data-fedit],[data-fmove],[data-lmove],[data-ldel],[data-gdel],[data-sdel]');if(!a)return;
@@ -1154,15 +1331,19 @@ view.addEventListener('click',async e=>{const t=e.target;
   if(a.dataset.setup){S.setup=a.dataset.setup;render();return}
   if(a.dataset.list){S.le={k:a.dataset.list};render();return}
   if(a.dataset.fedit){openField(a.dataset.fedit);return}
-  if(a.dataset.fmove){const[i,d]=a.dataset.fmove.split('.').map(Number);const l=[...customs()];const j=i+d;[l[i],l[j]]=[l[j],l[i]];try{await saveFieldsDoc({core:S.fc.core,custom:l})}catch(err){toast(errMsg(err))}return}
+  if(a.dataset.fmove){const sc=S.fscope||'ch';const[i,d]=a.dataset.fmove.split('.').map(Number);const l=[...scCustoms(sc)];const j=i+d;[l[i],l[j]]=[l[j],l[i]];try{await saveFieldsDoc({[FSC[sc].uk]:l})}catch(err){toast(errMsg(err))}return}
   if(a.dataset.lmove){const[i,d]=a.dataset.lmove.split('.').map(Number);const r=S.le.rows;[r[i],r[i+d]]=[r[i+d],r[i]];render();return}
   if(a.dataset.ldel){S.le.rows.splice(+a.dataset.ldel,1);render();return}
   if(a.dataset.gdel){const id=a.dataset.gdel;try{for(const s of S.schools.filter(s=>s.groupId===id))await S.db.doc('schools/'+s.id).update({groupId:''});await S.db.doc('groups/'+id).delete();toast('Group deleted; its schools are now ungrouped')}catch(err){toast(errMsg(err))}return}
   if(a.dataset.sdel){try{await S.db.doc('schools/'+a.dataset.sdel).delete();toast('School removed')}catch(err){toast(errMsg(err))}return}
   const act=a.dataset.act||a.dataset.act2;
-  if(act==='new')openForm(null);
+  if(act==='viewAsOff')setViewAs(null);
+  else if(act==='new')openForm(null);
   else if(act==='tplBoth')downloadTemplate();
   else if(act==='qup')openUp(null);
+  else if(act==='newEn')openEn(null);
+  else if(act==='exportEn')exportEn(enFiltered());
+  else if(act==='clearE'){S.e={q:''};saveF();render()}
   else if(act==='exportUp')exportUploads(upFiltered());
   else if(act==='clearU'){S.u={q:''};saveF();render()}
   else if(act==='upMine'){S.upMine=!S.upMine;render()}
@@ -1179,7 +1360,7 @@ view.addEventListener('click',async e=>{const t=e.target;
     const gone=S.ch.filter(r=>S.sel.has(r.id));for(const r of gone){try{await S.db.doc('chapters/'+r.id).delete()}catch(err){}}S.sel.clear();render();
     toast(gone.length+' deleted',async()=>{for(const r of gone){const{id,...b}=r;await S.db.doc('chapters/'+id).set(b)}toast('Restored')})}
   else if(act==='saveCore'){const core={};view.querySelectorAll('[data-core]').forEach(i=>{const[id,k]=i.dataset.core.split('.');core[id]=core[id]||{};if(i.type==='checkbox'){if(!i.disabled)core[id][k]=i.checked}else if(i.value.trim())core[id][k]=i.value.trim()});
-    try{await saveFieldsDoc({core,custom:customs()});toast('Built-in fields saved')}catch(err){toast(errMsg(err))}}
+    try{await saveFieldsDoc({[FSC[S.fscope||'ch'].ck]:core});toast('Built-in fields saved')}catch(err){toast(errMsg(err))}}
   else if(act==='backupNow'){a.disabled=true;a.textContent='Backing up…';await makeBackup(true);S.backups=null;render()}
   else if(act==='addListRow'){S.le.rows.push({v:'',orig:'',off:false,ph:S.le.rows[S.le.rows.length-1]?.ph||'Prepare'});render();setTimeout(()=>{const ins=view.querySelectorAll('[data-lrow]');ins[ins.length-1]?.focus()},0)}
   else if(act==='resetList'){S.le.rows=null;render()}
@@ -1194,14 +1375,24 @@ ov.addEventListener('click',async e=>{if(e.target===ov){if(!S.bulk?.busy)closeOv
   const op=t.closest('[data-open]');if(op&&S.dd){openForm(op.dataset.open);return}
   const phb=t.closest('[data-phase]');if(phb&&F){const ps=phaseGroups().find(x=>x[0]===phb.dataset.phase)?.[1]||[];const all=ps.every(k=>F.progress[k]);F.progress={...F.progress};F.progressBy={...(F.progressBy||{})};ps.forEach(k=>{if(all){delete F.progress[k];delete F.progressBy[k]}else if(!F.progress[k]){F.progress[k]=true;F.progressBy[k]={by:S.uid,at:todayStr()}}});if(canEditRec(F._prev))syncStatus();renderForm();return}
   const lb=t.closest('[data-lay]');if(lb&&F){F.layout=lb.dataset.lay;if(!gradesFor(F.layout).includes(F.g))F.g='';if(!subjectsFor(F.layout).includes(F.s))F.s='';renderForm();return}
-  const sg=t.closest('[data-sgroup]');if(sg&&(F||U)){const X=F||U;const m=S.schools.filter(s=>s.groupId===sg.dataset.sgroup&&(s.active!==false||X.schools.includes(s.id))).map(s=>s.id);const all=m.every(id=>X.schools.includes(id));X.schools=all?X.schools.filter(id=>!m.includes(id)):uniq([...X.schools,...m]);F?renderForm():renderUp();return}
-  if(U){const b=t.closest('[data-usrc],[data-upick],[data-uact],[data-ldelq]');if(b){if(b.disabled)return;
+  const eo=t.closest('[data-eopen]');if(eo&&F){openEn(eo.dataset.eopen);return}
+  const sg=t.closest('[data-sgroup]');if(sg&&(F||U||E)){const X=F||U||E;const m=S.schools.filter(s=>s.groupId===sg.dataset.sgroup&&(s.active!==false||X.schools.includes(s.id))).map(s=>s.id);const all=m.every(id=>X.schools.includes(id));X.schools=all?X.schools.filter(id=>!m.includes(id)):uniq([...X.schools,...m]);F?renderForm():U?renderUp():renderEn();return}
+  if(E){const b=t.closest('[data-esrc],[data-epick],[data-eact],[data-est],[data-ephase]');if(b){if(b.disabled)return;
+    if(b.dataset.esrc){E.source=b.dataset.esrc;E._errs=[];renderEn();return}
+    if(b.dataset.epick){E.chapterId=b.dataset.epick;E._errs=[];renderEn();return}
+    if(b.dataset.est){E.status=b.dataset.est;if(E.status===EDONE&&!E.doneDate)E.doneDate=todayStr();if(E.status!==EDONE)E.doneDate='';renderEn();return}
+    if(b.dataset.ephase){const ps=phaseGroups().find(x=>x[0]===b.dataset.ephase)?.[1]||[];const all=ps.every(k=>E.sections.includes(k));E.sections=all?E.sections.filter(k=>!ps.includes(k)):uniq([...E.sections,...ps]);renderEn();return}
+    const a=b.dataset.eact;if(a==='unpick'){E.chapterId='';E._cq='';renderEn();setTimeout(()=>$('#ecq')?.focus(),0);return}
+    if(a==='del'){E._del=true;renderEn();return}if(a==='delNo'){E._del=false;renderEn();return}if(a==='delYes'){await delEn();return}
+    if(a==='openCh'){const id=E.chapterId;openForm(id);return}}}
+  if(U){const b=t.closest('[data-usrc],[data-upick],[data-uact],[data-ldelq],[data-gdel]');if(b){if(b.disabled)return;
+    if(b.dataset.gdel!=null){U.groups.splice(+b.dataset.gdel,1);renderUp();return}
     if(b.dataset.usrc){if(U.source!==b.dataset.usrc&&b.dataset.usrc==='new'&&U.chapterId&&!U.chapter){const i=uInfo(U);U.chapter=i.chapter;U.grade=i.grade;U.subject=i.subject;U.schools=[...i.schools]}U.source=b.dataset.usrc;U._errs=[];renderUp();return}
     if(b.dataset.upick){U.chapterId=b.dataset.upick;U._errs=[];renderUp();return}
     if(b.dataset.ldelq!=null){U.lines.splice(+b.dataset.ldelq,1);renderUp();return}
     const a=b.dataset.uact;
     if(a.startsWith('st:')){U.status=a.slice(3);renderUp();return}
-    if(a==='addLine'){U.lines.push({section:U.lines[U.lines.length-1]?.section||'',type:'',count:''});renderUp();return}
+    if(a==='addGroup'){U.groups.push({section:'',counts:{}});renderUp();return}
     if(a==='unpick'){U.chapterId='';U._cq='';renderUp();setTimeout(()=>$('#ucq')?.focus(),0);return}
     if(a==='del'){U._del=true;renderUp();return}if(a==='delNo'){U._del=false;renderUp();return}
     if(a==='delYes'){await delUp();return}
@@ -1214,12 +1405,13 @@ ov.addEventListener('click',async e=>{if(e.target===ov){if(!S.bulk?.busy)closeOv
   else if(act==='del'){F._del=true;renderForm()}else if(act==='delNo'){F._del=false;renderForm()}
   else if(act==='delYes'){const r=F._prev;try{await S.db.doc('chapters/'+r.id).delete();closeOv();const{id,...b}=r;toast('Chapter deleted',async()=>{await S.db.doc('chapters/'+id).set(b);toast('Restored')})}catch(err){F._errs=[errMsg(err)];renderForm()}}
   else if(act==='clone'){const id=F._prev.id;openForm(id,true)}
-  else if(act==='clearSchools'){if(F){F.schools=[];renderForm()}else if(U){U.schools=[];renderUp()}}
+  else if(act==='clearSchools'){if(F){F.schools=[];renderForm()}else if(U){U.schools=[];renderUp()}else if(E){E.schools=[];renderEn()}}
+  else if(act==='enrichCh'){const id=F._prev.id;openEn(null,id)}
   else if(act==='qupCh'){const id=F._prev.id;openUp(null,id)}
-  else if(act==='exportDD'){exportRows(S.dd.rows,'Chapters_'+slug(S.dd.title))}
+  else if(act==='exportDD'){exportRows(S.dd.rows.flatMap(r=>r._ids?r._ids.map(id=>S.ch.find(c=>c.id===id)).filter(Boolean):[r]),'Chapters_'+slug(S.dd.title))}
   else if(act==='addOpt'){readFieldForm();FE.options.push({id:rid('o_'),label:''});renderField();setTimeout(()=>{const ins=$('#dlg').querySelectorAll('[data-fopt]');ins[ins.length-1]?.focus()},0)}
   else if(act==='retireF'){readFieldForm();FE.off=true;await saveField()}else if(act==='restoreF'){readFieldForm();FE.off=false;await saveField()}
-  else if(act==='delF'){if(!FE._sure){FE._sure=true;readFieldForm();renderField();return}try{await saveFieldsDoc({core:S.fc.core,custom:customs().filter(f=>f.id!==FE.id)});closeOv();toast('Field deleted')}catch(err){toast(errMsg(err))}}
+  else if(act==='delF'){if(!FE._sure){FE._sure=true;readFieldForm();renderField();return}try{await saveFieldsDoc({[FSC[FE._sc].uk]:scCustoms(FE._sc).filter(f=>f.id!==FE.id)});closeOv();toast('Field deleted')}catch(err){toast(errMsg(err))}}
   else if(act==='rmMember'){M._rm=true;renderMember()}
   else if(act==='rmNo'){M._rm=false;renderMember()}
   else if(act==='rmYes'){const id=M.id,own=S.ch.filter(r=>r.ownerId===id);const to=$('#rmTo')?.value||'';
@@ -1232,7 +1424,12 @@ ov.addEventListener('click',async e=>{if(e.target===ov){if(!S.bulk?.busy)closeOv
   else if(act==='tpl')downloadTemplate();
   else if(act==='runBulk')runBulk()});
 ov.addEventListener('input',e=>{const t=e.target;if(t.id==='pickQ'){$('#pickList').innerHTML=pickList(t.value);return}
-  if(t.id==='sq'&&(F||U)){const X=F||U;X._sq=t.value;const ss=t.selectionStart;F?renderForm():renderUp();const n=$('#sq');n.focus();try{n.setSelectionRange(ss,ss)}catch(err){}return}
+  if(t.id==='sq'&&(F||U||E)){const X=F||U||E;X._sq=t.value;const ss=t.selectionStart;F?renderForm():U?renderUp():renderEn();const n=$('#sq');n.focus();try{n.setSelectionRange(ss,ss)}catch(err){}return}
+  if(t.id==='ecq'&&E){E._cq=t.value;$('#epickList').innerHTML=enPickList(t.value);return}
+  if(E&&t.name?.startsWith('ecf:')){setCustomVal(E,'en',t);return}
+  if(U&&t.name?.startsWith('ucf:')){setCustomVal(U,'up',t);return}
+  if(E&&t.name&&t.name.startsWith('e:')){if(t.tagName==='SELECT'||t.type==='date')return;E[t.name.slice(2)]=t.value;return}
+  if(U&&t.dataset.gcount!=null){U.groups[+t.dataset.gcount].counts[t.dataset.ty]=t.value;$('#utot').textContent=grpTotal();return}
   if(t.id==='ucq'&&U){U._cq=t.value;$('#upickList').innerHTML=upPickList(t.value);return}
   if(U&&t.dataset.lcount!=null){U.lines[+t.dataset.lcount].count=t.value;$('#utot').textContent=uTotal(U.lines);return}
   if(U&&t.name&&t.name.startsWith('u:')){if(t.tagName==='SELECT'||t.type==='date')return;U[t.name.slice(2)]=t.value;return}
@@ -1244,19 +1441,27 @@ ov.addEventListener('input',e=>{const t=e.target;if(t.id==='pickQ'){$('#pickList
   if(t.name==='status')syncStatus();if(t.name==='selfReview'||t.name==='status'||t.name==='quadrant'){F._errs=[];renderForm();$('#dlg [name='+t.name+']')?.focus()}else{const p=$('#prev');if(p)p.innerHTML=formPreview()}});
 ov.addEventListener('change',e=>{const t=e.target;
   if(t.id==='bulkFile'&&t.files[0]){readBulk(t.files[0]);return}
-  if(U&&!t.dataset.school){if(t.dataset.lsec!=null){U.lines[+t.dataset.lsec].section=t.value;return}if(t.dataset.ltype!=null){U.lines[+t.dataset.ltype].type=t.value;return}
+  if(E&&!t.dataset.school){if(t.dataset.esec!=null){const k=t.dataset.esec;E.sections=t.checked?uniq([...E.sections,k]):E.sections.filter(x=>x!==k);renderEn();return}
+    if(t.dataset.etype!=null){const k=t.value;E.types=t.checked?uniq([...E.types,k]):E.types.filter(x=>x!==k);return}
+    if(t.name?.startsWith('ecf:')){setCustomVal(E,'en',t);return}
+    if(t.name&&t.name.startsWith('e:')){const k=t.name.slice(2);E[k]=t.value;if(k==='grade'){if(E.subject&&!subjectsFor(layOfGrade(E.grade)).includes(E.subject))E.subject='';renderEn()}return}}
+  if(U&&!t.dataset.school){if(t.dataset.gsec!=null){U.groups[+t.dataset.gsec].section=t.value;return}
+    if(t.dataset.gtype!=null){const g=U.groups[+t.dataset.gtype],ty=t.value;if(t.checked)g.counts={...g.counts,[ty]:''};else{const c={...g.counts};delete c[ty];g.counts=c}renderUp();if(t.checked)setTimeout(()=>$(`#dlg [data-gcount="${t.dataset.gtype}"][data-ty="${CSS.escape(ty)}"]`)?.focus(),0);return}
+    if(t.name?.startsWith('ucf:')){setCustomVal(U,'up',t);return}
+if(t.dataset.lsec!=null){U.lines[+t.dataset.lsec].section=t.value;return}if(t.dataset.ltype!=null){U.lines[+t.dataset.ltype].type=t.value;return}
     if(t.name&&t.name.startsWith('u:')){const k=t.name.slice(2);U[k]=t.value;if(k==='grade'){if(U.subject&&!subjectsFor(layOfGrade(U.grade)).includes(U.subject))U.subject='';renderUp()}else if(k==='subject'||k==='byId'||k==='textbook')renderUp();return}}
   if(t.closest('#ffrm')){if(t.name==='type'){readFieldForm();if(['dropdown','multi'].includes(FE.type)&&!FE.options.length)FE.options=[{id:rid('o_'),label:''}];renderField()}return}
-  if(t.dataset.school&&(F||U)){const X=F||U;t.checked?X.schools=uniq([...X.schools,t.dataset.school]):X.schools=X.schools.filter(x=>x!==t.dataset.school);F?renderForm():renderUp();const el=$(`#dlg [data-school="${CSS.escape(t.dataset.school)}"]`);el&&el.focus();return}
+  if(t.dataset.school&&(F||U||E)){const X=F||U||E;t.checked?X.schools=uniq([...X.schools,t.dataset.school]):X.schools=X.schools.filter(x=>x!==t.dataset.school);F?renderForm():U?renderUp():renderEn();const el=$(`#dlg [data-school="${CSS.escape(t.dataset.school)}"]`);el&&el.focus();return}
   if(!F||!t.name||t.closest('#mfrm'))return;
   if(t.name.startsWith('cf:')){if(t.tagName==='SELECT'||t.type==='date'){F.custom[t.name.slice(3)]=t.value}return}
   if(t.name==='ownerId'){F.ownerId=t.value;const lay=layoutForOwner(t.value);if(lay&&lay!==F.layout){F._layNote=!!(F.g||F.s);F.layout=lay;F.g='';F.s=''}renderForm();return}
   if(t.tagName==='SELECT'||t.type==='date'){F[t.name]=t.value;if(t.name==='status'){syncStatus();F._errs=[];renderForm();$('#dlg [name=status]')?.focus();return}
     if(t.name==='ebDeadline'&&t.value&&!F.deadlineMonth){F.deadlineMonth=t.value.slice(0,7);const sel=$('#dlg [name=deadlineMonth]');if(sel){if(![...sel.options].some(o=>o.value===F.deadlineMonth))sel.insertAdjacentHTML('beforeend',opt(F.deadlineMonth,fmtM(F.deadlineMonth),''));sel.value=F.deadlineMonth}}
     const p=$('#prev');if(p)p.innerHTML=formPreview()}});
-ov.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ufrm')saveUp();else if(e.target.id==='frm')saveForm();else if(e.target.id==='mfrm')saveMember();else if(e.target.id==='ffrm')saveField()});
+ov.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ufrm')saveUp();else if(e.target.id==='efrm')saveEn();else if(e.target.id==='frm')saveForm();else if(e.target.id==='mfrm')saveMember();else if(e.target.id==='ffrm')saveField()});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(pop.style.display==='block'){closePop();return}if(S.openMs){S.openMs=null;render();return}if(ov.classList.contains('on')&&!S.bulk?.busy)closeOv()});
 $('#meBtn').addEventListener('click',()=>{if(S.user)openProfile()});
+$('#viewAs').addEventListener('change',e=>setViewAs(e.target.value));
 
 /* ================= theme ================= */
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -1309,8 +1514,8 @@ $('#login').addEventListener('click',async e=>{const b=e.target.closest('[data-l
 let unsubs=[];const stopAll=()=>{unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[]};
 loginScreen('busy','Loading the EduBrisk CRM…');
 setTimeout(()=>{if(!S.B){const c=$('#lcard');c.innerHTML=`${LOGO_IMG()}<h1>Can’t reach the sign-in service</h1><p class="lead">The EduBrisk CRM couldn’t load Google sign-in. Check your internet connection or VPN, then reload the page.</p><button type="button" class="gbtn" onclick="location.reload()">Reload</button>`}},12000);
-window.ebStart=B=>{S.B=B;S.db=B.db;loginScreen('busy');
-  B.onAuth(async u=>{stopAll();Object.assign(S,{user:u,uid:u?u.email:null,me:null,team:[],tById:{},ch:[],up:[],qc:{},loaded:{team:false,ch:false,up:false},err:''});
+window.ebStart=B=>{S.B=B;S.db=guardDb(B.db);loginScreen('busy');
+  B.onAuth(async u=>{stopAll();Object.assign(S,{user:u,uid:u?u.email:null,me:null,team:[],tById:{},ch:[],up:[],qc:{},en:[],loaded:{team:false,ch:false,up:false,en:false},err:''});
     if(!u){loginScreen('in');return}
     if(!/@edubrisk\.com$/i.test(u.email)){await B.signOut();loginScreen('in','Please sign in with your @edubrisk.com account. '+u.email+' isn’t an EduBrisk account.');return}
     loginScreen('busy');
@@ -1319,11 +1524,11 @@ window.ebStart=B=>{S.B=B;S.db=B.db;loginScreen('busy');
       if(BOOTSTRAPS.includes(u.email)){let empty=true;try{const t=await S.db.collection('team').limit(1).get();empty=t.empty}catch(e){}if(empty){loginScreen('seed');return}}
       loginScreen('denied',u.email);return}
     S.me={id:u.email,...meSnap.data()};startApp()})};
-function startApp(){const db=S.db;S.editor=role()==='admin';S.canWrite=role()!=='ebhead';document.body.classList.remove('out');
+function startApp(){const db=S.db;S.realUid=S.uid;S.realMe=S.me;S.viewAs=null;S.editor=role()==='admin';S.canWrite=true;document.body.classList.remove('out');
   const slowT=setTimeout(()=>{S.slow=true;render()},10000);
   const fail=e=>{clearTimeout(slowT);S.err=e?.code==='permission-denied'?'You don’t have access to some of this data.':'The database stopped answering. Reload the page to reconnect.';render()};
   const reroute=()=>{const h=location.hash.slice(1);if(navItems().map(x=>x[0]).includes(h))S.route=h};reroute();
-  unsubs.push(db.collection('team').onSnapshot(s=>{S.team=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));S.tById=Object.fromEntries(S.team.map(m=>[m.id,m]));const me=S.tById[S.uid];if(me)S.me=me;S.editor=role()==='admin';S.canWrite=role()!=='ebhead';S.loaded.team=true;clearTimeout(slowT);reroute();render()},fail));
+  unsubs.push(db.collection('team').onSnapshot(s=>{S.team=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));S.tById=Object.fromEntries(S.team.map(m=>[m.id,m]));const me=S.tById[S.uid];if(me)S.me=me;S.editor=role()==='admin'&&!S.viewAs;S.canWrite=true;S.loaded.team=true;clearTimeout(slowT);reroute();render()},fail));
   // chapters: everything for admins and EB Heads; department + own chapters for members (matches the security rules)
   const parts_={};const merge=()=>{const m=new Map();for(const k in parts_)for(const r of parts_[k])m.set(r.id,r);S.ch=[...m.values()];S.loaded.ch=true;for(const id of [...S.sel])if(!S.ch.some(c=>c.id===id))S.sel.delete(id);if(S.dd)S.dd.rows=S.dd.rows.map(r=>S.ch.find(c=>c.id===r.id)||r);render()};
   const onCh=k=>s=>{parts_[k]=s.docs.map(d=>({id:d.id,...d.data()}));merge();
@@ -1332,11 +1537,15 @@ function startApp(){const db=S.db;S.editor=role()==='admin';S.canWrite=role()!==
   else{const ds=S.me.depts&&S.me.depts.length?S.me.depts:myDepts();for(const d of ds)unsubs.push(db.collection('chapters').where('dept','==',d).onSnapshot(onCh('d:'+d),fail));
     unsubs.push(db.collection('chapters').where('ownerId','==',S.uid).onSnapshot(onCh('own'),fail));unsubs.push(db.collection('chapters').where('createdByM','==',S.uid).onSnapshot(onCh('mine'),fail));}
   // question uploads: everyone on the team reads them; if the rules aren't deployed yet, carry on with an empty list
-  unsubs.push(db.collection('uploads').onSnapshot(s=>{S.up=s.docs.map(d=>({id:d.id,...d.data()}));rebuildQC();S.loaded.up=true;render()},()=>{S.up=[];S.qc={};S.loaded.up=true;render()}));
+  unsubs.push(db.collection('uploads').onSnapshot(s=>{S.up=s.docs.map(d=>upNorm({id:d.id,...d.data()}));rebuildQC();S.loaded.up=true;render()},()=>{S.up=[];S.qc={};S.loaded.up=true;render()}));
+  // enrichments: admins and EB Heads see all; members their departments' and their own
+  {const enP={};const enM=()=>{const m=new Map();for(const k in enP)for(const r of enP[k])m.set(r.id,r);S.en=[...m.values()];S.loaded.en=true;render()};const onEn=k=>s=>{enP[k]=s.docs.map(d=>({id:d.id,...d.data()}));enM()};const enFail=()=>{S.loaded.en=true;render()};
+   if(isUp())S.loaded.en=true;else if(seesAll())unsubs.push(db.collection('enrichments').onSnapshot(onEn('all'),enFail));
+   else{for(const d of myDepts())unsubs.push(db.collection('enrichments').where('dept','==',d).onSnapshot(onEn('d:'+d),enFail));unsubs.push(db.collection('enrichments').where('byId','==',S.uid).onSnapshot(onEn('own'),enFail))}}
   unsubs.push(db.collection('schools').onSnapshot(s=>{S.schools=s.docs.map(d=>({id:d.id,...d.data()}));S.sById=Object.fromEntries(S.schools.map(x=>[x.id,x]));render()},()=>{}));
   unsubs.push(db.collection('groups').onSnapshot(s=>{S.groups=s.docs.map(d=>({id:d.id,...d.data()}));S.gById=Object.fromEntries(S.groups.map(x=>[x.id,x]));render()},()=>{}));
   unsubs.push(db.doc('settings/lists').onSnapshot(s=>{const d=s.exists?s.data():{};const l={};for(const x of LISTDEF)if(Array.isArray(d[x.k])&&d[x.k].length)l[x.k]=d[x.k].map(v=>typeof v==='string'?{v}:v);S.lists=l;if(S.le)S.le.rows=null;render()},()=>{}));
-  unsubs.push(db.doc('settings/fields').onSnapshot(s=>{const d=s.exists?s.data():{};S.fc={core:d.core||{},custom:Array.isArray(d.custom)?d.custom:[]};render()},()=>{}));
+  unsubs.push(db.doc('settings/fields').onSnapshot(s=>{const d=s.exists?s.data():{};const ar=x=>Array.isArray(x)?x:[];S.fc={core:d.core||{},custom:ar(d.custom),upCore:d.upCore||{},upCustom:ar(d.upCustom),enCore:d.enCore||{},enCustom:ar(d.enCustom)};render()},()=>{}));
   db.doc('users/'+S.uid).get().then(d=>{const t=d.exists?d.data().theme:null;if((t==='dark'||t==='light')&&t!==ebTheme)setTheme(t,false)}).catch(()=>{});
   route()}
 }
