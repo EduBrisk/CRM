@@ -685,7 +685,16 @@ function renderMember(){$('#dlg').innerHTML=`<div class="bar" style="justify-con
   <label>Job title<input name="title" value="${esc(M.title||'')}"></label><label>Also covers (departments, comma separated)<input name="also" value="${esc(M.also||'')}"></label>
   <label class="chk"><input type="checkbox" name="active" ${M.active!==false?'checked':''}> Active</label></div>
   <label style="margin-top:12px">Note<input name="note" value="${esc(M.note||'')}"></label>
-  ${M._errs.length?`<p class="errs">${M._errs.map(esc).join('<br>')}</p>`:''}<div class="foot"><button type="button" data-fact="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>`}
+  ${M._errs.length?`<p class="errs">${M._errs.map(esc).join('<br>')}</p>`:''}${removeBox()}
+  <div class="foot">${!M._new&&!M._rm?'<button type="button" class="dan" data-act2="rmMember">Remove from team</button>':''}<span class="grow"></span><button type="button" data-fact="close">Cancel</button><button class="pri" type="submit">Save</button></div></form>`}
+function removeBox(){if(M._new||!M._rm)return '';const id=M.id,own=S.ch.filter(r=>r.ownerId===id);
+  if(id===S.uid)return '<div class="note warn">You can’t remove your own account. Ask another admin to do it.</div>';
+  if(BOOTSTRAPS.includes(id))return '<div class="note warn">This is a setup account and can’t be removed from here.</div>';
+  const others=activeTeam().filter(m=>m.id!==id&&m.role!=='ebhead');
+  return `<div class="note err"><b>Remove ${esc(M.name)} from the EduBrisk CRM?</b> They will no longer be able to sign in.${own.length?`<br>They own <b>${own.length} chapter${own.length>1?'s':''}</b>. Choose who takes them over:
+   <select id="rmTo" style="margin-top:8px;max-width:420px">${opt('','Transfer chapters to…','')}${others.map(m=>opt(m.id,m.name+(m.dept?' · '+m.dept:''),'')).join('')}</select>`:''}
+   <div class="bar" style="margin-bottom:0"><button type="button" class="dan" data-act2="rmYes">Yes, remove</button><button type="button" data-act2="rmNo">Keep them</button></div>
+   <p class="mut sm" style="margin:6px 0 0">Prefer to keep their history? Untick <b>Active</b> and save instead: they can’t sign in, but stay on the list.</p></div>`}
 async function saveMember(){const f=new FormData($('#mfrm'));const em=M._new?String(f.get('email')||'').trim().toLowerCase():M.id;const body={email:em,name:String(f.get('name')).trim(),dept:f.get('dept'),role:f.get('role')||'member',title:String(f.get('title')).trim(),also:String(f.get('also')).trim(),active:!!f.get('active'),note:String(f.get('note')).trim()};
   body.depts=uniq([body.dept,...body.also.split(/[,;&]/).map(x=>x.trim())].filter(Boolean));
   M._errs=[];if(!/^[^@\s]+@edubrisk\.com$/.test(em))M._errs.push('Enter an @edubrisk.com email address.');else if(M._new&&S.tById[em])M._errs.push('That email is already on the team list.');if(!body.name)M._errs.push('Name is required.');if(!body.dept)M._errs.push('Pick a department.');
@@ -951,6 +960,14 @@ ov.addEventListener('click',async e=>{if(e.target===ov){if(!S.bulk?.busy)closeOv
   else if(act==='addOpt'){readFieldForm();FE.options.push({id:rid('o_'),label:''});renderField();setTimeout(()=>{const ins=$('#dlg').querySelectorAll('[data-fopt]');ins[ins.length-1]?.focus()},0)}
   else if(act==='retireF'){readFieldForm();FE.off=true;await saveField()}else if(act==='restoreF'){readFieldForm();FE.off=false;await saveField()}
   else if(act==='delF'){if(!FE._sure){FE._sure=true;readFieldForm();renderField();return}try{await saveFieldsDoc({core:S.fc.core,custom:customs().filter(f=>f.id!==FE.id)});closeOv();toast('Field deleted')}catch(err){toast(errMsg(err))}}
+  else if(act==='rmMember'){M._rm=true;renderMember()}
+  else if(act==='rmNo'){M._rm=false;renderMember()}
+  else if(act==='rmYes'){const id=M.id,own=S.ch.filter(r=>r.ownerId===id);const to=$('#rmTo')?.value||'';
+    if(own.length&&!to){M._errs=['Choose who takes over their chapters first.'];renderMember();return}
+    fa.disabled=true;fa.textContent='Removing…';
+    try{for(const r of own){const up={ownerId:to,updatedAt:new Date().toISOString(),updatedBy:S.uid||''};up.dept=dept({...r,ownerId:to});await S.db.doc('chapters/'+r.id).update(up)}
+      const name=M.name;await S.db.doc('team/'+id).delete();closeOv();toast(`${name} removed${own.length?' · '+own.length+' chapters moved to '+ownerName(to):''}`)}
+    catch(err){M._errs=[errMsg(err)];renderMember()}}
   else if(act==='signOut'){closeOv();await S.B.signOut()}
   else if(act==='tpl')downloadTemplate();
   else if(act==='runBulk')runBulk()});
@@ -994,7 +1011,7 @@ function setHH(){const h=$('#top')?.offsetHeight;if(h)document.documentElement.s
 window.addEventListener('resize',setHH);
 
 
-const BOOTSTRAP='alvin.j@edubrisk.com';
+const BOOTSTRAPS=['alvin.j@edubrisk.com','arwa.f@edubrisk.com'];
 const SEED_TEAM=[["alvin.j@edubrisk.com","Alvin Jose","Customer Engagement","admin","CRM owner"],["sonydas.c@edubrisk.com","Sony Das","Customer Engagement"],["sana.n@edubrisk.com","Sana Nazrin","Customer Engagement"],["ashly.s@edubrisk.com","Ashly Sara Jose","Customer Engagement"],["johncy.g@edubrisk.com","Johncy George","Customer Engagement"],
  ["krishnadas@edubrisk.com","Krishnadas Saiju","Leadership","admin","CEO"],["finance@edubrisk.com","Diya Elizabeth","Finance"],["anjaly.u@edubrisk.com","Anjaly U","Mathematics"],["vandana.k@edubrisk.com","Vandana Konduru","Mathematics"],["diksha.p@edubrisk.com","Diksha Pandey","Mathematics"],["meezon.s@edubrisk.com","Meezon Sulthana","Mathematics"],
  ["reena.t@edubrisk.com","Reena Tomar","Physics"],["monika.a@edubrisk.com","Monika Arora","Chemistry"],["aritra.b@edubrisk.com","Aritra Biswas","Biology"],["swapna.c@edubrisk.com","Swapna C","English","ebhead","Academic Director"],["mamta.sagar@edubrisk.com","Mamta Sagar","English","member","","Social Science"],["ludia.mm@edubrisk.com","Ludia Mariam Mathew","English"],
@@ -1013,7 +1030,7 @@ const GICON='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d=
 const LOGO_IMG=()=>`<div class="logo2"><img src="${$('.logo img').src}" alt="EduBrisk"></div>`;
 function loginScreen(kind,extra){document.body.classList.add('out');const c=$('#lcard');
   if(kind==='busy'){c.innerHTML=`${LOGO_IMG()}<h1>Signing you in…</h1><p class="lead">${esc(extra||'Checking your access to the EduBrisk CRM.')}</p><div class="spinner" role="status" aria-label="Loading"></div>`;return}
-  if(kind==='denied'){c.innerHTML=`${LOGO_IMG()}<h1>You’re not on the team list yet</h1><p class="lead"><b>${esc(extra)}</b> isn’t set up in the EduBrisk CRM. Ask an admin (Alvin) to add you on the Team page, then sign in again.</p><button type="button" class="gbtn" data-lact="out">Use a different account</button>`;return}
+  if(kind==='denied'){c.innerHTML=`${LOGO_IMG()}<h1>You’re not on the team list yet</h1><p class="lead"><b>${esc(extra)}</b> isn’t set up in the EduBrisk CRM. Ask an admin (Alvin or Arwa) to add you on the Team page, then sign in again.</p><button type="button" class="gbtn" data-lact="out">Use a different account</button>`;return}
   if(kind==='seed'){c.innerHTML=`${LOGO_IMG()}<h1>Set up the EduBrisk CRM</h1><p class="lead">Welcome, ${esc(S.user.name||'Alvin')}. The database is empty. Load the team list (${SEED_TEAM.length} people), ${SEED_SCHOOLS.length} schools and ${Object.keys(SEED_GROUPS).length} school groups to get started. You can edit all of it later.</p><button type="button" class="gbtn" data-lact="seed" style="background:var(--accent);color:var(--accentink);border-color:var(--accent)">Load team list and schools</button><p class="mut sm" id="seedMsg" style="margin-top:12px"></p><div class="lerr" id="lerr"></div>`;return}
   c.innerHTML=`${LOGO_IMG()}<h1>Welcome to EduBrisk CRM</h1><p class="lead">Sign in to plan, track and deliver chapter customisations for every school.</p>
    <button type="button" class="gbtn" id="gBtn" data-lact="in">${GICON}<span>Sign in with Google</span></button>
@@ -1034,7 +1051,7 @@ window.ebStart=B=>{S.B=B;S.db=B.db;loginScreen('busy');
     loginScreen('busy');
     let meSnap=null;try{meSnap=await S.db.doc('team/'+u.email).get()}catch(e){}
     if(!meSnap||!meSnap.exists||meSnap.data().active===false){
-      if(u.email===BOOTSTRAP){let empty=true;try{const t=await S.db.collection('team').limit(1).get();empty=t.empty}catch(e){}if(empty){loginScreen('seed');return}}
+      if(BOOTSTRAPS.includes(u.email)){let empty=true;try{const t=await S.db.collection('team').limit(1).get();empty=t.empty}catch(e){}if(empty){loginScreen('seed');return}}
       loginScreen('denied',u.email);return}
     S.me={id:u.email,...meSnap.data()};startApp()})};
 function startApp(){const db=S.db;S.editor=role()==='admin';S.canWrite=role()!=='ebhead';document.body.classList.remove('out');
